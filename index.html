@@ -1,29 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAINBOW | Author — Cinematic 3D Intro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RAINBOW | Author — Official 3D Library &amp; Signed Editions</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Luxury Editorial Google Fonts -->
+  <!-- Luxury Editorial Fonts: Cinzel, Cormorant Garamond, Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Three.js for 3D Petals, Stardust & Organza Silk Waves -->
+  <!-- Three.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --obsidian-deep: #050507;
-      --obsidian-mid: #0d0c10;
-      --ivory: #f6f1e7;
-      --silver: #d8d5dc;
-      --champagne: #d9c29c;
-      --champagne-bright: #f2dfc0;
+      --obsidian-deep: #070709;
+      --obsidian-elevated: #0d0d12;
+      --obsidian-card: #121218;
+      --gold: #d8b982;
+      --gold-bright: #ecd5a8;
+      --ivory: #f5efe6;
+      --rose-crimson: #7c2335;
+      --muted: rgba(245, 239, 230, 0.68);
+      /* Responsive 3D Hardcover Shelf Geometry */
+      --bw: 118px;
+      --bh: 176px;
+      --bd: 22px;
+      --bd-half: 11px;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --bw: 152px;
+        --bh: 228px;
+        --bd: 26px;
+        --bd-half: 13px;
+      }
     }
 
     * {
@@ -35,1190 +51,2921 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--obsidian-deep);
       color: var(--ivory);
       font-family: 'Montserrat', sans-serif;
-      user-select: none;
     }
 
-    /* Deep Obsidian Matte Marble / Velvet Backdrop */
-    .obsidian-bg {
+    body.lock-scroll {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+    /* =========================================================
+       AMBIENT OBSIDIAN-VELVET BACKDROP & THREE.JS CANVAS
+    ========================================================= */
+    .obsidian-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 65% at 50% 45%, rgba(28, 25, 34, 0.55) 0%, rgba(10, 9, 13, 0.92) 58%, #050507 100%),
-        radial-gradient(circle at 82% 18%, rgba(226, 214, 194, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 18% 82%, rgba(217, 194, 156, 0.06) 0%, transparent 45%),
-        linear-gradient(135deg, #050507 0%, #0d0c10 50%, #060608 100%);
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(34, 24, 34, 0.42) 0%, rgba(11, 11, 16, 0.94) 62%, #070709 100%),
+        radial-gradient(circle at 88% 12%, rgba(216, 185, 130, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 10% 88%, rgba(124, 35, 53, 0.1) 0%, transparent 45%),
+        linear-gradient(155deg, #070709 0%, #0d0d12 52%, #070709 100%);
     }
 
-    /* Subtle Marble Texture Veins Overlay */
-    .marble-veins {
-      position: fixed;
-      inset: -10%;
-      z-index: 1;
-      opacity: 0.22;
-      pointer-events: none;
-      background-image:
-        radial-gradient(ellipse at 25% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 55%),
-        radial-gradient(ellipse at 70% 65%, rgba(217, 194, 156, 0.045) 0%, transparent 50%),
-        repeating-linear-gradient(
-          118deg,
-          transparent 0px,
-          transparent 90px,
-          rgba(255, 255, 255, 0.014) 92px,
-          transparent 96px
-        );
-      filter: blur(1px);
-    }
-
-    /* Atmospheric Vignette */
-    .vignette-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, transparent 42%, rgba(3, 3, 5, 0.78) 100%);
-    }
-
-    /* WebGL Canvas */
-    #webgl-canvas {
+    #bg-webgl-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 2;
+      z-index: 1;
       pointer-events: none;
     }
 
-    /* Parallax Planes */
-    .parallax-layer {
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 70;
+      background: linear-gradient(90deg, #7c2335 0%, #d8b982 55%, #f5efe6 100%);
+      box-shadow: 0 0 10px rgba(216, 185, 130, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================
+       CINEMATIC 3D INTRO OVERLAY (GLITCH-FREE, 100dvh)
+    ========================================================= */
+    #intro-overlay {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Celestial Layer (Moon & Hanging Star Threads) */
-    .celestial-layer {
-      z-index: 3;
-      opacity: 0;
-      transition: opacity 1.4s ease-out;
-    }
-    .celestial-layer.lit {
-      opacity: 1;
-    }
-
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(-1.4deg); }
-      50% { transform: rotate(1.4deg); }
-    }
-    .sway-thread {
-      transform-origin: top center;
-      animation: gentleSway 6.5s ease-in-out infinite;
-    }
-    .sway-thread-alt {
-      transform-origin: top center;
-      animation: gentleSway 8s ease-in-out infinite reverse;
-    }
-
-    @keyframes starPulse {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
-    }
-    .star-twinkle {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: starPulse 3.6s ease-in-out infinite;
-    }
-
-    /* Foreground Floral Layer */
-    .floral-layer {
-      z-index: 4;
-      opacity: 0;
-      transition: opacity 1.6s ease-out;
-    }
-    .floral-layer.lit {
-      opacity: 1;
-    }
-
-    .blossom-top-left {
-      position: absolute;
-      top: -28px;
-      left: -28px;
-      width: clamp(210px, 34vw, 410px);
-      height: auto;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85));
-    }
-
-    .blossom-bottom-right {
-      position: absolute;
-      bottom: -32px;
-      right: -28px;
-      width: clamp(220px, 36vw, 430px);
-      height: auto;
-      filter: drop-shadow(0 -14px 28px rgba(0, 0, 0, 0.85));
-    }
-
-    /* Main 3D Typography Stage */
-    #intro-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      z-index: 80;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      perspective: 1400px;
-      transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.9s ease, filter 0.9s ease;
+      padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+      background: radial-gradient(circle at 50% 44%, rgba(18, 15, 22, 0.78) 0%, rgba(7, 7, 9, 0.97) 100%);
+      perspective: 1200px;
+      overflow: hidden;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #intro-stage.zoom-out {
-      transform: scale(2.15) translateZ(260px);
+    #intro-overlay.is-hidden {
       opacity: 0;
-      filter: blur(10px);
+      transform: scale(1.04);
       pointer-events: none;
+      visibility: hidden;
     }
 
-    .title-3d-wrapper {
+    .intro-celestial {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.1s ease-out;
+    }
+    .intro-celestial.lit { opacity: 1; }
+
+    .intro-blossom-tl {
+      position: absolute;
+      top: -22px;
+      left: -22px;
+      width: clamp(130px, 24vw, 280px);
+      height: auto;
+      opacity: 0.9;
+    }
+    .intro-blossom-br {
+      position: absolute;
+      bottom: -24px;
+      right: -22px;
+      width: clamp(135px, 26vw, 290px);
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .title-3d-stage {
       position: relative;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       transform-style: preserve-3d;
-      will-change: transform;
+      padding: 0.25rem 0.5rem;
     }
 
-    /* Individual 3D Extruded Letter */
     .letter-3d {
       display: inline-block;
       font-family: 'Cinzel', serif;
       font-weight: 600;
-      font-size: clamp(2.65rem, 9.2vw, 7.6rem);
+      font-size: clamp(2.35rem, 10vw, 6.4rem);
       line-height: 1.05;
       letter-spacing: 0.14em;
-      margin: 0 0.02em;
-      position: relative;
-      color: #f7f2e8;
-      background: linear-gradient(
-        180deg,
-        #ffffff 0%,
-        #f2e9da 38%,
-        #d9c29c 74%,
-        #b89c72 100%
-      );
+      padding: 0 0.02em;
+      color: #f5efe6;
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe6 44%, #d8b982 82%, #a8844c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-
-      /* Volumetric 3D Extrusion Depth */
-      filter: drop-shadow(0 1px 0 rgba(196, 173, 137, 0.85))
-              drop-shadow(0 2px 0 rgba(152, 130, 99, 0.72))
-              drop-shadow(0 3px 0 rgba(112, 95, 72, 0.62))
-              drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85))
-              drop-shadow(0 0 22px rgba(217, 194, 156, 0.28));
-
-      /* Initial Hidden 3D State */
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 18px rgba(216, 185, 130, 0.22));
       opacity: 0;
-      transform: translate3d(0, 26px, -240px) rotateX(46deg) rotateY(-30deg) scale(0.72);
+      transform: translate3d(0, 22px, -160px) rotateX(38deg) rotateY(-20deg);
       transform-origin: 50% 60%;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
     .letter-3d.reveal {
-      animation: letterReveal3D 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: crispLetter3D 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .letter-3d.settled { will-change: auto; }
+
+    @keyframes crispLetter3D {
+      0% { opacity: 0; transform: translate3d(0, 22px, -160px) rotateX(38deg) rotateY(-20deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
     }
 
-    @keyframes letterReveal3D {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 26px, -240px) rotateX(46deg) rotateY(-30deg) scale(0.72);
-        filter: blur(10px)
-                drop-shadow(0 1px 0 rgba(196, 173, 137, 0.5))
-                drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9));
-      }
-      55% {
-        opacity: 1;
-        filter: blur(0px)
-                drop-shadow(0 1px 0 rgba(212, 190, 154, 0.9))
-                drop-shadow(0 2px 0 rgba(158, 136, 104, 0.78))
-                drop-shadow(0 3px 0 rgba(114, 96, 72, 0.65))
-                drop-shadow(0 6px 14px rgba(0, 0, 0, 0.88))
-                drop-shadow(0 0 28px rgba(242, 223, 192, 0.45));
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
-        filter: blur(0px)
-                drop-shadow(0 1px 0 rgba(196, 173, 137, 0.85))
-                drop-shadow(0 2px 0 rgba(152, 130, 99, 0.72))
-                drop-shadow(0 3px 0 rgba(112, 95, 72, 0.62))
-                drop-shadow(0 5px 12px rgba(0, 0, 0, 0.88))
-                drop-shadow(0 0 20px rgba(217, 194, 156, 0.25));
-      }
-    }
-
-    /* Specular Light Sheen Sweep Across Title */
-    .sheen-overlay {
+    .sheen-wrap {
       position: absolute;
-      inset: -10% -15%;
-      pointer-events: none;
+      inset: 0;
       overflow: hidden;
-      opacity: 0;
+      pointer-events: none;
     }
-    .sheen-overlay.sweep {
-      opacity: 1;
-    }
-    .sheen-bar {
+    .sheen-beam {
       position: absolute;
       top: 0;
-      left: -45%;
-      width: 35%;
+      left: -40%;
+      width: 30%;
       height: 100%;
-      background: linear-gradient(
-        105deg,
-        transparent 0%,
-        rgba(255, 250, 240, 0.04) 30%,
-        rgba(255, 248, 232, 0.42) 50%,
-        rgba(255, 250, 240, 0.04) 70%,
-        transparent 100%
-      );
-      filter: blur(8px);
-      transform: skewX(-22deg);
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 248, 232, 0.44) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      opacity: 0;
     }
-    .sheen-overlay.sweep .sheen-bar {
-      animation: sheenSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    .sheen-wrap.sweep .sheen-beam {
+      animation: sheenMove 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
-    @keyframes sheenSweep {
-      0% { left: -45%; opacity: 0; }
-      20% { opacity: 1; }
-      85% { opacity: 1; }
+    @keyframes sheenMove {
+      0% { left: -40%; opacity: 0; }
+      25% { opacity: 0.92; }
+      85% { opacity: 0.92; }
       100% { left: 120%; opacity: 0; }
     }
 
-    /* Ornamental Divider Line */
-    .ornament-line-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      width: min(320px, 72vw);
-      margin-top: 1.15rem;
+    .intro-fade {
       opacity: 0;
-      transform: scaleX(0.2);
-      transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.72s ease, transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .ornament-line-wrap.show {
+    .intro-fade.show {
       opacity: 1;
-      transform: scaleX(1);
-    }
-    .ornament-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(217, 194, 156, 0.8), transparent);
-      box-shadow: 0 0 10px rgba(217, 194, 156, 0.45);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* AUTHOR ✦ Label */
-    .author-role {
-      margin-top: 0.9rem;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.95rem, 2.3vw, 1.35rem);
-      font-weight: 500;
-      color: var(--champagne-bright);
-      letter-spacing: 0.75em;
-      padding-left: 0.75em;
+    /* =========================================================
+       MAIN SITE & EDITORIAL CONTROLS
+    ========================================================= */
+    #main-hub {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
       opacity: 0;
       transform: translateY(10px);
-      text-shadow: 0 0 18px rgba(217, 194, 156, 0.35);
-      transition: opacity 1s ease, letter-spacing 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1s ease;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .author-role.show {
-      opacity: 1;
-      letter-spacing: 0.42em;
-      padding-left: 0.42em;
-      transform: translateY(0);
-    }
-
-    /* Subtitle & Poetic Accent */
-    .subtitle-meta {
-      margin-top: 1.15rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.62rem, 1.35vw, 0.78rem);
-      font-weight: 400;
-      letter-spacing: 0.28em;
-      color: rgba(236, 230, 222, 0.78);
-      text-align: center;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .subtitle-meta.show {
+    #main-hub.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .poetic-accent {
-      margin-top: 0.65rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.05rem, 2.2vw, 1.42rem);
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      color: rgba(242, 223, 192, 0.88);
-      text-shadow: 0 0 14px rgba(217, 194, 156, 0.28);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .poetic-accent.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Luxury Glass-and-Champagne-Gold CTA Button */
-    .cta-enter-wrap {
-      margin-top: 2.35rem;
-      opacity: 0;
-      transform: translateY(18px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .cta-enter-wrap.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .btn-luxury {
-      position: relative;
+    .btn-gold-filled {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 2.35rem;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.8rem 1.75rem;
       border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(217, 194, 156, 0.12) 100%);
-      border: 1px solid rgba(217, 194, 156, 0.45);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #f8f2e7;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+      background: linear-gradient(135deg, #e7cca0 0%, #c8a265 100%);
+      color: #09090c;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(217, 194, 156, 0.08);
-      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 26px rgba(216, 185, 130, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
-    .btn-luxury::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 20%, rgba(242, 223, 192, 0.26) 50%, transparent 80%);
-      transform: translateX(-110%);
-      transition: transform 0.7s ease;
-    }
-    .btn-luxury:hover {
-      border-color: rgba(242, 223, 192, 0.85);
-      background: linear-gradient(135deg, rgba(217, 194, 156, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%);
-      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.75), 0 0 24px rgba(217, 194, 156, 0.28);
+    .btn-gold-filled:hover {
       transform: translateY(-2px);
-    }
-    .btn-luxury:hover::before {
-      transform: translateX(110%);
-    }
-    .btn-luxury:active {
-      transform: translateY(0) scale(0.98);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(216, 185, 130, 0.34);
     }
 
-    /* Top-Right Replay Control */
-    .replay-btn {
-      position: fixed;
-      top: 1.25rem;
-      right: 1.25rem;
-      z-index: 30;
+    .btn-gold-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.8rem 1.75rem;
+      border-radius: 9999px;
+      background: rgba(216, 185, 130, 0.08);
+      border: 1px solid rgba(216, 185, 130, 0.5);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .btn-gold-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(216, 185, 130, 0.18);
+      border-color: rgba(216, 185, 130, 0.9);
+    }
+
+    .insta-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.55rem 1rem;
+      min-height: 38px;
+      padding: 0.4rem 0.85rem;
       border-radius: 9999px;
-      background: rgba(13, 12, 16, 0.55);
-      border: 1px solid rgba(217, 194, 156, 0.26);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: rgba(242, 232, 216, 0.78);
+      background: linear-gradient(135deg, rgba(216, 185, 130, 0.16) 0%, rgba(124, 35, 53, 0.24) 100%);
+      border: 1px solid rgba(216, 185, 130, 0.55);
+      color: #f5efe6;
       font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      transition: all 0.22s ease;
     }
-    .replay-btn:hover {
-      color: #fff;
-      border-color: rgba(242, 223, 192, 0.65);
-      background: rgba(217, 194, 156, 0.14);
+    .insta-pill-btn:hover {
+      border-color: rgba(236, 213, 168, 0.95);
+      box-shadow: 0 0 18px rgba(216, 185, 130, 0.28);
+      transform: translateY(-1px);
     }
 
-    /* Teaser Preview State ("Library & Links Coming Next") */
-    #world-preview {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
+    .platform-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid rgba(216, 185, 130, 0.22);
+      background: rgba(16, 16, 24, 0.85);
+      color: rgba(245, 239, 230, 0.82);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .platform-icon-btn:hover {
+      border-color: rgba(216, 185, 130, 0.78);
+      color: #ecd5a8;
+      background: rgba(216, 185, 130, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* Unified Signed Editions Configurator Controls */
+    .edition-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      padding: 0.35rem;
+      border-radius: 1rem;
+      background: rgba(6, 6, 10, 0.85);
+      border: 1px solid rgba(216, 185, 130, 0.22);
+    }
+    .edition-tab-btn {
+      min-height: 48px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.65);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+    }
+    .edition-tab-btn.active {
+      background: linear-gradient(135deg, rgba(216, 185, 130, 0.25) 0%, rgba(124, 35, 53, 0.26) 100%);
+      border-color: rgba(216, 185, 130, 0.75);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .format-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      border-radius: 0.9rem;
+      background: rgba(6, 6, 10, 0.78);
+      border: 1px solid rgba(216, 185, 130, 0.2);
+    }
+    .format-opt {
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(245, 239, 230, 0.68);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .format-opt.active {
+      background: linear-gradient(135deg, rgba(216, 185, 130, 0.24) 0%, rgba(124, 35, 53, 0.24) 100%);
+      border-color: rgba(216, 185, 130, 0.72);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .collector-book-3d {
+      border-radius: 2px 8px 8px 2px;
+      background-size: cover;
+      background-position: center;
+      box-shadow:
+        -9px 0 0 #1b0c12,
+        -12px 14px 32px rgba(0, 0, 0, 0.82),
+        inset 3px 0 8px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(216, 185, 130, 0.35);
+      transform: perspective(750px) rotateY(-18deg) rotateX(4deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .collector-book-3d:hover {
+        transform: perspective(750px) rotateY(-6deg) rotateX(1deg) translateY(-4px);
+      }
+    }
+
+    /* Ornamental Section Divider */
+    .ornamental-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      opacity: 0;
-      transform: scale(0.92);
-      pointer-events: none;
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    #world-preview.active {
+    .ornamental-divider::before,
+    .ornamental-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(216, 185, 130, 0.45) 50%, transparent 100%);
+    }
+
+    /* Category Filter Pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .cat-tab {
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid rgba(216, 185, 130, 0.18);
+      background: rgba(15, 15, 22, 0.78);
+      color: rgba(245, 239, 230, 0.72);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .cat-tab:hover {
+      border-color: rgba(216, 185, 130, 0.5);
+      color: #ffffff;
+    }
+    .cat-tab.active {
+      background: linear-gradient(135deg, rgba(216, 185, 130, 0.24) 0%, rgba(124, 35, 53, 0.22) 100%);
+      border-color: rgba(216, 185, 130, 0.85);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(216, 185, 130, 0.16);
+    }
+
+    /* =========================================================
+       ZERO-GLITCH 3D HARDCOVER SHELF CARDS (2-COL MOBILE)
+    ========================================================= */
+    .book-shelf-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 0.75rem 1.15rem;
+      border-radius: 1.15rem;
+      background: linear-gradient(165deg, rgba(20, 19, 27, 0.9) 0%, rgba(11, 11, 16, 0.96) 100%);
+      border: 1px solid rgba(216, 185, 130, 0.14);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .book-shelf-card {
+        padding: 1.75rem 1.2rem 1.4rem;
+        border-radius: 1.25rem;
+      }
+    }
+    .book-shelf-card:hover {
+      border-color: rgba(216, 185, 130, 0.48);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.68);
+    }
+
+    .book-3d-stage {
+      width: var(--bw);
+      height: var(--bh);
+      perspective: 1100px;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .book-3d {
+      width: var(--bw);
+      height: var(--bh);
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(4deg);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .book-shelf-card:hover .book-3d {
+        transform: rotateY(-5deg) rotateX(1deg) translateY(-6px);
+      }
+    }
+
+    .book-face {
+      position: absolute;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .book-face-front {
+      width: var(--bw);
+      height: var(--bh);
+      top: 0;
+      left: 0;
+      border-radius: 2px 7px 7px 2px;
+      transform: translateZ(var(--bd-half));
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 3px 0 8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(216, 185, 130, 0.22);
+    }
+
+    .book-face-spine {
+      width: var(--bd);
+      height: var(--bh);
+      top: 0;
+      left: 0;
+      border-radius: 2px 0 0 2px;
+      transform: rotateY(-90deg) translateZ(var(--bd-half));
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset -3px 0 7px rgba(0, 0, 0, 0.55);
+    }
+
+    .book-face-pages {
+      width: calc(var(--bd) - 2px);
+      height: calc(var(--bh) - 6px);
+      top: 3px;
+      left: 0;
+      transform: rotateY(90deg) translateZ(calc(var(--bw) - var(--bd-half) + 1px));
+      background: repeating-linear-gradient(90deg, #f0e8da 0px, #f0e8da 1.5px, #d5cab5 1.5px, #d5cab5 3px);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.32);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .book-face-back {
+      width: var(--bw);
+      height: var(--bh);
+      top: 0;
+      left: 0;
+      border-radius: 7px 2px 2px 7px;
+      transform: rotateY(180deg) translateZ(var(--bd-half));
+      background-size: cover;
+      background-position: center;
+    }
+
+    .book-contact-shadow {
+      width: 82%;
+      max-width: 140px;
+      height: 12px;
+      margin-top: -4px;
+      margin-bottom: 0.85rem;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(216, 185, 130, 0.14) 55%, transparent 78%);
+    }
+
+    /* =========================================================
+       MOBILE DRAWER & ULTRA-DETAILED THREE.JS 3D MODAL
+    ========================================================= */
+    #mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: rgba(7, 7, 9, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    #mobile-drawer.open {
       opacity: 1;
-      transform: scale(1);
       pointer-events: auto;
     }
 
-    .teaser-card {
-      width: 100%;
-      max-width: 560px;
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      border-radius: 1.5rem;
-      background: linear-gradient(155deg, rgba(18, 16, 22, 0.82) 0%, rgba(8, 7, 11, 0.9) 100%);
-      border: 1px solid rgba(217, 194, 156, 0.28);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      text-align: center;
+    #book-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      background: rgba(5, 5, 8, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    #book-modal.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .book-pill {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.85rem 1.25rem;
-      border-radius: 1rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(217, 194, 156, 0.2);
-      transition: border-color 0.3s ease, background 0.3s ease;
+    .modal-panel {
+      width: 100%;
+      max-width: 940px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+      background: linear-gradient(155deg, rgba(19, 18, 26, 0.98) 0%, rgba(10, 10, 14, 0.99) 100%);
+      border: 1px solid rgba(216, 185, 130, 0.3);
+      box-shadow: 0 34px 76px rgba(0, 0, 0, 0.92);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .book-pill:hover {
-      border-color: rgba(217, 194, 156, 0.52);
-      background: rgba(217, 194, 156, 0.07);
+    #book-modal.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    #modal-webgl-wrap {
+      width: 100%;
+      max-width: 310px;
+      height: 295px;
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      border-radius: 1.15rem;
+      background: radial-gradient(circle at 50% 50%, rgba(216, 185, 130, 0.11) 0%, rgba(10, 10, 15, 0.4) 72%);
+      border: 1px solid rgba(216, 185, 130, 0.14);
+    }
+    @media (min-width: 768px) {
+      #modal-webgl-wrap {
+        width: 320px;
+        height: 360px;
+      }
+    }
+    #modal-webgl-wrap:active { cursor: grabbing; }
+    #modal-webgl-canvas { width: 100%; height: 100%; display: block; border-radius: 1.15rem; }
+
+    /* Toast notification */
+    #toast-bar {
+      position: fixed;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 100;
+      padding: 0.7rem 1.25rem;
+      border-radius: 9999px;
+      background: rgba(18, 16, 24, 0.96);
+      border: 1px solid rgba(216, 185, 130, 0.6);
+      color: #f5efe6;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="lock-scroll">
 
-  <!-- Deep Obsidian Textured Backdrop -->
-  <div class="obsidian-bg"></div>
-  <div class="marble-veins"></div>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Three.js WebGL 3D Layer: Petals, Stardust & Organza Silk Waves -->
-  <canvas id="webgl-canvas"></canvas>
+  <!-- Obsidian Ambient Backdrop -->
+  <div class="obsidian-backdrop"></div>
 
-  <!-- Midground Celestial Layer: Crescent Moon & Hanging Diamond Star Threads -->
-  <div id="celestial-layer" class="parallax-layer celestial-layer" data-depth="14">
-    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#f7f1e3" stop-opacity="0.45" />
-          <stop offset="45%" stop-color="#d9c29c" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#d9c29c" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="moonMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="55%" stop-color="#efe6d5" />
-          <stop offset="100%" stop-color="#c9b38e" />
-        </linearGradient>
-        <linearGradient id="threadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#d9c29c" stop-opacity="0" />
-          <stop offset="35%" stop-color="#f2e6d0" stop-opacity="0.65" />
-          <stop offset="85%" stop-color="#d9c29c" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#d9c29c" stop-opacity="0" />
-        </linearGradient>
-        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+  <!-- Unified Adaptive Three.js Background Canvas -->
+  <canvas id="bg-webgl-canvas"></canvas>
 
-      <!-- Upper-Right Glowing Crescent Moon -->
-      <g transform="translate(1165, 195)">
-        <circle cx="0" cy="0" r="95" fill="url(#moonGlow)" />
-        <path d="M 10 -34 A 34 34 0 1 0 34 14 A 27 27 0 1 1 10 -34 Z"
-              fill="url(#moonMetal)" filter="url(#softGlow)" />
-        <!-- Hanging Star Thread under Moon -->
-        <g class="sway-thread" transform="translate(12, 22)">
-          <line x1="0" y1="0" x2="0" y2="145" stroke="url(#threadGrad)" stroke-width="1" />
-          <circle cx="0" cy="48" r="1.6" fill="#f7f1e3" opacity="0.85" />
-          <path class="star-twinkle" d="M 0 78 L 2.4 85.6 L 10 88 L 2.4 90.4 L 0 98 L -2.4 90.4 L -10 88 L -2.4 85.6 Z"
-                fill="#f8f2e6" filter="url(#softGlow)" />
-          <circle cx="0" cy="118" r="1.4" fill="#d9c29c" opacity="0.75" />
-          <circle cx="0" cy="136" r="1" fill="#f7f1e3" opacity="0.5" />
+  <!-- Toast Notification -->
+  <div id="toast-bar" role="status" aria-live="polite"></div>
+
+  <!-- Hidden File Input for Custom Real Book Cover Upload -->
+  <input id="cover-upload-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+
+  <!-- =========================================================
+       CINEMATIC 3D INTRO OVERLAY
+  ========================================================= -->
+  <section id="intro-overlay" aria-label="Cinematic 3D Intro">
+    <button id="skip-intro-btn" type="button"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 min-h-[44px] px-4 rounded-full text-[0.68rem] uppercase tracking-[0.2em] text-[#f5efe6]/75 hover:text-white border border-[#d8b982]/30 hover:border-[#d8b982]/70 bg-[#0d0d12]/75 backdrop-blur-md inline-flex items-center gap-2 transition">
+      <span>Skip Intro</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </svg>
+    </button>
+
+    <!-- Delicate Celestial Moon & Corner Ivory Botanicals -->
+    <div id="intro-celestial" class="intro-celestial">
+      <svg class="absolute top-0 right-0 w-44 sm:w-64 h-64 opacity-85" viewBox="0 0 240 280" fill="none">
+        <defs>
+          <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5efe6" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#d8b982" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="155" cy="78" r="55" fill="url(#mGlow)" />
+        <path d="M161 52 A24 24 0 1 0 179 86 A19 19 0 1 1 161 52 Z" fill="#f5efe6" />
+        <line x1="163" y1="92" x2="163" y2="232" stroke="#d8b982" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M163 142 L165.5 149.5 L173 152 L165.5 154.5 L163 162 L160.5 154.5 L153 152 L160.5 149.5 Z" fill="#f5efe6" />
+        <circle cx="163" cy="196" r="1.8" fill="#d8b982" />
+      </svg>
+
+      <svg class="intro-blossom-tl" viewBox="0 0 320 320" fill="none">
+        <defs>
+          <radialGradient id="pIvory" cx="40%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="60%" stop-color="#eae3d7" />
+            <stop offset="100%" stop-color="#8b8277" />
+          </radialGradient>
+        </defs>
+        <path d="M-10 15 Q80 60 155 135 M60 45 Q130 35 210 90" stroke="#2c2824" stroke-width="2.5" stroke-linecap="round" />
+        <g transform="translate(102, 88) rotate(-12)">
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(0)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(72)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(144)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(216)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="10" fill="#b89558" />
         </g>
-      </g>
+        <circle cx="160" cy="128" r="5" fill="#f5efe6" />
+        <circle cx="182" cy="112" r="4" fill="#d8b982" opacity="0.7" />
+      </svg>
 
-      <!-- Delicate Left-Side Hanging Star Threads -->
-      <g class="sway-thread-alt" transform="translate(215, 110)">
-        <line x1="0" y1="0" x2="0" y2="275" stroke="url(#threadGrad)" stroke-width="0.9" />
-        <circle cx="0" cy="85" r="1.4" fill="#f7f1e3" opacity="0.75" />
-        <path class="star-twinkle" style="animation-delay: 0.9s;"
-              d="M 0 155 L 2 161 L 8 163 L 2 165 L 0 171 L -2 165 L -8 163 L -2 161 Z"
-              fill="#f3e6cf" filter="url(#softGlow)" />
-        <circle cx="0" cy="215" r="1.5" fill="#d9c29c" opacity="0.6" />
-      </g>
-
-      <g class="sway-thread" transform="translate(145, 195)">
-        <line x1="0" y1="0" x2="0" y2="335" stroke="url(#threadGrad)" stroke-width="0.85" />
-        <circle cx="0" cy="110" r="1.2" fill="#f7f1e3" opacity="0.65" />
-        <path class="star-twinkle" style="animation-delay: 1.7s;"
-              d="M 0 245 L 2.8 253 L 11 256 L 2.8 259 L 0 267 L -2.8 259 L -11 256 L -2.8 253 Z"
-              fill="#f8f2e6" filter="url(#softGlow)" />
-        <circle cx="0" cy="296" r="1.3" fill="#d9c29c" opacity="0.55" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- Foreground Floral Layer: Ivory-White Camellia / Cherry Blossoms -->
-  <div id="floral-layer" class="parallax-layer floral-layer" data-depth="26">
-    <!-- Top-Left Blossom Cluster -->
-    <svg class="blossom-top-left" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="petalIvory" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="55%" stop-color="#ece5da" />
-          <stop offset="100%" stop-color="#9e958a" />
-        </radialGradient>
-        <radialGradient id="petalShadow" cx="50%" cy="50%" r="65%">
-          <stop offset="0%" stop-color="#dfd7cb" />
-          <stop offset="70%" stop-color="#8c8378" />
-          <stop offset="100%" stop-color="#3c3733" />
-        </radialGradient>
-        <radialGradient id="stamenCenter" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d9c29c" />
-          <stop offset="65%" stop-color="#85735c" />
-          <stop offset="100%" stop-color="#2c2621" />
-        </radialGradient>
-      </defs>
-
-      <!-- Delicate Dark Branches -->
-      <path d="M -10 20 Q 95 70 195 165 M 80 58 Q 165 45 265 110 M 55 82 Q 45 170 95 250"
-            stroke="#2a2623" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M 130 105 Q 190 120 240 160 M 70 150 Q 115 175 155 215"
-            stroke="#3a3530" stroke-width="1.8" stroke-linecap="round" />
-
-      <!-- Main Hero Camellia Blossom (Top-Left) -->
-      <g transform="translate(135, 112) rotate(-14)">
-        <ellipse cx="0" cy="-42" rx="24" ry="38" fill="url(#petalShadow)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-42" rx="24" ry="38" fill="url(#petalShadow)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-42" rx="24" ry="38" fill="url(#petalShadow)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-42" rx="24" ry="38" fill="url(#petalShadow)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-42" rx="24" ry="38" fill="url(#petalShadow)" transform="rotate(288)" />
-
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(36)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(108)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(180)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(252)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(324)" />
-
-        <circle cx="0" cy="0" r="14" fill="url(#stamenCenter)" />
-        <circle cx="-5" cy="-4" r="2" fill="#f7ebd5" />
-        <circle cx="5" cy="-5" r="1.8" fill="#f7ebd5" />
-        <circle cx="7" cy="4" r="2" fill="#f7ebd5" />
-        <circle cx="-4" cy="6" r="1.8" fill="#f7ebd5" />
-        <circle cx="0" cy="-7" r="1.6" fill="#fff" />
-      </g>
-
-      <!-- Secondary Blossom (Upper-Right of Cluster) -->
-      <g transform="translate(245, 42) scale(0.76) rotate(22)">
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="11" fill="url(#stamenCenter)" />
-      </g>
-
-      <!-- Lower Blossom -->
-      <g transform="translate(68, 222) scale(0.68) rotate(-28)">
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="10" fill="url(#stamenCenter)" />
-      </g>
-
-      <!-- Tiny White Buds & Baby's Breath Accents -->
-      <circle cx="195" cy="158" r="7" fill="url(#petalIvory)" />
-      <circle cx="212" cy="146" r="5" fill="url(#petalIvory)" />
-      <circle cx="234" cy="126" r="4.5" fill="#e8dfd2" />
-      <circle cx="152" cy="202" r="5.5" fill="url(#petalIvory)" />
-      <circle cx="132" cy="218" r="4" fill="#dfd7cb" />
-      <circle cx="272" cy="96" r="5" fill="url(#petalIvory)" />
-    </svg>
-
-    <!-- Bottom-Right Blossom Cluster -->
-    <svg class="blossom-bottom-right" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Delicate Branches -->
-      <path d="M 430 400 Q 320 345 215 245 M 345 360 Q 255 375 155 310 M 365 330 Q 375 240 325 155"
-            stroke="#2a2623" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M 290 305 Q 230 290 185 255 M 345 255 Q 305 230 265 190"
-            stroke="#3a3530" stroke-width="1.8" stroke-linecap="round" />
-
-      <!-- Main Hero Blossom (Bottom-Right) -->
-      <g transform="translate(295, 298) rotate(18)">
-        <ellipse cx="0" cy="-44" rx="25" ry="40" fill="url(#petalShadow)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-44" rx="25" ry="40" fill="url(#petalShadow)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-44" rx="25" ry="40" fill="url(#petalShadow)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-44" rx="25" ry="40" fill="url(#petalShadow)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-44" rx="25" ry="40" fill="url(#petalShadow)" transform="rotate(288)" />
-
-        <ellipse cx="0" cy="-35" rx="23" ry="36" fill="url(#petalIvory)" transform="rotate(36)" />
-        <ellipse cx="0" cy="-35" rx="23" ry="36" fill="url(#petalIvory)" transform="rotate(108)" />
-        <ellipse cx="0" cy="-35" rx="23" ry="36" fill="url(#petalIvory)" transform="rotate(180)" />
-        <ellipse cx="0" cy="-35" rx="23" ry="36" fill="url(#petalIvory)" transform="rotate(252)" />
-        <ellipse cx="0" cy="-35" rx="23" ry="36" fill="url(#petalIvory)" transform="rotate(324)" />
-
-        <circle cx="0" cy="0" r="14" fill="url(#stamenCenter)" />
-        <circle cx="-5" cy="-4" r="2" fill="#f7ebd5" />
-        <circle cx="5" cy="-5" r="1.8" fill="#f7ebd5" />
-        <circle cx="6" cy="4" r="2" fill="#f7ebd5" />
-        <circle cx="-4" cy="6" r="1.8" fill="#f7ebd5" />
-      </g>
-
-      <!-- Secondary Blossom (Left of Cluster) -->
-      <g transform="translate(185, 355) scale(0.76) rotate(-18)">
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-34" rx="22" ry="34" fill="url(#petalIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="11" fill="url(#stamenCenter)" />
-      </g>
-
-      <!-- Upper Blossom -->
-      <g transform="translate(342, 185) scale(0.66) rotate(32)">
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(0)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(72)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(144)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(216)" />
-        <ellipse cx="0" cy="-34" rx="21" ry="33" fill="url(#petalIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="10" fill="url(#stamenCenter)" />
-      </g>
-
-      <!-- Tiny Buds -->
-      <circle cx="222" cy="252" r="6.5" fill="url(#petalIvory)" />
-      <circle cx="204" cy="268" r="5" fill="url(#petalIvory)" />
-      <circle cx="268" cy="196" r="5.5" fill="#ece4d8" />
-      <circle cx="288" cy="178" r="4" fill="#dfd7cb" />
-      <circle cx="152" cy="310" r="5" fill="url(#petalIvory)" />
-    </svg>
-  </div>
-
-  <!-- Vignette Layer -->
-  <div class="vignette-overlay"></div>
-
-  <!-- Minimal Top-Right Replay Intro Button -->
-  <button id="replay-btn" class="replay-btn" type="button" aria-label="Replay Intro">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-      <path d="M3 3v5h5" />
-    </svg>
-    <span>Replay Intro</span>
-  </button>
-
-  <!-- Main 3D Typography Intro Stage -->
-  <main id="intro-stage">
-    <div id="title-3d-wrapper" class="title-3d-wrapper">
-      <!-- Letters injected & choreographed by JS -->
-      <div id="rainbow-letters" class="flex items-center justify-center" aria-label="RAINBOW"></div>
-      <div id="sheen-overlay" class="sheen-overlay">
-        <div class="sheen-bar"></div>
-      </div>
+      <svg class="intro-blossom-br" viewBox="0 0 320 320" fill="none">
+        <path d="M330 305 Q240 260 165 185 M260 275 Q190 285 110 230" stroke="#2c2824" stroke-width="2.5" stroke-linecap="round" />
+        <g transform="translate(218, 226) rotate(18)">
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(0)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(72)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(144)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(216)" />
+          <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="10" fill="#b89558" />
+        </g>
+        <circle cx="160" cy="188" r="5" fill="#f5efe6" />
+      </svg>
     </div>
 
-    <!-- Glowing Ornamental Line -->
-    <div id="ornament-line" class="ornament-line-wrap">
-      <span class="ornament-line"></span>
-      <span style="color: #f2dfc0; font-size: 0.72rem; text-shadow: 0 0 12px rgba(242,223,192,0.8);">✦</span>
-      <span class="ornament-line"></span>
-    </div>
-
-    <!-- AUTHOR ✦ -->
-    <div id="author-role" class="author-role">AUTHOR ✦</div>
-
-    <!-- Micro-Label Subtitle -->
-    <p id="subtitle-meta" class="subtitle-meta">
-      PUBLISHED AUTHOR &nbsp;•&nbsp; REVIEWER &nbsp;•&nbsp; EDITOR
-    </p>
-
-    <!-- Poetic Accent -->
-    <p id="poetic-accent" class="poetic-accent">
-      Indradhanush ki Kirnein ✧
-    </p>
-
-    <!-- CTA Button -->
-    <div id="cta-enter-wrap" class="cta-enter-wrap">
-      <button id="enter-world-btn" class="btn-luxury" type="button">
-        <span>Enter Her World</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </button>
-    </div>
-  </main>
-
-  <!-- Teaser Preview State after Zoom-Through -->
-  <section id="world-preview" aria-hidden="true">
-    <div class="teaser-card">
-      <p class="text-[0.68rem] uppercase tracking-[0.32em] text-[#d9c29c]/85 mb-2">
-        @rainbow_3066 &nbsp;✦&nbsp; Official Author Hub
-      </p>
-      <h2 style="font-family: 'Cinzel', serif;" class="text-2xl sm:text-3xl font-medium tracking-[0.14em] text-[#f7f2e8] mb-3">
-        Library &amp; Links Coming Next
-      </h2>
-      <p style="font-family: 'Cormorant Garamond', serif;" class="text-lg italic text-[#e8dfd2]/80 mb-6">
-        Step into stories wrapped in obsession, dark secrets, and timeless romance.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
-        <div class="book-pill">
-          <span class="text-[0.62rem] uppercase tracking-[0.25em] text-[#d9c29c] mb-1">Out Now</span>
-          <span style="font-family: 'Cinzel', serif;" class="text-sm tracking-[0.1em] text-[#f8f2e7]">Sinful Bloodline</span>
-        </div>
-        <div class="book-pill">
-          <span class="text-[0.62rem] uppercase tracking-[0.25em] text-[#d9c29c] mb-1">E-Book &amp; Paperback</span>
-          <span style="font-family: 'Cinzel', serif;" class="text-sm tracking-[0.1em] text-[#f8f2e7]">Professor's Obsession</span>
+    <!-- Center 3D Typography Reveal -->
+    <div class="relative z-10 flex flex-col items-center text-center max-w-2xl px-2">
+      <div class="title-3d-stage">
+        <div id="rainbow-letters" class="flex items-center justify-center" aria-label="RAINBOW"></div>
+        <div id="sheen-wrap" class="sheen-wrap">
+          <div class="sheen-beam"></div>
         </div>
       </div>
 
-      <button id="back-to-intro-btn" class="btn-luxury" type="button" style="padding: 0.75rem 1.85rem;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5" />
-          <path d="m12 19-7-7 7-7" />
+      <div id="intro-divider" class="intro-fade flex items-center justify-center gap-3 w-56 sm:w-72 mt-3">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#d8b982]/80 to-transparent"></span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
         </svg>
-        <span>Back to Intro</span>
-      </button>
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#d8b982]/80 to-transparent"></span>
+      </div>
+
+      <p id="intro-role" class="intro-fade font-cinzel mt-3.5 text-[0.72rem] sm:text-xs tracking-[0.34em] text-[#d8b982] uppercase">
+        AUTHOR &middot; REVIEWER &middot; EDITOR
+      </p>
+
+      <p id="intro-tagline" class="intro-fade font-cormorant italic mt-3 text-2xl sm:text-3xl text-[#f5efe6]/90 tracking-wide">
+        Indradhanush ki Kirnein
+      </p>
+
+      <div id="intro-cta" class="intro-fade mt-8">
+        <button id="enter-world-btn" type="button" class="btn-gold-outline">
+          <span>Enter Her World</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
+
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div id="mobile-drawer" aria-hidden="true">
+    <button id="close-drawer-btn" type="button" aria-label="Close Menu"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full border border-[#d8b982]/30 text-[#f5efe6] flex items-center justify-center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="flex flex-col items-center gap-4 mb-2">
+      <a href="#library" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5efe6] hover:text-[#d8b982] transition">3D Library</a>
+      <a href="#signed-editions" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#d8b982] hover:text-white transition">Signed Editions</a>
+      <a href="#reading-order" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5efe6] hover:text-[#d8b982] transition">Reading Order</a>
+      <a href="#about" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5efe6] hover:text-[#d8b982] transition">About</a>
+    </div>
+    <div class="w-full max-w-xs px-6 pt-5 border-t border-[#d8b982]/20 flex flex-col gap-2.5">
+      <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer" class="btn-gold-filled w-full">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
+        </svg>
+        <span>Instagram @rainbow_3066</span>
+      </a>
+      <div class="grid grid-cols-3 gap-2">
+        <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
+          class="min-h-[44px] rounded-xl border border-[#d8b982]/25 bg-[#12121a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5efe6] flex items-center justify-center">
+          <span>Wattpad</span>
+        </a>
+        <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
+          class="min-h-[44px] rounded-xl border border-[#d8b982]/25 bg-[#12121a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5efe6] flex items-center justify-center">
+          <span>Stck</span>
+        </a>
+        <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
+          class="min-h-[44px] rounded-xl border border-[#d8b982]/25 bg-[#12121a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5efe6] flex items-center justify-center">
+          <span>Kindle</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN PORTFOLIO & SIGNED STOREFRONT
+  ========================================================= -->
+  <div id="main-hub">
+    <!-- Sticky Frosted Glass Navigation with Official Platform Dock -->
+    <header class="sticky top-0 z-50 border-b border-[#d8b982]/15 bg-[#070709]/88 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <a href="#top" class="flex flex-col leading-none shrink-0">
+          <span class="font-cinzel text-base sm:text-lg font-semibold tracking-[0.24em] text-[#f5efe6] inline-flex items-center gap-2">
+            <span>RAINBOW</span>
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+          </span>
+          <span class="text-[0.54rem] uppercase tracking-[0.34em] text-[#d8b982]/85 mt-0.5">AUTHOR</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-[0.68rem] uppercase tracking-[0.2em] text-[#f5efe6]/75">
+          <a href="#library" class="hover:text-[#d8b982] transition">Library</a>
+          <a href="#signed-editions" class="hover:text-[#d8b982] transition inline-flex items-center gap-1.5 text-[#f5efe6]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d8b982]"></span>
+            <span>Signed Editions</span>
+          </a>
+          <a href="#reading-order" class="hover:text-[#d8b982] transition">Reading Order</a>
+          <a href="#about" class="hover:text-[#d8b982] transition">About</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
+            class="insta-pill-btn" title="Follow @rainbow_3066 on Instagram" aria-label="Instagram @rainbow_3066">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="#d8b982"/>
+            </svg>
+            <span class="hidden sm:inline">@rainbow_3066</span>
+          </a>
+
+          <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
+            class="platform-icon-btn" title="Read on Wattpad" aria-label="Wattpad">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/>
+            </svg>
+          </a>
+
+          <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
+            class="platform-icon-btn" title="Read on Scrollstack" aria-label="Scrollstack">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/>
+            </svg>
+          </a>
+
+          <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
+            class="platform-icon-btn hidden sm:inline-flex" title="Buy on Amazon Kindle" aria-label="Amazon Kindle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/>
+            </svg>
+          </a>
+
+          <button id="replay-intro-btn" type="button" title="Replay 3D Intro" aria-label="Replay 3D Intro"
+            class="platform-icon-btn hidden md:inline-flex">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+          </button>
+
+          <button id="open-drawer-btn" type="button" aria-label="Open Navigation Menu"
+            class="lg:hidden w-9 h-9 rounded-full border border-[#d8b982]/25 bg-[#0d0d12]/80 text-[#f5efe6] flex items-center justify-center">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =========================================================
+           SECTION 1 — EDITORIAL HERO & OFFICIAL PLATFORMS DOCK
+      ========================================================= -->
+      <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="text-[0.68rem] sm:text-xs uppercase tracking-[0.32em] text-[#d8b982] mb-4">
+            Published Author &middot; Reviewer &middot; Editor
+          </p>
+
+          <h1 class="font-cinzel text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[0.18em] text-[#f5efe6] mb-3">
+            RAINBOW
+          </h1>
+
+          <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-[#f5efe6]/60 mb-7">
+            @rainbow_3066
+          </p>
+
+          <p class="font-cormorant italic text-xl sm:text-2xl md:text-[1.75rem] text-[#f5efe6]/88 max-w-2xl mx-auto leading-relaxed mb-9">
+            “I write the love stories that leave scars. Where love meets darkness, my stories begin.”
+          </p>
+
+          <div class="flex flex-col items-center gap-5 mb-14">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+              <a href="#signed-editions" class="btn-gold-filled w-full sm:w-auto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
+                </svg>
+                <span>Reserve Signed Copies</span>
+              </a>
+              <a href="#library" class="btn-gold-outline w-full sm:w-auto">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>Explore 3D Library</span>
+              </a>
+            </div>
+
+            <!-- Horizontal Official Platforms Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
+                class="min-h-[42px] px-4 rounded-full border border-[#d8b982]/40 bg-[#14111a]/85 hover:border-[#d8b982] text-xs text-[#f5efe6] inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#d8b982"/></svg>
+                <span>Instagram @rainbow_3066</span>
+              </a>
+              <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
+                class="min-h-[42px] px-4 rounded-full border border-[#d8b982]/22 bg-[#0f0f16]/85 hover:border-[#d8b982]/70 text-xs text-[#f5efe6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.7"><path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/></svg>
+                <span>Wattpad</span>
+              </a>
+              <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
+                class="min-h-[42px] px-4 rounded-full border border-[#d8b982]/22 bg-[#0f0f16]/85 hover:border-[#d8b982]/70 text-xs text-[#f5efe6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
+                <span>Scrollstack</span>
+              </a>
+              <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
+                class="min-h-[42px] px-4 rounded-full border border-[#d8b982]/22 bg-[#0f0f16]/85 hover:border-[#d8b982]/70 text-xs text-[#f5efe6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/></svg>
+                <span>Amazon Kindle</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Editorial Metrics Bar -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
+            <div class="rounded-2xl border border-[#d8b982]/18 bg-[#0d0d12]/75 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#d8b982]">645K+</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#f5efe6]/60 mt-1.5">Total Reads</div>
+            </div>
+            <div class="rounded-2xl border border-[#d8b982]/18 bg-[#0d0d12]/75 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#d8b982]">11+</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#f5efe6]/60 mt-1.5">Published Works</div>
+            </div>
+            <div class="rounded-2xl border border-[#d8b982]/18 bg-[#0d0d12]/75 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#d8b982]">4</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#f5efe6]/60 mt-1.5">Official Platforms</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="px-4 py-2">
+        <div class="ornamental-divider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECTION 2 — SINGLE UNIFIED AUTHOR-SIGNED EDITIONS STOREFRONT
+      ========================================================= -->
+      <section id="signed-editions" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-[#0d0d12]/65 via-[#120d15]/60 to-transparent">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d8b982] mb-3">
+              Collector Archive &middot; Limited Stock
+            </p>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-[#f5efe6] mb-3">
+              Author-Signed Editions
+            </h2>
+            <p class="text-sm sm:text-[0.95rem] text-[#f5efe6]/70 leading-relaxed">
+              Configure your autographed print copy or collector's bundle below. Every order is personally hand-signed by Rainbow with free Pan-India shipping.
+            </p>
+          </div>
+
+          <!-- SINGLE UNIFIED CONFIGURATOR CARD -->
+          <div class="rounded-3xl border border-[#d8b982]/32 bg-gradient-to-br from-[#16121d]/96 via-[#100e16]/96 to-[#0a0a0f]/98 p-5 sm:p-8 lg:p-10 shadow-2xl mb-10">
+            <!-- Two-Tab Edition Switcher -->
+            <div class="edition-switcher mb-8" role="tablist" aria-label="Signed Edition Options">
+              <button id="tab-single" type="button" role="tab" aria-selected="true" class="edition-tab-btn active">
+                Sinful Bloodline (Single Signed Copy)
+              </button>
+              <button id="tab-combo" type="button" role="tab" aria-selected="false" class="edition-tab-btn">
+                Collector's Signed Combo
+              </button>
+            </div>
+
+            <!-- Unified 2-Column Body -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <!-- Left Column: Live 3D Book Showcase + Specs Pills -->
+              <div class="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-[#d8b982]/16 bg-black/35 p-6 sm:p-8">
+                <!-- Single Book Stage -->
+                <div id="stage-single" class="relative flex items-center justify-center py-4">
+                  <div id="signed-cover-single" class="collector-book-3d" style="width: 158px; height: 236px;"></div>
+                  <span id="signed-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09090d] border border-[#d8b982]/60 text-[0.6rem] uppercase tracking-[0.18em] text-[#ecd5a8] whitespace-nowrap">
+                    Hardcover
+                  </span>
+                </div>
+
+                <!-- Dual Fanned Books Stage (Hidden by default) -->
+                <div id="stage-combo" class="hidden relative w-[220px] h-[244px] items-center justify-center py-2">
+                  <div id="signed-cover-combo-1" class="collector-book-3d absolute left-2 top-3" style="width: 128px; height: 192px; z-index: 1;"></div>
+                  <div id="signed-cover-combo-2" class="collector-book-3d absolute right-2 top-8" style="width: 128px; height: 192px; z-index: 2;"></div>
+                  <span id="combo-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09090d] border border-[#d8b982]/60 text-[0.6rem] uppercase tracking-[0.18em] text-[#ecd5a8] whitespace-nowrap z-10">
+                    Hardcover Combo
+                  </span>
+                </div>
+
+                <!-- Edition Specs Pills -->
+                <div id="edition-specs-pills" class="flex flex-wrap items-center justify-center gap-2 mt-7"></div>
+              </div>
+
+              <!-- Right Column: Format, Quantity, Live Total, Dedication, Perks & CTA -->
+              <div class="lg:col-span-7 flex flex-col">
+                <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full border border-[#7c2335]/70 bg-[#7c2335]/20 text-[0.6rem] uppercase tracking-[0.18em] text-[#f2c8d0] mb-3">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#d8b982"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+                  <span id="edition-badge-text">Limited Stock &middot; Free Pan-India Shipping</span>
+                </div>
+
+                <h3 id="edition-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#f5efe6] tracking-[0.06em]">
+                  SINFUL BLOODLINE
+                </h3>
+                <p id="edition-subtitle" class="font-cormorant italic text-lg sm:text-xl text-[#d8b982] mt-0.5 mb-5">
+                  Author-Signed Collector's Edition
+                </p>
+
+                <!-- Format Toggle -->
+                <div class="mb-4">
+                  <label class="block text-[0.62rem] uppercase tracking-[0.22em] text-[#f5efe6]/55 mb-2">Select Format</label>
+                  <div class="format-segment">
+                    <button id="fmt-paperback" type="button" class="format-opt">Paperback &mdash; &#8377;650</button>
+                    <button id="fmt-hardcover" type="button" class="format-opt active">Hardcover &mdash; &#8377;750</button>
+                  </div>
+                </div>
+
+                <!-- Quantity Selector & Live Total -->
+                <div class="rounded-2xl border border-[#d8b982]/22 bg-black/45 p-4 mb-4 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-[0.62rem] uppercase tracking-[0.18em] text-[#f5efe6]/55 mb-1.5">Quantity (1&ndash;3)</div>
+                    <div class="inline-flex items-center gap-2.5">
+                      <button id="qty-dec" type="button" aria-label="Decrease quantity"
+                        class="w-9 h-9 rounded-full border border-[#d8b982]/35 text-[#f5efe6] hover:bg-[#d8b982]/20 flex items-center justify-center text-base transition">&minus;</button>
+                      <span id="qty-val" class="font-cinzel text-base font-semibold w-6 text-center text-[#f5efe6]">1</span>
+                      <button id="qty-inc" type="button" aria-label="Increase quantity"
+                        class="w-9 h-9 rounded-full border border-[#d8b982]/35 text-[#f5efe6] hover:bg-[#d8b982]/20 flex items-center justify-center text-base transition">+</button>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div id="live-total-price" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#d8b982]">&#8377;750</div>
+                    <div class="text-[0.64rem] text-[#f5efe6]/55">Shipping Included &middot; Direct from Author</div>
+                  </div>
+                </div>
+
+                <!-- Live Calligraphic Dedication Preview -->
+                <div class="rounded-2xl border border-[#d8b982]/18 bg-[#0c0b12]/80 p-3.5 mb-5">
+                  <label for="dedication-input" class="block text-[0.6rem] uppercase tracking-[0.2em] text-[#d8b982]/85 mb-1.5">
+                    Live Signature Dedication Preview
+                  </label>
+                  <input id="dedication-input" type="text" maxlength="28" placeholder="Enter your name for dedication..."
+                    class="w-full rounded-xl bg-black/55 border border-[#d8b982]/20 focus:border-[#d8b982]/70 focus:outline-none px-3 py-2 text-xs text-[#f5efe6] placeholder-[#f5efe6]/35 mb-2" />
+                  <p id="dedication-preview" class="font-cormorant italic text-lg text-[#ecd5a8] text-center py-0.5">
+                    “For You, With love &mdash; Rainbow”
+                  </p>
+                </div>
+
+                <!-- Included Collector Perks -->
+                <ul id="edition-perks-list" class="space-y-2 mb-6 text-xs sm:text-[0.82rem] text-[#f5efe6]/82"></ul>
+
+                <!-- Primary Gold CTA -->
+                <a id="edition-cta-link" href="https://forms.gle/3eyNosT4DrpxdtD67" target="_blank" rel="noopener noreferrer" class="btn-gold-filled w-full">
+                  <span id="edition-cta-label">Reserve Sinful Bloodline (Official Form)</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact 4-Step Verification Protocol & 3-Item Assurance Bar -->
+          <div class="rounded-3xl border border-[#d8b982]/20 bg-[#0c0c12]/90 p-5 sm:p-7">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+              <p class="text-[0.68rem] uppercase tracking-[0.26em] text-[#d8b982]">Order &amp; Verification Protocol</p>
+              <span class="text-[0.64rem] uppercase tracking-[0.18em] text-[#f5efe6]/50">Direct Author Dispatch</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+              <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d8b982] mb-1.5">01</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5efe6] mb-1">Submit Order Form</h4>
+                <p class="text-xs text-[#f5efe6]/65 leading-relaxed">Select edition, address, and your custom signature dedication name.</p>
+              </div>
+              <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d8b982] mb-1.5">02</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5efe6] mb-1">Complete UPI Payment</h4>
+                <p class="text-xs text-[#f5efe6]/65 leading-relaxed">Pay the exact amount via the official UPI ID inside the Google Form.</p>
+              </div>
+              <div class="rounded-2xl border border-[#d8b982]/32 bg-[#15111b]/75 p-4 flex flex-col justify-between">
+                <div>
+                  <div class="font-cinzel text-xs tracking-[0.22em] text-[#d8b982] mb-1.5">03</div>
+                  <h4 class="font-cinzel text-sm font-semibold text-[#f5efe6] mb-1">Instagram DM Verification</h4>
+                  <p class="text-xs text-[#f5efe6]/65 leading-relaxed mb-3">Send your payment screenshot to @rainbow_3066 for confirmation.</p>
+                </div>
+                <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-full border border-[#d8b982]/50 bg-[#d8b982]/14 hover:bg-[#d8b982]/24 text-[0.65rem] uppercase tracking-[0.14em] text-[#ecd5a8] transition">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+                  <span>DM @rainbow_3066</span>
+                </a>
+              </div>
+              <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d8b982] mb-1.5">04</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5efe6] mb-1">Signed &amp; Dispatched</h4>
+                <p class="text-xs text-[#f5efe6]/65 leading-relaxed">Rainbow signs your copy, packs your goodies, and ships Pan-India.</p>
+              </div>
+            </div>
+
+            <div class="border-t border-[#d8b982]/15 pt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[0.66rem] uppercase tracking-[0.16em] text-[#f5efe6]/68">
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>Hand-Signed by Rainbow</span>
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Free Pan-India Shipping</span>
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>Verified Direct Author Store</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="px-4 py-2">
+        <div class="ornamental-divider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECTION 3 — THE 3D LIBRARY & REAL COVER UPLOADER
+      ========================================================= -->
+      <section id="library" class="py-20 sm:py-24 px-3 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 px-1">
+            <div>
+              <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d8b982] mb-2">The 3D Library</p>
+              <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5efe6]">
+                Curated Works &amp; Series
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <p class="text-xs text-[#f5efe6]/60 inline-flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                </svg>
+                <span>Tap any book for 360&deg; 3D Inspector</span>
+              </p>
+              <button id="library-upload-hint-btn" type="button"
+                class="min-h-[38px] px-3.5 rounded-full border border-[#d8b982]/35 bg-[#d8b982]/10 hover:bg-[#d8b982]/20 text-[0.66rem] uppercase tracking-[0.14em] text-[#ecd5a8] inline-flex items-center gap-1.5 transition">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Upload Custom Covers</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="category-tabs" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 px-1">
+            <button type="button" class="cat-tab active" data-category="all">All Works (11)</button>
+            <button type="button" class="cat-tab" data-category="Bloodline Series">Bloodline Series</button>
+            <button type="button" class="cat-tab" data-category="Whispers of Wafa">Whispers of Wafa</button>
+            <button type="button" class="cat-tab" data-category="Dark Romance (18+)">Dark Romance (18+)</button>
+            <button type="button" class="cat-tab" data-category="Standalones & Royals">Standalones &amp; Royals</button>
+          </div>
+
+          <!-- Responsive 3D Book Shelves Grid: 2-col Mobile, 3-col Tablet, 4-col Desktop -->
+          <div id="books-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="px-4 py-2">
+        <div class="ornamental-divider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECTION 4 — SERIES READING ORDER
+      ========================================================= -->
+      <section id="reading-order" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-[#0d0d13]/70 to-transparent">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d8b982] mb-2">Reader's Chronology</p>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5efe6] mb-3">
+              Series Reading Order
+            </h2>
+            <p class="text-sm text-[#f5efe6]/65">
+              Navigate Rainbow's connected universes in sequence. Select any title to inspect its 3D edition.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="rounded-3xl border border-[#d8b982]/20 bg-[#101016]/90 p-6 sm:p-8">
+              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#d8b982] mb-1.5">Connected Dynasty &middot; 3 Books</p>
+              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#f5efe6] mb-6">The Bloodline / Singhania Series</h3>
+
+              <div class="space-y-4 border-l border-[#d8b982]/30 pl-5">
+                <button type="button" data-open-book="sinful-bloodline"
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d8b982]/50 bg-black/35 p-4 transition">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d8b982] mb-1">Part 01 &middot; Completed</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5efe6] group-hover:text-[#ecd5a8] transition flex items-center justify-between">
+                    <span>Sinful Bloodline</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </button>
+
+                <button type="button" data-open-book="his-saanjh"
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d8b982]/50 bg-black/35 p-4 transition">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d8b982] mb-1">Part 02 &middot; Ongoing</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5efe6] group-hover:text-[#ecd5a8] transition flex items-center justify-between">
+                    <span>His Saanjh: Little Wife</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </button>
+
+                <button type="button" data-open-book="vow-against-silence"
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d8b982]/50 bg-black/35 p-4 transition">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d8b982] mb-1">Part 03 &middot; Scrollstack Exclusive</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5efe6] group-hover:text-[#ecd5a8] transition flex items-center justify-between">
+                    <span>A Vow Against Silence</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-[#d8b982]/20 bg-[#101016]/90 p-6 sm:p-8">
+              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#d8b982] mb-1.5">Passion &amp; Devotion &middot; 2 Books</p>
+              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#f5efe6] mb-6">Whispers of Wafa Series</h3>
+
+              <div class="space-y-4 border-l border-[#d8b982]/30 pl-5">
+                <button type="button" data-open-book="bahus-of-rathore"
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d8b982]/50 bg-black/35 p-4 transition">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d8b982] mb-1">Book 01 &middot; 133K+ Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5efe6] group-hover:text-[#ecd5a8] transition flex items-center justify-between">
+                    <span>The Bahus Of Rathore</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </button>
+
+                <button type="button" data-open-book="ek-kahani-jannat-ki"
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d8b982]/50 bg-black/35 p-4 transition">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d8b982] mb-1">Book 02 &middot; Scrollstack &amp; Wattpad</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5efe6] group-hover:text-[#ecd5a8] transition flex items-center justify-between">
+                    <span>Ek Kahani Jannat Ki</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="px-4 py-2">
+        <div class="ornamental-divider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECTION 5 — ABOUT THE AUTHOR & UPCOMING RELEASES
+      ========================================================= -->
+      <section id="about" class="py-20 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 rounded-3xl border border-[#d8b982]/28 bg-gradient-to-b from-[#15131c]/95 to-[#0b0b10]/98 p-8 sm:p-10 flex flex-col justify-between text-center relative overflow-hidden">
+            <div class="absolute inset-4 rounded-2xl border border-[#d8b982]/15 pointer-events-none"></div>
+            <div class="relative z-10">
+              <p class="text-[0.64rem] uppercase tracking-[0.3em] text-[#d8b982] mb-4">Ex Libris</p>
+              <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-[#d8b982]/45 bg-[#d8b982]/10 flex items-center justify-center font-cinzel text-2xl font-semibold text-[#d8b982]">
+                R
+              </div>
+              <h3 class="font-cinzel text-2xl font-semibold tracking-[0.2em] text-[#f5efe6]">RAINBOW</h3>
+              <p class="text-xs tracking-[0.2em] text-[#f5efe6]/55 mt-1">@rainbow_3066</p>
+              <p class="font-cormorant italic text-xl text-[#d8b982] mt-4">Indradhanush ki Kirnein</p>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-6 border-t border-[#d8b982]/18 font-cormorant italic text-base sm:text-lg text-[#f5efe6]/82 space-y-2 leading-relaxed">
+              <p>“I write the love stories that leave scars.”</p>
+              <p>“Where obsession becomes love, and love becomes a story.”</p>
+              <p>“Not every fairytale is soft—some are written in fire and silence.”</p>
+              <p>“For hearts that crave intensity, loyalty, and a little ruin.”</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+            <div class="rounded-3xl border border-[#d8b982]/18 bg-[#0f0f15]/90 p-7 sm:p-9">
+              <p class="text-[0.68rem] uppercase tracking-[0.28em] text-[#d8b982] mb-2">About the Author</p>
+              <h2 class="font-cinzel text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#f5efe6] mb-4">
+                Crafting Dark Romance &amp; Royal Sagas
+              </h2>
+              <p class="text-sm sm:text-[0.94rem] text-[#f5efe6]/75 leading-relaxed mb-4">
+                Writing since March 2024, Rainbow (<span class="text-[#d8b982]">@rainbow_3066</span>) is an independent published Indian author, reviewer, and editor celebrated for her emotionally charged storytelling across Wattpad, Scrollstack, and Amazon Kindle.
+              </p>
+              <p class="text-sm sm:text-[0.94rem] text-[#f5efe6]/75 leading-relaxed">
+                Her signature universe blends royal Indian dynasties, intense dark obsession, emotional scars, and desi billionaire sagas—earning over 645,000 reads and a devoted community of readers who collect both her digital chapters and limited-stock autographed print editions.
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-[#d8b982]/35 bg-gradient-to-r from-[#1a131c]/95 via-[#131018]/95 to-[#0e0d13]/95 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <div class="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-[#d8b982] mb-2">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                  <span>In Progress (WIP)</span>
+                </div>
+                <h3 class="font-cinzel text-lg sm:text-xl font-semibold text-[#f5efe6]">
+                  Three Upcoming E-Books Launching Soon on Amazon Kindle
+                </h3>
+                <p class="text-xs text-[#f5efe6]/65 mt-1.5">
+                  Follow @rainbow_3066 on Instagram for cover reveals, release dates, and early-bird pricing.
+                </p>
+              </div>
+              <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer" class="btn-gold-outline shrink-0">
+                <span>Follow Updates</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ornamental Divider -->
+      <div class="px-4 py-2">
+        <div class="ornamental-divider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#d8b982" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SECTION 6 — OFFICIAL PLATFORMS & FOOTER
+      ========================================================= -->
+      <footer id="connect" class="pt-20 pb-14 px-4 sm:px-6 bg-gradient-to-t from-[#050507] to-transparent">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d8b982] mb-2">Official Channels</p>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5efe6] mb-3">
+              Connect &amp; Read Everywhere
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
+            <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-[#d8b982]/18 hover:border-[#d8b982]/60 bg-[#0e0e14]/90 p-5 flex flex-col justify-between min-h-[126px] transition">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#d8b982"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" class="opacity-60 group-hover:opacity-100 transition"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-cinzel text-sm font-semibold text-[#f5efe6]">Instagram</div>
+                <p class="text-[0.7rem] text-[#f5efe6]/60 mt-1">Order verification, reels &amp; live drops</p>
+              </div>
+            </a>
+
+            <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-[#d8b982]/18 hover:border-[#d8b982]/60 bg-[#0e0e14]/90 p-5 flex flex-col justify-between min-h-[126px] transition">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" class="opacity-60 group-hover:opacity-100 transition"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-cinzel text-sm font-semibold text-[#f5efe6]">Wattpad</div>
+                <p class="text-[0.7rem] text-[#f5efe6]/60 mt-1">Free chapters &amp; reading lists</p>
+              </div>
+            </a>
+
+            <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-[#d8b982]/18 hover:border-[#d8b982]/60 bg-[#0e0e14]/90 p-5 flex flex-col justify-between min-h-[126px] transition">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" class="opacity-60 group-hover:opacity-100 transition"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-cinzel text-sm font-semibold text-[#f5efe6]">Scrollstack</div>
+                <p class="text-[0.7rem] text-[#f5efe6]/60 mt-1">Complete ebooks &amp; exclusive stories</p>
+              </div>
+            </a>
+
+            <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-[#d8b982]/18 hover:border-[#d8b982]/60 bg-[#0e0e14]/90 p-5 flex flex-col justify-between min-h-[126px] transition">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" class="opacity-60 group-hover:opacity-100 transition"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-cinzel text-sm font-semibold text-[#f5efe6]">Amazon Kindle</div>
+                <p class="text-[0.7rem] text-[#f5efe6]/60 mt-1">Digital editions &amp; limited offers</p>
+              </div>
+            </a>
+
+            <a href="#signed-editions"
+              class="group rounded-2xl border border-[#d8b982]/30 hover:border-[#d8b982]/75 bg-[#16121a]/90 p-5 flex flex-col justify-between min-h-[126px] transition">
+              <div class="flex items-center justify-between">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/>
+                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.5" class="opacity-60 group-hover:opacity-100 transition"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-cinzel text-sm font-semibold text-[#f5efe6]">Signed Editions</div>
+                <p class="text-[0.7rem] text-[#f5efe6]/60 mt-1">Autographed paperbacks &amp; hardcovers</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="border-t border-[#d8b982]/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f5efe6]/55">
+            <p>&copy; 2026 Rainbow (@rainbow_3066) &middot; All Rights Reserved</p>
+            <p class="font-cormorant italic text-base text-[#d8b982]/85">Indradhanush ki Kirnein</p>
+            <a href="#top" class="inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[0.66rem] text-[#f5efe6]/75 hover:text-[#d8b982] transition">
+              <span>Back to Top</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       ULTRA-DETAILED THREE.JS WEBGL 3D HARDCOVER INSPECTOR MODAL
+  ========================================================= -->
+  <div id="book-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel p-5 sm:p-7 relative">
+      <button id="close-modal-btn" type="button" aria-label="Close 3D Inspector"
+        class="absolute top-4 right-4 w-11 h-11 rounded-full border border-[#d8b982]/25 bg-black/60 hover:bg-[#d8b982]/20 text-[#f5efe6] flex items-center justify-center transition z-20">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-7 pt-2">
+        <!-- Left: Museum-Grade Three.js 3D Hardcover Book Viewer -->
+        <div class="flex flex-col items-center w-full md:w-auto shrink-0">
+          <div id="modal-webgl-wrap">
+            <canvas id="modal-webgl-canvas"></canvas>
+          </div>
+
+          <!-- Interactive 3D Controls Row -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-3 w-full max-w-[320px]">
+            <button id="toggle-open-btn" type="button"
+              class="min-h-[38px] px-3 rounded-full border border-[#d8b982]/45 bg-[#d8b982]/14 text-[0.64rem] uppercase tracking-[0.12em] text-[#ecd5a8] hover:bg-[#d8b982]/24 transition">
+              Open Cover
+            </button>
+            <button id="toggle-spin-btn" type="button"
+              class="min-h-[38px] px-3 rounded-full border border-[#d8b982]/30 bg-white/5 text-[0.64rem] uppercase tracking-[0.12em] text-[#f5efe6]/85 hover:border-[#d8b982]/70 transition">
+              Auto-Spin: Off
+            </button>
+            <button id="zoom-out-btn" type="button" aria-label="Zoom Out"
+              class="w-9 h-9 rounded-full border border-[#d8b982]/30 bg-white/5 text-[#f5efe6] hover:border-[#d8b982]/70 flex items-center justify-center text-sm transition">&minus;</button>
+            <button id="zoom-in-btn" type="button" aria-label="Zoom In"
+              class="w-9 h-9 rounded-full border border-[#d8b982]/30 bg-white/5 text-[#f5efe6] hover:border-[#d8b982]/70 flex items-center justify-center text-sm transition">+</button>
+          </div>
+
+          <!-- Real Cover Uploader Row -->
+          <div class="flex items-center justify-center gap-2 mt-2.5 w-full max-w-[320px]">
+            <button id="modal-upload-cover-btn" type="button"
+              class="min-h-[36px] px-3.5 rounded-full border border-[#d8b982]/35 bg-black/50 hover:bg-[#d8b982]/15 text-[0.62rem] uppercase tracking-[0.14em] text-[#d8b982] inline-flex items-center gap-1.5 transition">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload Real Cover</span>
+            </button>
+            <button id="modal-reset-cover-btn" type="button"
+              class="hidden min-h-[36px] px-3 rounded-full border border-rose-400/35 bg-rose-500/10 hover:bg-rose-500/20 text-[0.62rem] uppercase tracking-[0.14em] text-rose-200 transition">
+              Reset Cover
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Book Metadata, Synopsis & Direct Links -->
+        <div class="flex-1 text-left w-full">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="modal-category" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.18em] bg-[#d8b982]/15 border border-[#d8b982]/40 text-[#d8b982]"></span>
+            <span id="modal-series" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.14em] bg-white/5 border border-white/15 text-[#f5efe6]/80"></span>
+          </div>
+
+          <h3 id="modal-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#f5efe6] tracking-[0.06em] mb-2"></h3>
+          <p id="modal-meta" class="text-xs font-medium tracking-[0.1em] uppercase text-[#d8b982]/90 mb-4"></p>
+
+          <p id="modal-synopsis" class="text-sm sm:text-[0.94rem] text-[#f5efe6]/80 leading-relaxed mb-6"></p>
+
+          <div class="border-t border-[#d8b982]/15 pt-5">
+            <p class="text-[0.66rem] uppercase tracking-[0.22em] text-[#f5efe6]/55 mb-3">Order or Read Directly</p>
+            <div id="modal-links" class="flex flex-wrap gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
       /* =========================================================
-         1. THREE.JS 3D SCENE: PETALS, STARDUST & SILK ORGANZA
+         1. COMPLETE ACCURATE 11-BOOK CATALOG (ZERO EMOJIS)
       ========================================================= */
-      let scene, camera, renderer;
-      let petals = [];
-      let stardustMesh;
-      let silkTopRight, silkBottomLeft;
-      let clock;
-
-      // Smooth pointer state for 3D parallax
-      const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-      function createGlowTexture() {
-        const c = document.createElement('canvas');
-        c.width = 64;
-        c.height = 64;
-        const ctx = c.getContext('2d');
-        const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        grad.addColorStop(0, 'rgba(255, 250, 240, 1)');
-        grad.addColorStop(0.3, 'rgba(235, 212, 175, 0.65)');
-        grad.addColorStop(1, 'rgba(217, 194, 156, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 64, 64);
-        const tex = new THREE.CanvasTexture(c);
-        return tex;
-      }
-
-      function createPetalGeometry() {
-        // Organic curved camellia/cherry petal shape
-        const shape = new THREE.Shape();
-        shape.moveTo(0, -0.5);
-        shape.bezierCurveTo(0.38, -0.35, 0.48, 0.18, 0.14, 0.52);
-        shape.quadraticCurveTo(0, 0.44, -0.14, 0.52);
-        shape.bezierCurveTo(-0.48, 0.18, -0.38, -0.35, 0, -0.5);
-
-        const geom = new THREE.ShapeGeometry(shape, 10);
-        const pos = geom.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          const x = pos.getX(i);
-          const y = pos.getY(i);
-          // Subtle 3D cup curvature
-          const z = (x * x) * 0.42 + (y * y) * 0.16;
-          pos.setZ(i, z);
+      const BOOKS = [
+        {
+          id: 'sinful-bloodline',
+          title: 'Sinful Bloodline',
+          seriesLabel: 'Bloodline Series Part 1',
+          spineTitle: 'SINFUL BLOODLINE  ·  BOOK I',
+          category: 'Bloodline Series',
+          badge: '483K+ Reads · Completed',
+          pricePill: 'Signed Print ₹650/₹750 · Ebook ₹99',
+          meta: '483K+ Reads · Completed · ~780 Pages · Signed Print & Digital',
+          synopsis: "Previously 'The Heirs of Rai Singhania'. Dynasty of wealth, secrets, five feared brothers of Rajasthan, forced marriages, revenge, and forbidden love.",
+          coverTheme: 'sinful-bloodline',
+          ribbonColor: 0x7c1d2e,
+          links: [
+            { label: 'Order Signed Copy', url: 'https://forms.gle/3eyNosT4DrpxdtD67', style: 'signed' },
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/story/367899890-sinful-bloodline-%E2%9C%93-bloodline-series-part-one', style: 'wattpad' },
+            { label: 'Buy on Kindle', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' },
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'professors-obsession',
+          title: "Professor's Obsession",
+          seriesLabel: 'Published Standalone',
+          spineTitle: "PROFESSOR'S OBSESSION  ·  RAINBOW",
+          category: 'Standalones & Royals',
+          badge: 'Published · 166 Pages',
+          pricePill: 'Ebook ₹49 · Print ₹200/₹350',
+          meta: 'Standalone Emotional Dark Romance · 166 Pages · Paperback / Hardcover / Ebook ₹49',
+          synopsis: '"He called it love. She knew it as pain." Quiet college student Mahi and wealthy, obsessive Arwan Digvijoy Saanjh in a story wrapped in obsession, ambition, and secrets.',
+          coverTheme: 'professors-obsession',
+          ribbonColor: 0x6b122b,
+          links: [
+            { label: 'Order Signed Combo', url: 'https://forms.gle/2V6fmVb7H2d131FAA', style: 'signed' },
+            { label: 'Stck Ebook (₹49)', url: 'https://rainbow-3066.stck.me/post/2311297/PROFESSOR-S-OBSESSION-EBOOK', style: 'gold' },
+            { label: 'Stck Paperback', url: 'https://rainbow-3066.stck.me/book/2261943/Professor-s-Obsession', style: 'gold' },
+            { label: 'Stck Hardcover', url: 'https://rainbow-3066.stck.me/book/2261979/Professor-s-Obsession', style: 'gold' }
+          ]
+        },
+        {
+          id: 'his-saanjh',
+          title: 'His Saanjh: Little Wife',
+          seriesLabel: 'Bloodline Series Part 2',
+          spineTitle: 'HIS SAANJH: LITTLE WIFE  ·  BOOK II',
+          category: 'Bloodline Series',
+          badge: '28.5K+ Reads · Ongoing',
+          pricePill: 'Wattpad & Scrollstack',
+          meta: '28.5K+ Reads · Desi Billionaire & Solanki Haveli Saga',
+          synopsis: 'Billionaire Aarksh Singh Solanki & innocent Saanjh in the grand Solanki Haveli, where childhood promises collide with hidden shadows.',
+          coverTheme: 'his-saanjh',
+          ribbonColor: 0xb89558,
+          links: [
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'vow-against-silence',
+          title: 'A Vow Against Silence',
+          seriesLabel: 'Bloodline Series Part 3',
+          spineTitle: 'A VOW AGAINST SILENCE  ·  BOOK III',
+          category: 'Bloodline Series',
+          badge: 'Singhania Series #3',
+          pricePill: 'Scrollstack Exclusive',
+          meta: 'Singhania Series #3 · Scrollstack Exclusive · Forced Marriage',
+          synopsis: 'A ruined wedding night and a dangerous stranger who steps into the mandap as her replacement groom—turning a forced vow into a game of survival.',
+          coverTheme: 'vow-silence',
+          ribbonColor: 0x1e4d3b,
+          links: [
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'bahus-of-rathore',
+          title: 'The Bahus Of Rathore',
+          seriesLabel: 'Whispers of Wafa Book 1',
+          spineTitle: 'THE BAHUS OF RATHORE  ·  BOOK I',
+          category: 'Whispers of Wafa',
+          badge: '133K+ Reads · #3 Aesthetics',
+          pricePill: 'Wattpad & Scrollstack',
+          meta: '133K+ Reads · #3 in Aesthetics · Royal Rathore Dynasty',
+          synopsis: 'Intense passion, heartbreak, and fierce rivalries inside the royal Rathore dynasty.',
+          coverTheme: 'bahus-rathore',
+          ribbonColor: 0x7a1c2e,
+          links: [
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'ek-kahani-jannat-ki',
+          title: 'Ek Kahani JANNAT Ki',
+          seriesLabel: 'Whispers of Wafa Book 2',
+          spineTitle: 'EK KAHANI JANNAT KI  ·  BOOK II',
+          category: 'Whispers of Wafa',
+          badge: '1.1K+ Reads',
+          pricePill: 'Wattpad & Scrollstack',
+          meta: '1.1K+ Reads · Mannat Al-Hadi & Jeet Oberoi',
+          synopsis: "Pure-hearted orphan Mannat Al-Hadi and merciless 'Coal King of India' Jeet Oberoi in a story of faith, obsession, and Ishq.",
+          coverTheme: 'jannat',
+          ribbonColor: 0x16555c,
+          links: [
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'owned-by-the-beast',
+          title: 'Owned By the Beast | 18+',
+          seriesLabel: 'Dark Romance · 18+',
+          spineTitle: 'OWNED BY THE BEAST  ·  18+',
+          category: 'Dark Romance (18+)',
+          badge: 'Dark Romance · 18+',
+          pricePill: 'Scrollstack Exclusive',
+          meta: 'Dark Romance (18+) · Available on Scrollstack',
+          synopsis: 'Shivraj caged her for revenge, only for her to become his darkest, most dangerous obsession.',
+          coverTheme: 'owned-beast',
+          ribbonColor: 0x8a1524,
+          links: [
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'awarapan',
+          title: 'Awarapan | 18+',
+          seriesLabel: 'Dark Psycho Romance',
+          spineTitle: 'AWARAPAN  ·  18+',
+          category: 'Dark Romance (18+)',
+          badge: 'Dark Romance · 18+',
+          pricePill: 'Scrollstack Exclusive',
+          meta: 'Dark Psycho Romance · Available on Scrollstack',
+          synopsis: 'Not a sweet romance — a dark, obsessive, psychological tale of ruin and devotion.',
+          coverTheme: 'awarapan',
+          ribbonColor: 0x5c1a2e,
+          links: [
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'yashree-game-of-war',
+          title: 'Yashree: Game Of War',
+          seriesLabel: 'Royal Romance',
+          spineTitle: 'YASHREE: GAME OF WAR',
+          category: 'Standalones & Royals',
+          badge: 'Royal Romance',
+          pricePill: 'Scrollstack Exclusive',
+          meta: 'Standalones & Royals · Available on Scrollstack',
+          synopsis: "A prince born for the crown and his mother's bodyguard; two couples in a kingdom where love is the deadliest rebellion.",
+          coverTheme: 'yashree',
+          ribbonColor: 0x9c7438,
+          links: [
+            { label: 'Read on Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'my-woman-junoon',
+          title: 'My Woman: Junoon-E-Mohabbat',
+          seriesLabel: 'Romance · Wattpad',
+          spineTitle: 'MY WOMAN: JUNOON-E-MOHABBAT',
+          category: 'Dark Romance (18+)',
+          badge: 'Wattpad Romance',
+          pricePill: 'Free on Wattpad',
+          meta: 'Intense Romance · Available on Wattpad',
+          synopsis: 'Fierce devotion and consuming passion where love defies every boundary.',
+          coverTheme: 'junoon',
+          ribbonColor: 0x702040,
+          links: [
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
+          ]
+        },
+        {
+          id: 'little-world-short-stories',
+          title: 'Little World, Full of Short Stories',
+          seriesLabel: 'Anthology',
+          spineTitle: 'LITTLE WORLD  ·  ANTHOLOGY',
+          category: 'Standalones & Royals',
+          badge: 'Short Story Anthology',
+          pricePill: 'Free on Wattpad',
+          meta: 'Anthology · Available on Wattpad',
+          synopsis: 'A curated anthology of emotional, bittersweet, and haunting short love stories.',
+          coverTheme: 'little-world',
+          ribbonColor: 0xb89558,
+          links: [
+            { label: 'Read on Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
+          ]
         }
-        geom.computeVertexNormals();
-        return geom;
+      ];
+
+      /* =========================================================
+         2. CUSTOM COVER STORAGE & HIGH-DPI PROCEDURAL GENERATOR
+      ========================================================= */
+      const STORAGE_PREFIX = 'rainbow_custom_cover_v1_';
+      const COVER_CACHE = {};
+
+      function getSavedCustomCover(bookId) {
+        try { return localStorage.getItem(STORAGE_PREFIX + bookId); } catch (e) { return null; }
+      }
+      function saveCustomCover(bookId, dataUrl) {
+        try {
+          localStorage.setItem(STORAGE_PREFIX + bookId, dataUrl);
+          return true;
+        } catch (e) {
+          showToast('Image too large for browser storage. Applied for this session.');
+          return false;
+        }
+      }
+      function clearCustomCover(bookId) {
+        try { localStorage.removeItem(STORAGE_PREFIX + bookId); } catch (e) {}
       }
 
-      function createSilkWave(width, height, colorHex, opacity) {
-        const geom = new THREE.PlaneGeometry(width, height, 28, 18);
-        const mat = new THREE.MeshStandardMaterial({
-          color: colorHex,
-          roughness: 0.7,
-          metalness: 0.15,
-          transparent: true,
-          opacity: opacity,
-          side: THREE.DoubleSide,
-          depthWrite: false
+      let toastTimer;
+      function showToast(msg) {
+        const bar = document.getElementById('toast-bar');
+        if (!bar) return;
+        bar.textContent = msg;
+        bar.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => bar.classList.remove('show'), 3200);
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = text.split(' ');
+        let line = '', lines = [];
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line + (line ? ' ' : '') + words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) lines.push(line);
+        if (maxLines && lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+          lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, '') + '...';
+        }
+        const totalHeight = lines.length * lineHeight;
+        let startY = y - totalHeight / 2 + lineHeight / 2;
+        lines.forEach((l) => {
+          ctx.fillText(l, x, startY);
+          startY += lineHeight;
         });
-        const mesh = new THREE.Mesh(geom, mat);
-        mesh.userData.basePos = Float32Array.from(geom.attributes.position.array);
-        return mesh;
       }
 
-      function initThree() {
-        const canvas = document.getElementById('webgl-canvas');
-        scene = new THREE.Scene();
-        clock = new THREE.Clock();
+      function drawOrnateBorder(ctx, W, H, color, inset = 28) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(inset + 8, inset + 8, W - (inset + 8) * 2, H - (inset + 8) * 2);
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = color;
+        [[inset, inset], [W - inset, inset], [inset, H - inset], [W - inset, H - inset]].forEach(([cx, cy]) => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 5); ctx.lineTo(cx + 5, cy);
+          ctx.lineTo(cx, cy + 5); ctx.lineTo(cx - 5, cy);
+          ctx.closePath(); ctx.fill();
+        });
+        ctx.restore();
+      }
 
-        camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.z = 14;
+      function drawCrownCrest(ctx, cx, cy, scale, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-28, 12); ctx.lineTo(-34, -12); ctx.lineTo(-14, 0);
+        ctx.lineTo(0, -22); ctx.lineTo(14, 0); ctx.lineTo(34, -12); ctx.lineTo(28, 12);
+        ctx.closePath(); ctx.stroke();
+        ctx.fillRect(-28, 16, 56, 3);
+        ctx.beginPath();
+        ctx.arc(0, -26, 3, 0, Math.PI * 2);
+        ctx.arc(-34, -16, 2.5, 0, Math.PI * 2);
+        ctx.arc(34, -16, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
+      function drawCrimsonRose(ctx, cx, cy, scale) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+        for (let r = 42; r > 6; r -= 7) {
+          ctx.beginPath();
+          ctx.fillStyle = r % 14 === 0 ? '#5c0c20' : '#851633';
+          for (let a = 0; a < 5; a++) {
+            const ang = (a * Math.PI * 2) / 5 + r * 0.15;
+            ctx.ellipse(Math.cos(ang) * r * 0.35, Math.sin(ang) * r * 0.35, r * 0.52, r * 0.36, ang, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
-        // Moonlight & Champagne Rim Lighting
-        const ambient = new THREE.AmbientLight(0xd9d4e3, 0.75);
-        scene.add(ambient);
+      function drawCrescent(ctx, cx, cy, r, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0.25 * Math.PI, 1.75 * Math.PI, false);
+        ctx.arc(cx + r * 0.42, cy - r * 0.1, r * 0.82, 1.65 * Math.PI, 0.35 * Math.PI, true);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
 
-        const moonLight = new THREE.DirectionalLight(0xfff5e4, 1.35);
-        moonLight.position.set(8, 10, 9);
-        scene.add(moonLight);
+      function drawFourPointStar(ctx, cx, cy, r, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
 
-        const rimLight = new THREE.PointLight(0xd9c29c, 1.1, 35);
-        rimLight.position.set(-9, -6, 6);
-        scene.add(rimLight);
+      function generateBookCover(book, forceRegen = false) {
+        if (COVER_CACHE[book.id] && !forceRegen) return COVER_CACHE[book.id];
 
-        // 1. Floating 3D Ivory-White Petals across Z-depth
-        const petalGeom = createPetalGeometry();
-        const petalCount = window.innerWidth < 640 ? 22 : 34;
+        const W = 512, H = 768;
+        const fc = document.createElement('canvas');
+        fc.width = W; fc.height = H;
+        const ctx = fc.getContext('2d');
 
-        for (let i = 0; i < petalCount; i++) {
-          const mat = new THREE.MeshStandardMaterial({
-            color: i % 3 === 0 ? 0xf7f2e8 : 0xeae2d6,
-            roughness: 0.42,
-            metalness: 0.06,
-            transparent: true,
-            opacity: 0.52 + Math.random() * 0.36,
-            side: THREE.DoubleSide
-          });
-          const mesh = new THREE.Mesh(petalGeom, mat);
-          const scale = 0.28 + Math.random() * 0.48;
-          mesh.scale.set(scale, scale, scale);
+        let spineBg = '#120d14', spineText = '#d8b982', backBg = '#0c0b10';
 
-          mesh.position.set(
-            (Math.random() - 0.5) * 24,
-            (Math.random() - 0.5) * 16,
-            (Math.random() - 0.5) * 10
-          );
-          mesh.rotation.set(
-            Math.random() * Math.PI,
-            Math.random() * Math.PI,
-            Math.random() * Math.PI
-          );
+        if (book.coverTheme === 'professors-obsession') {
+          spineBg = '#731e36'; spineText = '#f9e6ec'; backBg = '#3b101d';
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, H * 0.72);
+          bg.addColorStop(0, '#f7dee6'); bg.addColorStop(0.58, '#e5b8c5'); bg.addColorStop(1, '#8c314b');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          drawCrimsonRose(ctx, 88, 675, 1.55);
+          drawCrimsonRose(ctx, 165, 725, 1.1);
+          drawOrnateBorder(ctx, W, H, 'rgba(107, 18, 43, 0.55)', 26);
 
-          mesh.userData = {
-            speedY: 0.008 + Math.random() * 0.014,
-            speedX: (Math.random() - 0.5) * 0.008,
-            rotSpeedX: (Math.random() - 0.5) * 0.012,
-            rotSpeedY: (Math.random() - 0.5) * 0.015,
-            swayAmp: 0.004 + Math.random() * 0.008,
-            phase: Math.random() * Math.PI * 2
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#5c0e24';
+          ctx.font = '600 22px "Cinzel", serif';
+          ctx.fillText('R A I N B O W', W / 2, 92);
+          drawCrownCrest(ctx, W / 2, 134, 0.55, '#6b122b');
+
+          ctx.fillStyle = '#6b122b';
+          ctx.font = 'italic 600 66px "Cormorant Garamond", serif';
+          ctx.fillText("Professor's", W / 2, 324);
+          ctx.fillStyle = '#4a091b';
+          ctx.font = '700 54px "Cinzel", serif';
+          ctx.fillText('OBSESSION', W / 2, 398);
+
+          ctx.strokeStyle = 'rgba(107, 18, 43, 0.6)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(150, 436); ctx.lineTo(W - 150, 436); ctx.stroke();
+
+          ctx.fillStyle = '#5c1428';
+          ctx.font = 'italic 500 24px "Cormorant Garamond", serif';
+          wrapCanvasText(ctx, 'He called it love. She knew it as pain.', W / 2, 502, 360, 32, 3);
+          ctx.fillStyle = 'rgba(74, 9, 27, 0.8)';
+          ctx.font = '600 15px "Cinzel", serif';
+          ctx.fillText('PUBLISHED EDITION', W / 2, 692);
+        } else if (book.coverTheme === 'sinful-bloodline') {
+          spineBg = '#1c060c'; spineText = '#d8b982'; backBg = '#0b0507';
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 30, W * 0.5, H * 0.5, H * 0.78);
+          bg.addColorStop(0, '#360a16'); bg.addColorStop(0.55, '#120a0e'); bg.addColorStop(1, '#060508');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          drawOrnateBorder(ctx, W, H, '#d8b982', 26);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#d8b982';
+          ctx.font = '500 16px "Cinzel", serif';
+          ctx.fillText('BLOODLINE SERIES  ·  BOOK I', W / 2, 92);
+          drawCrownCrest(ctx, W / 2, 225, 1.15, '#d8b982');
+
+          const tGrad = ctx.createLinearGradient(0, 320, 0, 440);
+          tGrad.addColorStop(0, '#fff7e6'); tGrad.addColorStop(0.5, '#d8b982'); tGrad.addColorStop(1, '#a8844c');
+          ctx.fillStyle = tGrad;
+          ctx.font = '700 54px "Cinzel", serif';
+          ctx.fillText('SINFUL', W / 2, 370);
+          ctx.font = '600 46px "Cinzel", serif';
+          ctx.fillText('BLOODLINE', W / 2, 432);
+
+          ctx.fillStyle = 'rgba(245, 239, 230, 0.74)';
+          ctx.font = 'italic 400 22px "Cormorant Garamond", serif';
+          ctx.fillText('Power runs deeper than blood.', W / 2, 494);
+          ctx.fillStyle = '#d8b982';
+          ctx.font = '600 22px "Cinzel", serif';
+          ctx.fillText('R A I N B O W', W / 2, 688);
+        } else {
+          const palettes = {
+            'his-saanjh': { c1: '#101d38', c2: '#080f1f', c3: '#04060d', acc: '#e8c98a', motif: 'arch' },
+            'vow-silence': { c1: '#0f2b22', c2: '#081712', c3: '#040a08', acc: '#e2c588', motif: 'mandala' },
+            'bahus-rathore': { c1: '#3b0f1b', c2: '#1a070d', c3: '#080406', acc: '#e8c98a', motif: 'arch' },
+            'jannat': { c1: '#0d2c30', c2: '#07191c', c3: '#04090b', acc: '#e8d5b5', motif: 'moon' },
+            'owned-beast': { c1: '#261014', c2: '#12090b', c3: '#060507', acc: '#c9384b', motif: 'noir' },
+            'awarapan': { c1: '#1c1e26', c2: '#0e1016', c3: '#050608', acc: '#d8b982', motif: 'shards' },
+            'yashree': { c1: '#2b1e10', c2: '#140e08', c3: '#070605', acc: '#d8b982', motif: 'crown' },
+            'junoon': { c1: '#380e1d', c2: '#1a070e', c3: '#080406', acc: '#f0cad4', motif: 'stars' },
+            'little-world': { c1: '#2b2016', c2: '#15100b', c3: '#080605', acc: '#e8d5b5', motif: 'stars' }
           };
+          const p = palettes[book.coverTheme] || palettes['little-world'];
+          spineBg = p.c2; spineText = p.acc; backBg = p.c3;
 
-          scene.add(mesh);
-          petals.push(mesh);
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 30, W * 0.5, H * 0.5, H * 0.78);
+          bg.addColorStop(0, p.c1); bg.addColorStop(0.58, p.c2); bg.addColorStop(1, p.c3);
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          drawOrnateBorder(ctx, W, H, p.acc, 26);
+
+          ctx.save();
+          if (p.motif === 'arch') {
+            ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.45; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(116, 610); ctx.lineTo(116, 250);
+            ctx.quadraticCurveTo(116, 130, W / 2, 115); ctx.quadraticCurveTo(W - 116, 130, W - 116, 250);
+            ctx.lineTo(W - 116, 610); ctx.stroke();
+          } else if (p.motif === 'moon') {
+            drawCrescent(ctx, W / 2, 205, 42, p.acc);
+            drawFourPointStar(ctx, W / 2 + 54, 175, 10, '#f5efe6');
+          } else if (p.motif === 'crown') {
+            drawCrownCrest(ctx, W / 2, 205, 1.0, p.acc);
+          } else if (p.motif === 'mandala') {
+            ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.38; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(W / 2, 210, 56, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(W / 2, 210, 38, 0, Math.PI * 2); ctx.stroke();
+            drawFourPointStar(ctx, W / 2, 210, 14, p.acc);
+          } else if (p.motif === 'shards') {
+            ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.28; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(80, 120); ctx.lineTo(240, 290); ctx.lineTo(140, 480);
+            ctx.moveTo(430, 160); ctx.lineTo(270, 310); ctx.lineTo(390, 560);
+            ctx.stroke();
+          } else if (p.motif === 'noir') {
+            ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.5; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(180, 150); ctx.lineTo(332, 280); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(332, 150); ctx.lineTo(180, 280); ctx.stroke();
+          } else {
+            drawFourPointStar(ctx, W / 2, 195, 16, p.acc);
+            drawFourPointStar(ctx, W / 2 - 70, 230, 7, '#f5efe6');
+            drawFourPointStar(ctx, W / 2 + 75, 220, 8, p.acc);
+          }
+          ctx.restore();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = p.acc;
+          ctx.font = '500 15px "Cinzel", serif';
+          ctx.fillText(book.seriesLabel.toUpperCase(), W / 2, 88);
+
+          ctx.fillStyle = '#f5efe6';
+          ctx.font = '600 40px "Cinzel", serif';
+          wrapCanvasText(ctx, book.title.toUpperCase(), W / 2, 390, 370, 52, 3);
+
+          ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.65; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(175, 515); ctx.lineTo(W - 175, 515); ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = p.acc;
+          ctx.font = '600 20px "Cinzel", serif';
+          ctx.fillText('R A I N B O W', W / 2, 688);
         }
 
-        // 2. Shimmering Champagne-Gold & Silver Stardust Particles
-        const starCount = window.innerWidth < 640 ? 110 : 185;
-        const starPositions = new Float32Array(starCount * 3);
-        const starColors = new Float32Array(starCount * 3);
-        const goldColor = new THREE.Color(0xe5cfa5);
-        const silverColor = new THREE.Color(0xe8e6ef);
+        // SPINE (96 x 768)
+        const sc = document.createElement('canvas');
+        sc.width = 96; sc.height = 768;
+        const sctx = sc.getContext('2d');
+        sctx.fillStyle = spineBg; sctx.fillRect(0, 0, 96, 768);
+        sctx.strokeStyle = 'rgba(216, 185, 130, 0.35)'; sctx.lineWidth = 2;
+        sctx.strokeRect(4, 20, 88, 728);
+        sctx.save();
+        sctx.translate(48, 384); sctx.rotate(-Math.PI / 2);
+        sctx.fillStyle = spineText; sctx.font = '600 22px "Cinzel", serif';
+        sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+        sctx.fillText(book.spineTitle, 0, 0);
+        sctx.restore();
 
-        for (let i = 0; i < starCount; i++) {
-          starPositions[i * 3] = (Math.random() - 0.5) * 26;
-          starPositions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-          starPositions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+        // BACK COVER (512 x 768)
+        const bc = document.createElement('canvas');
+        bc.width = W; bc.height = H;
+        const bctx = bc.getContext('2d');
+        bctx.fillStyle = backBg; bctx.fillRect(0, 0, W, H);
+        drawOrnateBorder(bctx, W, H, 'rgba(216, 185, 130, 0.4)', 28);
 
-          const c = Math.random() > 0.45 ? goldColor : silverColor;
-          starColors[i * 3] = c.r;
-          starColors[i * 3 + 1] = c.g;
-          starColors[i * 3 + 2] = c.b;
+        bctx.textAlign = 'center';
+        bctx.fillStyle = '#d8b982';
+        bctx.font = '600 18px "Cinzel", serif';
+        bctx.fillText(book.title.toUpperCase(), W / 2, 115);
+
+        bctx.fillStyle = 'rgba(245, 239, 230, 0.82)';
+        bctx.font = 'italic 400 24px "Cormorant Garamond", serif';
+        wrapCanvasText(bctx, book.synopsis, W / 2, 330, 360, 34, 8);
+
+        bctx.fillStyle = '#d8b982';
+        bctx.font = '500 15px "Cinzel", serif';
+        bctx.fillText('@RAINBOW_3066  ·  OFFICIAL EDITION', W / 2, 575);
+
+        bctx.fillStyle = '#f5efe6';
+        bctx.fillRect(W / 2 - 76, 615, 152, 66);
+        bctx.fillStyle = '#09090d';
+        for (let bx = 0; bx < 34; bx++) {
+          bctx.fillRect(W / 2 - 64 + bx * 3.8, 623, (bx % 3 === 0) ? 3 : 1.5, 40);
         }
+        bctx.font = '500 10px monospace';
+        bctx.fillText('ISBN 978-93-3066-2026', W / 2, 675);
 
-        const starGeom = new THREE.BufferGeometry();
-        starGeom.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-        starGeom.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+        // INNER TITLE PAGE (For Open-Cover 3D View)
+        const ic = document.createElement('canvas');
+        ic.width = W; ic.height = H;
+        const ictx = ic.getContext('2d');
+        ictx.fillStyle = '#f4ece0'; ictx.fillRect(0, 0, W, H);
+        drawOrnateBorder(ictx, W, H, 'rgba(138, 108, 62, 0.45)', 36);
+        ictx.textAlign = 'center';
+        ictx.fillStyle = '#7c5d30';
+        ictx.font = '500 14px "Cinzel", serif';
+        ictx.fillText('OFFICIAL COLLECTOR EDITION', W / 2, 120);
+        ictx.fillStyle = '#1b1410';
+        ictx.font = '600 34px "Cinzel", serif';
+        wrapCanvasText(ictx, book.title.toUpperCase(), W / 2, 270, 360, 44, 3);
+        ictx.fillStyle = '#5c4524';
+        ictx.font = 'italic 500 24px "Cormorant Garamond", serif';
+        ictx.fillText('by Rainbow (@rainbow_3066)', W / 2, 380);
+        ictx.strokeStyle = 'rgba(138, 108, 62, 0.5)'; ictx.lineWidth = 1.2;
+        ictx.beginPath(); ictx.moveTo(160, 440); ictx.lineTo(W - 160, 440); ictx.stroke();
+        ictx.fillStyle = '#6b122b';
+        ictx.font = 'italic 600 32px "Cormorant Garamond", serif';
+        ictx.fillText('With love, Rainbow', W / 2, 540);
+        ictx.fillStyle = '#7c5d30';
+        ictx.font = '500 13px "Cinzel", serif';
+        ictx.fillText('INDRADHANUSH KI KIRNEIN', W / 2, 665);
 
-        const starMat = new THREE.PointsMaterial({
-          size: 0.22,
-          map: createGlowTexture(),
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.78,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        stardustMesh = new THREE.Points(starGeom, starMat);
-        scene.add(stardustMesh);
-
-        // 3. Ethereal Smoky-Silk Organza Waves (Top-Right & Bottom-Left)
-        silkTopRight = createSilkWave(11, 6, 0x9b9286, 0.09);
-        silkTopRight.position.set(7.5, 4.8, -3.5);
-        silkTopRight.rotation.set(-0.25, -0.3, -0.45);
-        scene.add(silkTopRight);
-
-        silkBottomLeft = createSilkWave(12, 6.5, 0xa89b88, 0.1);
-        silkBottomLeft.position.set(-7.5, -4.8, -3.2);
-        silkBottomLeft.rotation.set(0.2, 0.35, -0.35);
-        scene.add(silkBottomLeft);
+        const savedUrl = getSavedCustomCover(book.id);
+        const result = {
+          frontUrl: savedUrl || fc.toDataURL('image/jpeg', 0.9),
+          isCustom: Boolean(savedUrl),
+          spineUrl: sc.toDataURL('image/jpeg', 0.9),
+          backUrl: bc.toDataURL('image/jpeg', 0.9),
+          frontCanvas: fc, spineCanvas: sc, backCanvas: bc, innerCanvas: ic,
+          spineBg
+        };
+        COVER_CACHE[book.id] = result;
+        return result;
       }
 
-      function animateSilk(mesh, time, offset) {
-        const pos = mesh.geometry.attributes.position;
-        const base = mesh.userData.basePos;
+      /* =========================================================
+         3. UNIFIED ADAPTIVE THREE.JS AMBIENT CANVAS
+      ========================================================= */
+      let bgScene, bgCamera, bgRenderer, bgClock;
+      let bgPetals = [], bgStardust = null, bgPaused = false;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024;
+      const isMobile = window.innerWidth < 768;
+      let targetParallaxX = 0, targetParallaxY = 0;
+
+      function createGlowSprite() {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        g.addColorStop(0, 'rgba(255,248,232,1)');
+        g.addColorStop(0.4, 'rgba(216,185,130,0.55)');
+        g.addColorStop(1, 'rgba(216,185,130,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function createPetalGeo() {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, -0.45);
+        shape.bezierCurveTo(0.34, -0.3, 0.42, 0.16, 0.12, 0.48);
+        shape.quadraticCurveTo(0, 0.4, -0.12, 0.48);
+        shape.bezierCurveTo(-0.42, 0.16, -0.34, -0.3, 0, -0.45);
+        const geo = new THREE.ShapeGeometry(shape, 7);
+        const pos = geo.attributes.position;
         for (let i = 0; i < pos.count; i++) {
-          const ix = i * 3;
-          const x = base[ix];
-          const y = base[ix + 1];
-          const wave = Math.sin(x * 0.55 + time * 0.65 + offset) * 0.55 +
-                       Math.cos(y * 0.7 + time * 0.45 + offset) * 0.35;
-          pos.setZ(i, wave);
+          pos.setZ(i, pos.getX(i) * pos.getX(i) * 0.35 + pos.getY(i) * pos.getY(i) * 0.12);
         }
-        pos.needsUpdate = true;
+        geo.computeVertexNormals();
+        return geo;
       }
 
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
+      function initBgThree() {
+        try {
+          const canvas = document.getElementById('bg-webgl-canvas');
+          bgScene = new THREE.Scene();
+          bgClock = new THREE.Clock();
+          bgCamera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 80);
+          bgCamera.position.z = 14;
 
-        // Smooth pointer interpolation
-        pointer.x += (pointer.targetX - pointer.x) * 0.055;
-        pointer.y += (pointer.targetY - pointer.y) * 0.055;
+          bgRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile, powerPreference: 'high-performance' });
+          bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
+          bgRenderer.setSize(window.innerWidth, window.innerHeight);
 
-        // Subtle camera parallax
-        camera.position.x = pointer.x * 1.1;
-        camera.position.y = -pointer.y * 0.75;
-        camera.lookAt(0, 0, 0);
+          bgScene.add(new THREE.AmbientLight(0xd9d4e3, 0.75));
+          const dirLight = new THREE.DirectionalLight(0xfff5e4, 1.2);
+          dirLight.position.set(6, 9, 8);
+          bgScene.add(dirLight);
 
-        // Update 3D Petals
-        for (let i = 0; i < petals.length; i++) {
-          const p = petals[i];
+          const petalCount = isMobile ? 24 : 50;
+          const petalGeo = createPetalGeo();
+          const petalMat = new THREE.MeshStandardMaterial({
+            color: 0xf5efe6, roughness: 0.48, metalness: 0.05,
+            transparent: true, opacity: 0.52, side: THREE.DoubleSide
+          });
+
+          for (let i = 0; i < petalCount; i++) {
+            const mesh = new THREE.Mesh(petalGeo, petalMat);
+            const s = 0.2 + Math.random() * 0.34;
+            mesh.scale.set(s, s, s);
+            mesh.position.set((Math.random() - 0.5) * 24, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 10);
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            mesh.userData = {
+              vy: 0.006 + Math.random() * 0.009,
+              vx: (Math.random() - 0.5) * 0.004,
+              rx: (Math.random() - 0.5) * 0.009,
+              ry: (Math.random() - 0.5) * 0.011,
+              phase: Math.random() * Math.PI * 2
+            };
+            bgScene.add(mesh);
+            bgPetals.push(mesh);
+          }
+
+          const starCount = isMobile ? 45 : 95;
+          const positions = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 26;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          bgStardust = new THREE.Points(starGeo, new THREE.PointsMaterial({
+            size: isMobile ? 0.2 : 0.24,
+            map: createGlowSprite(),
+            transparent: true, opacity: 0.72,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          bgScene.add(bgStardust);
+
+          if (!prefersReducedMotion) renderBgFrame();
+          else bgRenderer.render(bgScene, bgCamera);
+        } catch (err) {
+          console.warn('WebGL background fallback:', err);
+        }
+      }
+
+      function renderBgFrame() {
+        requestAnimationFrame(renderBgFrame);
+        if (document.hidden || bgPaused) return;
+        const t = bgClock.getElapsedTime();
+
+        bgCamera.position.x += (targetParallaxX - bgCamera.position.x) * 0.04;
+        bgCamera.position.y += (targetParallaxY - bgCamera.position.y) * 0.04;
+
+        for (let i = 0; i < bgPetals.length; i++) {
+          const p = bgPetals[i];
           const d = p.userData;
-          p.position.y -= d.speedY;
-          p.position.x += d.speedX + Math.sin(t * 0.9 + d.phase) * d.swayAmp;
-          p.rotation.x += d.rotSpeedX;
-          p.rotation.y += d.rotSpeedY;
-
-          if (p.position.y < -9) {
-            p.position.y = 9;
+          p.position.y -= d.vy;
+          p.position.x += d.vx + Math.sin(t * 0.75 + d.phase) * 0.004;
+          p.rotation.x += d.rx;
+          p.rotation.y += d.ry;
+          if (p.position.y < -9.5) {
+            p.position.y = 9.5;
             p.position.x = (Math.random() - 0.5) * 24;
           }
         }
-
-        // Update Rising Stardust
-        if (stardustMesh) {
-          const pos = stardustMesh.geometry.attributes.position;
+        if (bgStardust) {
+          const pos = bgStardust.geometry.attributes.position;
           for (let i = 0; i < pos.count; i++) {
-            let y = pos.getY(i) + 0.0045;
-            if (y > 9) y = -9;
+            let y = pos.getY(i) + 0.004;
+            if (y > 9.5) y = -9.5;
             pos.setY(i, y);
           }
           pos.needsUpdate = true;
-          stardustMesh.rotation.y = t * 0.02;
+          bgStardust.rotation.y = t * 0.015;
         }
-
-        // Update Organza Silk Waves
-        if (silkTopRight) animateSilk(silkTopRight, t, 0);
-        if (silkBottomLeft) animateSilk(silkBottomLeft, t, 2.2);
-
-        // Update CSS Multi-Plane Parallax
-        updateCSSParallax();
-
-        renderer.render(scene, camera);
+        bgRenderer.render(bgScene, bgCamera);
       }
 
-      /* =========================================================
-         2. MULTI-PLANE CSS 3D PARALLAX (MOUSE & TOUCH)
-      ========================================================= */
-      const celestialLayer = document.getElementById('celestial-layer');
-      const floralLayer = document.getElementById('floral-layer');
-      const title3DWrapper = document.getElementById('title-3d-wrapper');
-
-      function updateCSSParallax() {
-        const px = pointer.x;
-        const py = pointer.y;
-        celestialLayer.style.transform = `translate3d(${px * -12}px, ${py * -10}px, 0)`;
-        floralLayer.style.transform = `translate3d(${px * -24}px, ${py * -18}px, 0)`;
-        title3DWrapper.style.transform = `rotateY(${px * 9}deg) rotateX(${py * -7}deg)`;
+      if (!isTouchDevice) {
+        window.addEventListener('pointermove', (e) => {
+          targetParallaxX = ((e.clientX / window.innerWidth) - 0.5) * 0.9;
+          targetParallaxY = -((e.clientY / window.innerHeight) - 0.5) * 0.6;
+        }, { passive: true });
       }
 
-      function handlePointerMove(clientX, clientY) {
-        pointer.targetX = (clientX / window.innerWidth - 0.5) * 2;
-        pointer.targetY = (clientY / window.innerHeight - 0.5) * 2;
-      }
-
-      window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length > 0) {
-          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-
+      let resizeTimer;
       window.addEventListener('resize', () => {
-        if (!camera || !renderer) return;
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (!bgCamera || !bgRenderer) return;
+          bgCamera.aspect = window.innerWidth / window.innerHeight;
+          bgCamera.updateProjectionMatrix();
+          bgRenderer.setSize(window.innerWidth, window.innerHeight);
+        }, 120);
       });
 
       /* =========================================================
-         3. CHOREOGRAPHED 3D MOTION-GRAPHIC INTRO SEQUENCE
+         4. SCROLL PROGRESS & MOBILE DRAWER
+      ========================================================= */
+      const scrollProgress = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        scrollProgress.style.width = pct + '%';
+      }, { passive: true });
+
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      document.getElementById('open-drawer-btn').addEventListener('click', () => {
+        mobileDrawer.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+      });
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', closeDrawer));
+
+      /* =========================================================
+         5. GLITCH-FREE 3D INTRO CHOREOGRAPHY
       ========================================================= */
       const WORD = 'RAINBOW';
-      const lettersContainer = document.getElementById('rainbow-letters');
-      const sheenOverlay = document.getElementById('sheen-overlay');
-      const ornamentLine = document.getElementById('ornament-line');
-      const authorRole = document.getElementById('author-role');
-      const subtitleMeta = document.getElementById('subtitle-meta');
-      const poeticAccent = document.getElementById('poetic-accent');
-      const ctaWrap = document.getElementById('cta-enter-wrap');
+      const introOverlay = document.getElementById('intro-overlay');
+      const mainHub = document.getElementById('main-hub');
+      const lettersWrap = document.getElementById('rainbow-letters');
+      const sheenWrap = document.getElementById('sheen-wrap');
+      const introCelestial = document.getElementById('intro-celestial');
+      const introDivider = document.getElementById('intro-divider');
+      const introRole = document.getElementById('intro-role');
+      const introTagline = document.getElementById('intro-tagline');
+      const introCta = document.getElementById('intro-cta');
+      let introTimers = [];
 
-      let sequenceTimers = [];
-
-      function clearTimers() {
-        sequenceTimers.forEach((id) => clearTimeout(id));
-        sequenceTimers = [];
+      function clearIntroTimers() {
+        introTimers.forEach(clearTimeout);
+        introTimers = [];
       }
 
-      function buildLetters() {
-        lettersContainer.innerHTML = '';
+      function playIntro() {
+        clearIntroTimers();
+        document.body.classList.add('lock-scroll');
+        introOverlay.classList.remove('is-hidden');
+        mainHub.classList.remove('visible');
+
+        introCelestial.classList.remove('lit');
+        sheenWrap.classList.remove('sweep');
+        [introDivider, introRole, introTagline, introCta].forEach(el => el.classList.remove('show'));
+
+        lettersWrap.innerHTML = '';
+        const letterEls = [];
         for (let i = 0; i < WORD.length; i++) {
           const span = document.createElement('span');
           span.className = 'letter-3d';
           span.textContent = WORD[i];
-          lettersContainer.appendChild(span);
+          lettersWrap.appendChild(span);
+          letterEls.push(span);
         }
-      }
 
-      function playIntroSequence() {
-        clearTimers();
+        introTimers.push(setTimeout(() => introCelestial.classList.add('lit'), 100));
 
-        // Ensure we are on the Intro Stage
-        const introStage = document.getElementById('intro-stage');
-        const worldPreview = document.getElementById('world-preview');
-        introStage.classList.remove('zoom-out');
-        worldPreview.classList.remove('active');
-        worldPreview.setAttribute('aria-hidden', 'true');
-
-        // Reset elements to dark stillness
-        celestialLayer.classList.remove('lit');
-        floralLayer.classList.remove('lit');
-        sheenOverlay.classList.remove('sweep');
-        ornamentLine.classList.remove('show');
-        authorRole.classList.remove('show');
-        subtitleMeta.classList.remove('show');
-        poeticAccent.classList.remove('show');
-        ctaWrap.classList.remove('show');
-
-        buildLetters();
-        const letterEls = lettersContainer.querySelectorAll('.letter-3d');
-
-        // Stage 1: Moonlight, hanging star threads & blossoms illuminate
-        sequenceTimers.push(setTimeout(() => {
-          celestialLayer.classList.add('lit');
-          floralLayer.classList.add('lit');
-        }, 250));
-
-        // Stage 2: Letter-by-letter 3D reveal of RAINBOW
-        const startDelay = 850;
-        const stagger = 175;
+        const startDelay = 360, stagger = 105;
         letterEls.forEach((el, idx) => {
-          sequenceTimers.push(setTimeout(() => {
+          introTimers.push(setTimeout(() => {
             el.classList.add('reveal');
+            introTimers.push(setTimeout(() => el.classList.add('settled'), 920));
           }, startDelay + idx * stagger));
         });
 
-        // Specular Light Sheen sweep across assembled title
-        const sheenTime = startDelay + WORD.length * stagger + 350;
-        sequenceTimers.push(setTimeout(() => {
-          sheenOverlay.classList.add('sweep');
-        }, sheenTime));
-
-        // Stage 3: Glowing ornamental line & AUTHOR ✦
-        sequenceTimers.push(setTimeout(() => {
-          ornamentLine.classList.add('show');
-        }, 2650));
-
-        sequenceTimers.push(setTimeout(() => {
-          authorRole.classList.add('show');
-        }, 2950));
-
-        // Stage 4: Subtitle & Poetic Accent
-        sequenceTimers.push(setTimeout(() => {
-          subtitleMeta.classList.add('show');
-        }, 3550));
-
-        sequenceTimers.push(setTimeout(() => {
-          poeticAccent.classList.add('show');
-        }, 3950));
-
-        // Stage 5: Glass-and-Champagne-Gold CTA Button (~4.5s)
-        sequenceTimers.push(setTimeout(() => {
-          ctaWrap.classList.add('show');
-        }, 4450));
+        introTimers.push(setTimeout(() => sheenWrap.classList.add('sweep'), startDelay + WORD.length * stagger + 140));
+        introTimers.push(setTimeout(() => introDivider.classList.add('show'), 1320));
+        introTimers.push(setTimeout(() => introRole.classList.add('show'), 1500));
+        introTimers.push(setTimeout(() => introTagline.classList.add('show'), 1720));
+        introTimers.push(setTimeout(() => introCta.classList.add('show'), 1960));
       }
 
+      function enterMainHub() {
+        clearIntroTimers();
+        introOverlay.classList.add('is-hidden');
+        document.body.classList.remove('lock-scroll');
+        requestAnimationFrame(() => mainHub.classList.add('visible'));
+      }
+
+      document.getElementById('enter-world-btn').addEventListener('click', enterMainHub);
+      document.getElementById('skip-intro-btn').addEventListener('click', enterMainHub);
+      document.getElementById('replay-intro-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        playIntro();
+      });
+
       /* =========================================================
-         4. INTERACTIVE CONTROLS & TRANSITIONS
+         6. SINGLE UNIFIED SIGNED EDITIONS CONFIGURATOR
       ========================================================= */
-      document.getElementById('replay-btn').addEventListener('click', () => {
-        playIntroSequence();
+      const SIGNED_EDITIONS = {
+        single: {
+          badge: 'Limited Stock · Free Pan-India Shipping',
+          title: 'SINFUL BLOODLINE',
+          subtitle: "Author-Signed Collector's Edition",
+          paperbackPrice: 650,
+          hardcoverPrice: 750,
+          ctaLabel: 'Reserve Sinful Bloodline (Official Form)',
+          ctaUrl: 'https://forms.gle/3eyNosT4DrpxdtD67',
+          specs: ['Bloodline Series · Book I', 'Approx. 780 Pages', 'Hand-Signed'],
+          perks: [
+            "Author's Authentic Hand Signature & Custom Name Dedication",
+            'Approx. 780-Page Premium Collector Print Edition',
+            'Reserve 1 to 3 Copies While Limited Stock Lasts',
+            'Free Tracked Pan-India Shipping Included'
+          ]
+        },
+        combo: {
+          badge: 'Exclusive Bundle · Limited 10 Slots Only',
+          title: "COLLECTOR'S SIGNED COMBO",
+          subtitle: "Sinful Bloodline + Professor's Obsession",
+          paperbackPrice: 899,
+          hardcoverPrice: 1000,
+          ctaLabel: "Reserve Collector's Combo (Official Form)",
+          ctaUrl: 'https://forms.gle/2V6fmVb7H2d131FAA',
+          specs: ['2 Signed Books', 'Handwritten Letter', 'Custom Bookmarks', 'Freebies'],
+          perks: [
+            "Both Books Personally Hand-Signed by Rainbow",
+            'Personal Handwritten Letter from the Author',
+            'Custom Designer Collector Bookmarks Included',
+            'Exclusive Collector Freebies & Free Pan-India Shipping'
+          ]
+        }
+      };
+
+      let activeEditionKey = 'single';
+      let activeFormat = 'hardcover';
+      let activeQty = 1;
+
+      function syncSignedCoverPreviews() {
+        const sb = BOOKS.find(b => b.id === 'sinful-bloodline');
+        const po = BOOKS.find(b => b.id === 'professors-obsession');
+        if (sb) {
+          const c = generateBookCover(sb);
+          const s1 = document.getElementById('signed-cover-single');
+          const c1 = document.getElementById('signed-cover-combo-1');
+          if (s1) s1.style.backgroundImage = `url('${c.frontUrl}')`;
+          if (c1) c1.style.backgroundImage = `url('${c.frontUrl}')`;
+        }
+        if (po) {
+          const c = generateBookCover(po);
+          const c2 = document.getElementById('signed-cover-combo-2');
+          if (c2) c2.style.backgroundImage = `url('${c.frontUrl}')`;
+        }
+      }
+
+      function renderSignedConfigurator() {
+        const cfg = SIGNED_EDITIONS[activeEditionKey];
+        const isSingle = activeEditionKey === 'single';
+
+        document.getElementById('tab-single').classList.toggle('active', isSingle);
+        document.getElementById('tab-single').setAttribute('aria-selected', String(isSingle));
+        document.getElementById('tab-combo').classList.toggle('active', !isSingle);
+        document.getElementById('tab-combo').setAttribute('aria-selected', String(!isSingle));
+
+        const stageSingle = document.getElementById('stage-single');
+        const stageCombo = document.getElementById('stage-combo');
+        stageSingle.classList.toggle('hidden', !isSingle);
+        stageSingle.classList.toggle('flex', isSingle);
+        stageCombo.classList.toggle('hidden', isSingle);
+        stageCombo.classList.toggle('flex', !isSingle);
+
+        document.getElementById('edition-badge-text').textContent = cfg.badge;
+        document.getElementById('edition-title').textContent = cfg.title;
+        document.getElementById('edition-subtitle').textContent = cfg.subtitle;
+
+        const pbBtn = document.getElementById('fmt-paperback');
+        const hcBtn = document.getElementById('fmt-hardcover');
+        pbBtn.textContent = `Paperback — ₹${cfg.paperbackPrice.toLocaleString('en-IN')}`;
+        hcBtn.textContent = `Hardcover — ₹${cfg.hardcoverPrice.toLocaleString('en-IN')}`;
+        pbBtn.classList.toggle('active', activeFormat === 'paperback');
+        hcBtn.classList.toggle('active', activeFormat === 'hardcover');
+
+        const formatLabel = activeFormat === 'paperback' ? 'Paperback' : 'Hardcover';
+        document.getElementById('signed-format-pill').textContent = formatLabel;
+        document.getElementById('combo-format-pill').textContent = `${formatLabel} Combo`;
+
+        const unitPrice = activeFormat === 'paperback' ? cfg.paperbackPrice : cfg.hardcoverPrice;
+        document.getElementById('qty-val').textContent = String(activeQty);
+        document.getElementById('live-total-price').textContent = '₹' + (unitPrice * activeQty).toLocaleString('en-IN');
+
+        document.getElementById('edition-specs-pills').innerHTML = cfg.specs.map(s => `
+          <span class="px-2.5 py-1 rounded-full border border-[#d8b982]/25 bg-[#0c0c12] text-[0.62rem] uppercase tracking-[0.14em] text-[#f5efe6]/75">${s}</span>
+        `).join('');
+
+        const checkSvg = `<svg class="shrink-0 mt-0.5 text-[#d8b982]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`;
+        document.getElementById('edition-perks-list').innerHTML = cfg.perks.map(p => `
+          <li class="flex items-start gap-2.5">${checkSvg}<span>${p}</span></li>
+        `).join('');
+
+        document.getElementById('edition-cta-label').textContent = cfg.ctaLabel;
+        document.getElementById('edition-cta-link').href = cfg.ctaUrl;
+      }
+
+      document.getElementById('tab-single').addEventListener('click', () => { activeEditionKey = 'single'; renderSignedConfigurator(); });
+      document.getElementById('tab-combo').addEventListener('click', () => { activeEditionKey = 'combo'; renderSignedConfigurator(); });
+      document.getElementById('fmt-paperback').addEventListener('click', () => { activeFormat = 'paperback'; renderSignedConfigurator(); });
+      document.getElementById('fmt-hardcover').addEventListener('click', () => { activeFormat = 'hardcover'; renderSignedConfigurator(); });
+      document.getElementById('qty-dec').addEventListener('click', () => { if (activeQty > 1) { activeQty--; renderSignedConfigurator(); } });
+      document.getElementById('qty-inc').addEventListener('click', () => { if (activeQty < 3) { activeQty++; renderSignedConfigurator(); } });
+
+      const dedInput = document.getElementById('dedication-input');
+      const dedPreview = document.getElementById('dedication-preview');
+      dedInput.addEventListener('input', () => {
+        const name = dedInput.value.trim() || 'You';
+        dedPreview.textContent = `“For ${name}, With love — Rainbow”`;
       });
 
-      document.getElementById('enter-world-btn').addEventListener('click', () => {
-        const introStage = document.getElementById('intro-stage');
-        const worldPreview = document.getElementById('world-preview');
-        introStage.classList.add('zoom-out');
-        setTimeout(() => {
-          worldPreview.classList.add('active');
-          worldPreview.setAttribute('aria-hidden', 'false');
-        }, 480);
+      /* =========================================================
+         7. RENDER 3D BOOK SHELVES & REAL COVER UPLOADER
+      ========================================================= */
+      const booksGrid = document.getElementById('books-grid');
+      const categoryTabs = document.querySelectorAll('.cat-tab');
+      let currentCategory = 'all';
+
+      function renderBooks(category) {
+        currentCategory = category;
+        const filtered = category === 'all' ? BOOKS : BOOKS.filter(b => b.category === category);
+        booksGrid.innerHTML = '';
+
+        filtered.forEach(book => {
+          const cover = generateBookCover(book);
+          const card = document.createElement('article');
+          card.className = 'book-shelf-card';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Inspect ${book.title} in 3D`);
+
+          card.innerHTML = `
+            <div class="book-3d-stage">
+              <div class="book-3d">
+                <div class="book-face book-face-front" style="background-image: url('${cover.frontUrl}');"></div>
+                <div class="book-face book-face-spine" style="background-image: url('${cover.spineUrl}');"></div>
+                <div class="book-face book-face-pages"></div>
+                <div class="book-face book-face-back" style="background-image: url('${cover.backUrl}');"></div>
+              </div>
+            </div>
+            <div class="book-contact-shadow"></div>
+            <span class="px-2 py-0.5 rounded-full text-[0.55rem] sm:text-[0.6rem] uppercase tracking-[0.12em] border border-[#d8b982]/28 bg-[#d8b982]/10 text-[#d8b982] mb-1.5 text-center line-clamp-1">
+              ${book.badge}
+            </span>
+            <h3 class="font-cinzel text-[0.82rem] sm:text-[0.96rem] font-semibold text-[#f5efe6] text-center leading-snug mb-1">
+              ${book.title}
+            </h3>
+            <p class="text-[0.62rem] sm:text-[0.68rem] text-[#f5efe6]/55 text-center mb-1.5">${book.seriesLabel}</p>
+            <p class="text-[0.6rem] sm:text-[0.66rem] text-[#d8b982]/85 text-center mb-2.5">${book.pricePill}</p>
+            <span class="mt-auto text-[0.6rem] sm:text-[0.66rem] uppercase tracking-[0.16em] text-[#f5efe6]/85 inline-flex items-center gap-1.5">
+              <span>Inspect 3D</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#d8b982" stroke-width="1.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          `;
+
+          card.addEventListener('click', () => openBookModal(book));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBookModal(book); }
+          });
+
+          booksGrid.appendChild(card);
+        });
+      }
+
+      categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          categoryTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderBooks(tab.dataset.category);
+        });
       });
 
-      document.getElementById('back-to-intro-btn').addEventListener('click', () => {
-        const introStage = document.getElementById('intro-stage');
-        const worldPreview = document.getElementById('world-preview');
-        worldPreview.classList.remove('active');
-        worldPreview.setAttribute('aria-hidden', 'true');
-        setTimeout(() => {
-          introStage.classList.remove('zoom-out');
-        }, 220);
+      document.querySelectorAll('[data-open-book]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = BOOKS.find(b => b.id === btn.dataset.openBook);
+          if (found) openBookModal(found);
+        });
       });
 
-      // Start WebGL & Intro Choreography on window load
+      document.getElementById('library-upload-hint-btn').addEventListener('click', () => {
+        openBookModal(BOOKS[0]);
+        showToast('Select "Upload Real Cover" below the 3D book to apply your cover.');
+      });
+
+      /* =========================================================
+         8. ULTRA-DETAILED THREE.JS 3D HARDCOVER BOOK INSPECTOR
+            (Rounded Spine, 4 Hubs, Headbands, Satin Ribbon, Open Cover)
+      ========================================================= */
+      const bookModal = document.getElementById('book-modal');
+      const modalWrap = document.getElementById('modal-webgl-wrap');
+      const modalCanvas = document.getElementById('modal-webgl-canvas');
+      const toggleSpinBtn = document.getElementById('toggle-spin-btn');
+      const toggleOpenBtn = document.getElementById('toggle-open-btn');
+      const modalUploadBtn = document.getElementById('modal-upload-cover-btn');
+      const modalResetBtn = document.getElementById('modal-reset-cover-btn');
+      const coverUploadInput = document.getElementById('cover-upload-input');
+
+      let activeModalBook = null;
+      let mRenderer = null, mScene = null, mCamera = null, mBookRoot = null, mFrontPivot = null, mRibbonMesh = null, mClock = null;
+      let mAnimId = null, mTextures = [], mGeometries = [], mMaterials = [];
+      let mRotY = -0.38, mRotX = 0.08, mVelY = 0, mVelX = 0, mCamZ = 6.35;
+      let mDragging = false, mLastX = 0, mLastY = 0, mAutoSpin = false;
+      let mCoverOpen = false, mCurrentOpenAngle = 0;
+
+      function createLinenBumpTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 128, 128);
+        for (let y = 0; y < 128; y += 2) {
+          for (let x = 0; x < 128; x += 2) {
+            const v = 115 + ((x + y) % 4 === 0 ? 22 : -10) + Math.floor(Math.random() * 14);
+            ctx.fillStyle = `rgb(${v},${v},${v})`;
+            ctx.fillRect(x, y, 2, 2);
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 6);
+        return tex;
+      }
+
+      function createPaperStriationsTexture(horizontal) {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, horizontal ? 0 : 256, horizontal ? 256 : 0);
+        g.addColorStop(0, '#efe7d6'); g.addColorStop(0.5, '#f6efe2'); g.addColorStop(1, '#dfd2bc');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = 'rgba(138, 118, 88, 0.28)';
+        for (let i = 0; i < 256; i += 3) {
+          if (horizontal) ctx.fillRect(0, i, 256, 1);
+          else ctx.fillRect(i, 0, 1, 256);
+        }
+        return new THREE.CanvasTexture(c);
+      }
+
+      function buildFrontCoverTexture(cover, onReady) {
+        if (cover.isCustom) {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 768;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, 512, 768);
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            onReady(tex);
+          };
+          img.onerror = () => {
+            const tex = new THREE.CanvasTexture(cover.frontCanvas);
+            onReady(tex);
+          };
+          img.src = cover.frontUrl;
+        } else {
+          const tex = new THREE.CanvasTexture(cover.frontCanvas);
+          tex.anisotropy = 4;
+          onReady(tex);
+        }
+      }
+
+      function initModalBookViewer(book) {
+        disposeModalBookViewer();
+        const cover = generateBookCover(book);
+
+        mScene = new THREE.Scene();
+        mClock = new THREE.Clock();
+        const w = modalWrap.clientWidth || 300;
+        const h = modalWrap.clientHeight || 320;
+        mCamera = new THREE.PerspectiveCamera(34, w / h, 0.1, 50);
+        mCamZ = 6.35;
+        mCamera.position.set(0, 0.05, mCamZ);
+
+        mRenderer = new THREE.WebGLRenderer({ canvas: modalCanvas, alpha: true, antialias: true });
+        mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
+        mRenderer.setSize(w, h);
+
+        // 3-Point Studio Lighting
+        mScene.add(new THREE.AmbientLight(0xf2edf7, 0.6));
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.25);
+        keyLight.position.set(4.5, 5.5, 6.5);
+        mScene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xd8b982, 0.9);
+        rimLight.position.set(-5, 2.5, -4);
+        mScene.add(rimLight);
+        const fillLight = new THREE.DirectionalLight(0x9ab0d9, 0.45);
+        fillLight.position.set(-3, -3, 4);
+        mScene.add(fillLight);
+
+        mBookRoot = new THREE.Group();
+        mScene.add(mBookRoot);
+
+        const bumpTex = createLinenBumpTexture();
+        const pageSideTex = createPaperStriationsTexture(false);
+        const pageTopTex = createPaperStriationsTexture(true);
+        const spineTex = new THREE.CanvasTexture(cover.spineCanvas);
+        const backTex = new THREE.CanvasTexture(cover.backCanvas);
+        const innerTex = new THREE.CanvasTexture(cover.innerCanvas);
+        mTextures.push(bumpTex, pageSideTex, pageTopTex, spineTex, backTex, innerTex);
+
+        const trackGeo = (g) => { mGeometries.push(g); return g; };
+        const trackMat = (m) => { mMaterials.push(m); return m; };
+
+        const W = 2.02, H = 3.04, D = 0.36, boardT = 0.045;
+        const goldMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd8b982, metalness: 0.78, roughness: 0.26 }));
+        const darkBoardMat = trackMat(new THREE.MeshStandardMaterial({ color: cover.spineBg, roughness: 0.55, metalness: 0.1, bumpMap: bumpTex, bumpScale: 0.012 }));
+        const innerPageMat = trackMat(new THREE.MeshStandardMaterial({ map: innerTex, roughness: 0.82, metalness: 0.02 }));
+        const pageSideMat = trackMat(new THREE.MeshStandardMaterial({ map: pageSideTex, roughness: 0.78, metalness: 0.08 }));
+        const pageTopMat = trackMat(new THREE.MeshStandardMaterial({ map: pageTopTex, roughness: 0.78, metalness: 0.08 }));
+
+        // 1. Recessed Page Block (with printed title page on front face)
+        const pageGeo = trackGeo(new THREE.BoxGeometry(W - 0.1, H - 0.12, D - boardT * 2));
+        const pageMesh = new THREE.Mesh(pageGeo, [pageSideMat, darkBoardMat, pageTopMat, pageTopMat, innerPageMat, pageSideMat]);
+        pageMesh.position.set(0.02, 0, 0);
+        mBookRoot.add(pageMesh);
+
+        // 2. Back Hardcover Board
+        const backMat = trackMat(new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.45, metalness: 0.1, bumpMap: bumpTex, bumpScale: 0.01 }));
+        const backBoardGeo = trackGeo(new THREE.BoxGeometry(W, H, boardT));
+        const backBoard = new THREE.Mesh(backBoardGeo, [goldMat, darkBoardMat, goldMat, goldMat, darkBoardMat, backMat]);
+        backBoard.position.set(0, 0, -(D / 2 - boardT / 2));
+        mBookRoot.add(backBoard);
+
+        // 3. Rounded Curved Spine (Cylinder Arc)
+        const spineRadius = D / 2;
+        const spineGeo = trackGeo(new THREE.CylinderGeometry(spineRadius, spineRadius, H, 20, 1, true, Math.PI, Math.PI));
+        const spineMat = trackMat(new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.42, metalness: 0.14, bumpMap: bumpTex, bumpScale: 0.012, side: THREE.DoubleSide }));
+        const spineMesh = new THREE.Mesh(spineGeo, spineMat);
+        spineMesh.position.set(-W / 2, 0, 0);
+        mBookRoot.add(spineMesh);
+
+        // 4. Four Raised Horizontal Spine Hubs / Ribs
+        const hubGeo = trackGeo(new THREE.TorusGeometry(spineRadius + 0.008, 0.016, 8, 18, Math.PI));
+        [-1.08, -0.36, 0.36, 1.08].forEach(yPos => {
+          const hub = new THREE.Mesh(hubGeo, goldMat);
+          hub.rotation.x = Math.PI / 2;
+          hub.rotation.z = Math.PI / 2;
+          hub.position.set(-W / 2, yPos, 0);
+          mBookRoot.add(hub);
+        });
+
+        // 5. Woven Gold/Crimson Headband & Tailband
+        const bandGeo = trackGeo(new THREE.CylinderGeometry(spineRadius - 0.02, spineRadius - 0.02, 0.045, 16, 1, true, Math.PI, Math.PI));
+        const bandMat = trackMat(new THREE.MeshStandardMaterial({ color: book.ribbonColor || 0x7c1d2e, roughness: 0.65, metalness: 0.15, side: THREE.DoubleSide }));
+        [H / 2 - 0.055, -(H / 2 - 0.055)].forEach(yPos => {
+          const band = new THREE.Mesh(bandGeo, bandMat);
+          band.position.set(-W / 2 + 0.03, yPos, 0);
+          mBookRoot.add(band);
+        });
+
+        // 6. Hanging Satin Ribbon Bookmark with V-cut Tail
+        const rShape = new THREE.Shape();
+        rShape.moveTo(-0.048, 0); rShape.lineTo(0.048, 0);
+        rShape.lineTo(0.048, -0.58); rShape.lineTo(0, -0.49); rShape.lineTo(-0.048, -0.58);
+        rShape.closePath();
+        const ribbonGeo = trackGeo(new THREE.ShapeGeometry(rShape));
+        const ribbonMat = trackMat(new THREE.MeshStandardMaterial({ color: book.ribbonColor || 0x7c1d2e, roughness: 0.32, metalness: 0.25, side: THREE.DoubleSide }));
+        mRibbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
+        mRibbonMesh.position.set(-W / 2 + 0.18, -(H / 2 - 0.04), 0.02);
+        mBookRoot.add(mRibbonMesh);
+
+        // 7. Front Hardcover Board inside Pivot Group (for Open Cover Animation)
+        mFrontPivot = new THREE.Group();
+        mFrontPivot.position.set(-W / 2, 0, D / 2 - boardT / 2);
+        mBookRoot.add(mFrontPivot);
+
+        const frontBoardGeo = trackGeo(new THREE.BoxGeometry(W, H, boardT));
+        buildFrontCoverTexture(cover, (frontTex) => {
+          if (!mFrontPivot) { frontTex.dispose(); return; }
+          mTextures.push(frontTex);
+          const frontMat = trackMat(new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.34, metalness: 0.12, bumpMap: bumpTex, bumpScale: 0.008 }));
+          const frontBoard = new THREE.Mesh(frontBoardGeo, [goldMat, darkBoardMat, goldMat, goldMat, frontMat, innerPageMat]);
+          frontBoard.position.set(W / 2, 0, 0);
+          mFrontPivot.add(frontBoard);
+        });
+
+        // 8. Soft Contact Shadow Plane Beneath Hovering Book
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = 128; shadowCanvas.height = 128;
+        const sctx = shadowCanvas.getContext('2d');
+        const sg = sctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+        sg.addColorStop(0, 'rgba(0,0,0,0.65)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+        sctx.fillStyle = sg; sctx.fillRect(0, 0, 128, 128);
+        const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+        mTextures.push(shadowTex);
+        const shadowPlane = new THREE.Mesh(
+          trackGeo(new THREE.PlaneGeometry(2.6, 1.1)),
+          trackMat(new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }))
+        );
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.set(0, -1.88, 0);
+        mScene.add(shadowPlane);
+
+        mRotY = -0.38; mRotX = 0.08; mVelY = 0; mVelX = 0;
+        mCoverOpen = false; mCurrentOpenAngle = 0;
+        toggleOpenBtn.textContent = 'Open Cover';
+
+        renderModalFrame();
+      }
+
+      function renderModalFrame() {
+        mAnimId = requestAnimationFrame(renderModalFrame);
+        if (!mBookRoot || !mRenderer) return;
+        const t = mClock.getElapsedTime();
+
+        if (!mDragging) {
+          if (mAutoSpin) mRotY += 0.012;
+          else {
+            mRotY += mVelY; mRotX += mVelX;
+            mVelY *= 0.92; mVelX *= 0.92;
+          }
+        }
+        mRotX = Math.max(-0.55, Math.min(0.55, mRotX));
+        mBookRoot.rotation.y = mRotY;
+        mBookRoot.rotation.x = mRotX;
+        mBookRoot.position.y = Math.sin(t * 1.55) * 0.055;
+
+        // Smooth Open Cover Pivot Animation (~65 degrees)
+        const targetOpen = mCoverOpen ? -1.14 : 0;
+        mCurrentOpenAngle += (targetOpen - mCurrentOpenAngle) * 0.1;
+        if (mFrontPivot) mFrontPivot.rotation.y = mCurrentOpenAngle;
+
+        // Gentle Satin Ribbon Sway
+        if (mRibbonMesh) {
+          mRibbonMesh.rotation.z = Math.sin(t * 2.1) * 0.08;
+          mRibbonMesh.rotation.x = Math.cos(t * 1.6) * 0.06;
+        }
+
+        mCamera.position.z += (mCamZ - mCamera.position.z) * 0.12;
+        mRenderer.render(mScene, mCamera);
+      }
+
+      function disposeModalBookViewer() {
+        if (mAnimId) cancelAnimationFrame(mAnimId);
+        mAnimId = null;
+        mGeometries.forEach(g => g.dispose());
+        mMaterials.forEach(m => m.dispose());
+        mTextures.forEach(t => t.dispose());
+        mGeometries = []; mMaterials = []; mTextures = [];
+        mBookRoot = null; mFrontPivot = null; mRibbonMesh = null;
+        if (mRenderer) { mRenderer.dispose(); mRenderer = null; }
+      }
+
+      modalWrap.addEventListener('pointerdown', (e) => {
+        mDragging = true; mAutoSpin = false;
+        toggleSpinBtn.textContent = 'Auto-Spin: Off';
+        mLastX = e.clientX; mLastY = e.clientY;
+        mVelX = 0; mVelY = 0;
+        modalWrap.setPointerCapture(e.pointerId);
+      });
+      modalWrap.addEventListener('pointermove', (e) => {
+        if (!mDragging) return;
+        const dx = e.clientX - mLastX, dy = e.clientY - mLastY;
+        mLastX = e.clientX; mLastY = e.clientY;
+        mVelY = dx * 0.011; mVelX = dy * 0.008;
+        mRotY += mVelY; mRotX += mVelX;
+      });
+      function endModalDrag() { mDragging = false; }
+      modalWrap.addEventListener('pointerup', endModalDrag);
+      modalWrap.addEventListener('pointercancel', endModalDrag);
+
+      toggleSpinBtn.addEventListener('click', () => {
+        mAutoSpin = !mAutoSpin;
+        toggleSpinBtn.textContent = mAutoSpin ? 'Auto-Spin: On' : 'Auto-Spin: Off';
+      });
+      toggleOpenBtn.addEventListener('click', () => {
+        mCoverOpen = !mCoverOpen;
+        toggleOpenBtn.textContent = mCoverOpen ? 'Close Cover' : 'Open Cover';
+      });
+      document.getElementById('zoom-in-btn').addEventListener('click', () => { mCamZ = Math.max(4.6, mCamZ - 0.55); });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => { mCamZ = Math.min(8.2, mCamZ + 0.55); });
+
+      // Real Cover Upload & Reset Logic
+      modalUploadBtn.addEventListener('click', () => {
+        if (!activeModalBook) return;
+        coverUploadInput.value = '';
+        coverUploadInput.click();
+      });
+
+      coverUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeModalBook) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            // Compress & resize cleanly to 512x768 for fast localStorage & crisp WebGL texture
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 768;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, 512, 768);
+            const dataUrl = c.toDataURL('image/jpeg', 0.86);
+
+            saveCustomCover(activeModalBook.id, dataUrl);
+            COVER_CACHE[activeModalBook.id] = null;
+            generateBookCover(activeModalBook, true);
+
+            renderBooks(currentCategory);
+            syncSignedCoverPreviews();
+            modalResetBtn.classList.remove('hidden');
+            initModalBookViewer(activeModalBook);
+            showToast(`Real cover applied to "${activeModalBook.title}"`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      modalResetBtn.addEventListener('click', () => {
+        if (!activeModalBook) return;
+        clearCustomCover(activeModalBook.id);
+        COVER_CACHE[activeModalBook.id] = null;
+        generateBookCover(activeModalBook, true);
+
+        renderBooks(currentCategory);
+        syncSignedCoverPreviews();
+        modalResetBtn.classList.add('hidden');
+        initModalBookViewer(activeModalBook);
+        showToast(`Cover reset for "${activeModalBook.title}"`);
+      });
+
+      function getLinkBtnClass(style) {
+        if (style === 'signed') {
+          return 'min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-[#e7cca0] to-[#c8a265] text-[#09090c] text-xs font-semibold inline-flex items-center gap-2 transition hover:brightness-105';
+        }
+        if (style === 'wattpad') {
+          return 'min-h-[44px] px-4 py-2.5 rounded-full bg-[#ff500a]/16 hover:bg-[#ff500a]/28 border border-[#ff500a]/55 text-xs font-medium text-[#ffe0d1] inline-flex items-center gap-2 transition';
+        }
+        if (style === 'kindle') {
+          return 'min-h-[44px] px-4 py-2.5 rounded-full bg-amber-500/16 hover:bg-amber-500/28 border border-amber-300/50 text-xs font-medium text-amber-100 inline-flex items-center gap-2 transition';
+        }
+        return 'min-h-[44px] px-4 py-2.5 rounded-full bg-[#d8b982]/14 hover:bg-[#d8b982]/26 border border-[#d8b982]/55 text-xs font-medium text-[#f5efe6] inline-flex items-center gap-2 transition';
+      }
+
+      function openBookModal(book) {
+        activeModalBook = book;
+        bgPaused = true;
+        mAutoSpin = false;
+        toggleSpinBtn.textContent = 'Auto-Spin: Off';
+
+        const cover = generateBookCover(book);
+        modalResetBtn.classList.toggle('hidden', !cover.isCustom);
+
+        document.getElementById('modal-category').textContent = book.category;
+        document.getElementById('modal-series').textContent = book.seriesLabel;
+        document.getElementById('modal-title').textContent = book.title;
+        document.getElementById('modal-meta').textContent = book.meta;
+        document.getElementById('modal-synopsis').textContent = book.synopsis;
+
+        const arrowSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`;
+        document.getElementById('modal-links').innerHTML = book.links.map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${getLinkBtnClass(l.style)}">
+            <span>${l.label}</span>${arrowSvg}
+          </a>
+        `).join('');
+
+        bookModal.classList.add('open');
+        bookModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lock-scroll');
+        requestAnimationFrame(() => initModalBookViewer(book));
+      }
+
+      function closeBookModal() {
+        disposeModalBookViewer();
+        activeModalBook = null;
+        bgPaused = false;
+        bookModal.classList.remove('open');
+        bookModal.setAttribute('aria-hidden', 'true');
+        if (introOverlay.classList.contains('is-hidden')) {
+          document.body.classList.remove('lock-scroll');
+        }
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeBookModal);
+      bookModal.addEventListener('click', (e) => { if (e.target === bookModal) closeBookModal(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bookModal.classList.contains('open')) closeBookModal();
+      });
+
+      /* =========================================================
+         9. BOOTSTRAP: WAIT FOR FONTS (600ms SAFETY TIMEOUT)
+      ========================================================= */
       window.onload = function () {
-        initThree();
-        animate();
-        playIntroSequence();
+        initBgThree();
+
+        let started = false;
+        const startOnce = () => {
+          if (started) return;
+          started = true;
+          renderBooks('all');
+          syncSignedCoverPreviews();
+          renderSignedConfigurator();
+          playIntro();
+        };
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(startOnce);
+          setTimeout(startOnce, 600);
+        } else {
+          startOnce();
+        }
       };
     })();
   </script>
