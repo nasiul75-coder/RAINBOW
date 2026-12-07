@@ -46,7 +46,7 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       background-color: var(--bg-obsidian);
       color: var(--ivory);
       font-family: 'Montserrat', sans-serif;
@@ -587,13 +587,23 @@
       height: 300px;
       position: relative;
       cursor: grab;
-      touch-action: none;
       border-radius: 1.15rem;
       background: radial-gradient(circle at 50% 50%, rgba(230, 194, 122, 0.12) 0%, rgba(10, 9, 15, 0.45) 72%);
       border: 1px solid rgba(230, 194, 122, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    @media (min-width: 768px) {
+      #modal-webgl-wrap { width: 325px; height: 365px; }
+    }
+    #modal-webgl-wrap:active { cursor: grabbing; }
+    #modal-webgl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1.15rem;
+      touch-action: none;
     }
     @media (min-width: 768px) {
       #modal-webgl-wrap { width: 325px; height: 365px; }
@@ -947,7 +957,7 @@
               <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#F5EFE6]/62 mt-1.5">Top Reads</div>
             </div>
             <div class="rounded-2xl border border-[#E6C27A]/20 bg-[#0D0C12]/78 backdrop-blur-md p-4 sm:p-5">
-              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#E6C27A]">11</div>
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#E6C27A]">12</div>
               <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#F5EFE6]/62 mt-1.5">Published Works</div>
             </div>
             <div class="rounded-2xl border border-[#E6C27A]/20 bg-[#0D0C12]/78 backdrop-blur-md p-4 sm:p-5">
@@ -960,7 +970,7 @@
 
       <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 2 — THE 3D LIBRARY (11 BOOKS IN 4 CATEGORIES) -->
+      <!-- SECTION 2 — THE 3D LIBRARY (12 BOOKS IN 4 CATEGORIES) -->
       <section id="library" class="py-20 sm:py-24 px-3 sm:px-6">
         <div class="max-w-7xl mx-auto">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 px-1">
@@ -979,10 +989,10 @@
           </div>
 
           <div id="category-tabs" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 px-1">
-            <button type="button" class="cat-tab active" data-category="all">All Works (11)</button>
+            <button type="button" class="cat-tab active" data-category="all">All Works (12)</button>
             <button type="button" class="cat-tab" data-category="Bloodline Series">Bloodline Series</button>
             <button type="button" class="cat-tab" data-category="Whispers of Wafa">Whispers of Wafa</button>
-            <button type="button" class="cat-tab" data-category="Dark Romance 18+">Dark Romance 18+</button>
+            <button type="button" class="cat-tab" data-category="His Obsession">His Obsession</button>
             <button type="button" class="cat-tab" data-category="Standalones & Royals">Standalones &amp; Royals</button>
           </div>
 
@@ -1503,16 +1513,16 @@
       ========================================================= */
       function getRatingTier(score) {
         const s = Number(score);
-        if (s >= 9.5) return { label: 'PERFECTION', color: '#E6C27A', glow: 'rgba(230, 194, 122, 0.36)', bg: 'rgba(230, 194, 122, 0.14)' };
-        if (s >= 8.0) return { label: 'VERY GOOD',  color: '#34D399', glow: 'rgba(52, 211, 153, 0.34)', bg: 'rgba(52, 211, 153, 0.14)' };
-        if (s >= 7.0) return { label: 'CAN READ',   color: '#60A5FA', glow: 'rgba(96, 165, 250, 0.34)', bg: 'rgba(96, 165, 250, 0.14)' };
-        if (s >= 6.0) return { label: 'AVERAGE',    color: '#FBBF24', glow: 'rgba(251, 191, 36, 0.32)', bg: 'rgba(251, 191, 36, 0.14)' };
-        if (s >= 5.0) return { label: 'NOT GOOD',   color: '#FB923C', glow: 'rgba(251, 146, 60, 0.32)', bg: 'rgba(251, 146, 60, 0.14)' };
-        return { label: 'TRASH', color: '#F87171', glow: 'rgba(248, 113, 113, 0.36)', bg: 'rgba(248, 113, 113, 0.15)' };
+        if (s >= 9.5) return { label: 'PERFECTION', color: '#D4AF37', glow: 'rgba(212, 175, 55, 0.36)', bg: 'rgba(212, 175, 55, 0.14)' };
+        if (s >= 8.0) return { label: 'VERY GOOD',  color: '#10B981', glow: 'rgba(16, 185, 129, 0.34)', bg: 'rgba(16, 185, 129, 0.14)' };
+        if (s >= 7.0) return { label: 'CAN READ',   color: '#3B82F6', glow: 'rgba(59, 130, 246, 0.34)', bg: 'rgba(59, 130, 246, 0.14)' };
+        if (s >= 6.0) return { label: 'AVERAGE',    color: '#F59E0B', glow: 'rgba(245, 158, 11, 0.32)', bg: 'rgba(245, 158, 11, 0.14)' };
+        if (s >= 5.0) return { label: 'NOT GOOD',   color: '#F97316', glow: 'rgba(249, 115, 22, 0.32)', bg: 'rgba(249, 115, 22, 0.14)' };
+        return { label: 'TRASH', color: '#EF4444', glow: 'rgba(239, 68, 68, 0.36)', bg: 'rgba(239, 68, 68, 0.15)' };
       }
 
       /* =========================================================
-         3. COMPLETE 11-BOOK CATALOG (4 CATEGORIES)
+         3. COMPLETE 12-BOOK CATALOG (4 CATEGORIES)
       ========================================================= */
       const BOOKS = [
         {
@@ -1521,14 +1531,14 @@
           seriesLabel: 'Bloodline Series Part 1',
           spineTitle: 'SINFUL BLOODLINE  ·  PART I',
           category: 'Bloodline Series',
-          readsLabel: '483K Reads',
-          baseRating: 9.8,
+          readsLabel: '483K Reads · Completed',
+          baseRating: 9.7,
           coverTheme: 'sinful-bloodline',
           ribbonColor: 0x7C1E32,
           synopsis: "Previously 'The Heirs of Rai Singhania'. Inside a Rajasthan dynasty built on wealth, blood oaths, and secrets, five feared brothers collide with forced marriages, ruthless revenge, and forbidden devotion.",
           seedReviews: [
-            { author: 'Aanya M.', rating: 9.9, text: 'The Singhania brothers have my entire heart. Unmatched tension, royal politics, and emotional depth.' },
-            { author: 'Ritika S.', rating: 9.7, text: 'Read all 780 pages in three nights. Easily one of the finest Indian dark-royal sagas ever written.' }
+            { author: 'Aanya M.', rating: 9.8, text: 'The Singhania brothers have my entire heart. Unmatched tension, royal politics, and emotional depth.' },
+            { author: 'Ritika S.', rating: 9.6, text: 'Read all 780 pages in three nights. Easily one of the finest Indian dark-royal sagas ever written.' }
           ],
           links: [
             { label: 'Order Signed Copy', url: 'https://forms.gle/3eyNosT4DrpxdtD67', style: 'signed' },
@@ -1543,14 +1553,14 @@
           seriesLabel: 'Bloodline Series Part 2',
           spineTitle: 'HIS SAANJH: LITTLE WIFE  ·  PART II',
           category: 'Bloodline Series',
-          readsLabel: '28.5K Reads',
-          baseRating: 8.9,
+          readsLabel: '28.5K Reads · Ongoing',
+          baseRating: 8.8,
           coverTheme: 'his-saanjh',
           ribbonColor: 0xB89558,
           synopsis: 'Ruthless billionaire Aarksh Singh Solanki and gentle, resilient Saanjh are bound by a childhood promise inside the grand Solanki Haveli—where old loyalties awaken dangerous shadows.',
           seedReviews: [
-            { author: 'Kavya D.', rating: 9.0, text: 'Aarksh is fiercely protective and Saanjh brings so much warmth to the Bloodline universe.' },
-            { author: 'Ishita G.', rating: 8.8, text: 'Rich haveli atmosphere and slow-burn tension. Waiting eagerly for every update.' }
+            { author: 'Kavya D.', rating: 8.9, text: 'Aarksh is fiercely protective and Saanjh brings so much warmth to the Bloodline universe.' },
+            { author: 'Ishita G.', rating: 8.7, text: 'Rich haveli atmosphere and slow-burn tension. Waiting eagerly for every update.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
@@ -1563,7 +1573,7 @@
           seriesLabel: 'Bloodline Series Part 3',
           spineTitle: 'A VOW AGAINST SILENCE  ·  PART III',
           category: 'Bloodline Series',
-          readsLabel: '14.2K Reads',
+          readsLabel: 'Ongoing · Scrollstack ₹136',
           baseRating: 8.5,
           coverTheme: 'vow-silence',
           ribbonColor: 0x1E4D3B,
@@ -1573,144 +1583,145 @@
             { author: 'Aditi S.', rating: 8.4, text: 'Intense suspense and sharp emotional stakes around the replacement groom.' }
           ],
           links: [
-            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack ₹136', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'bahus-of-rathore',
-          title: 'The Bahus of Rathore',
+          title: 'The Bahus Of Rathore',
           seriesLabel: 'Whispers of Wafa Book 1',
           spineTitle: 'THE BAHUS OF RATHORE  ·  BOOK I',
           category: 'Whispers of Wafa',
-          readsLabel: '133K Reads',
-          baseRating: 9.6,
+          readsLabel: '133K Reads · Ongoing',
+          baseRating: 9.5,
           coverTheme: 'bahus-rathore',
           ribbonColor: 0x7A1C2E,
           synopsis: 'Intense passion, heartbreak, and fierce rivalries unfold behind the gilded walls of the royal Rathore dynasty, where every bride guards a secret and every vow demands a price.',
           seedReviews: [
-            { author: 'Meera K.', rating: 9.7, text: 'The aesthetics, haveli dialogues, and chemistry between the Rathore couples are pure perfection.' },
-            { author: 'Nidhi R.', rating: 9.5, text: 'Every chapter feels like royal cinema. Deserves every single one of its 133K reads.' }
+            { author: 'Meera K.', rating: 9.6, text: 'The aesthetics, haveli dialogues, and chemistry between the Rathore couples are pure perfection.' },
+            { author: 'Nidhi R.', rating: 9.4, text: 'Every chapter feels like royal cinema. Deserves every single one of its 133K reads.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
-            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack ₹60', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'ek-kahani-jannat-ki',
-          title: 'Ek Kahani Jannat Ki',
+          title: 'Ek Kahani JANNAT Ki',
           seriesLabel: 'Whispers of Wafa Book 2',
           spineTitle: 'EK KAHANI JANNAT KI  ·  BOOK II',
           category: 'Whispers of Wafa',
-          readsLabel: '1.1K Reads',
-          baseRating: 7.6,
+          readsLabel: '1.1K Reads · Scrollstack ₹100',
+          baseRating: 7.8,
           coverTheme: 'jannat',
           ribbonColor: 0x16555C,
           synopsis: "Pure-hearted orphan Mannat Al-Hadi crosses paths with merciless 'Coal King of India' Jeet Oberoi in a poetic tale of faith, obsession, and transformative Ishq.",
           seedReviews: [
-            { author: 'Farah A.', rating: 7.7, text: 'Mannat and Jeet have such a striking contrast. Poetic, soulful, and intense.' },
-            { author: 'Pooja M.', rating: 7.5, text: 'A hidden gem in Whispers of Wafa that deserves way more readers.' }
+            { author: 'Farah A.', rating: 7.9, text: 'Mannat and Jeet have such a striking contrast. Poetic, soulful, and intense.' },
+            { author: 'Pooja M.', rating: 7.7, text: 'A hidden gem in Whispers of Wafa that deserves way more readers.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
-            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
-          ]
-        },
-        {
-          id: 'owned-by-the-beast',
-          title: 'Owned By The Beast (18+)',
-          seriesLabel: 'Dark Romance 18+',
-          spineTitle: 'OWNED BY THE BEAST  ·  18+',
-          category: 'Dark Romance 18+',
-          readsLabel: '21K Reads',
-          baseRating: 8.7,
-          coverTheme: 'owned-beast',
-          ribbonColor: 0x8A1524,
-          synopsis: 'Shivraj caged her for ruthless revenge, never expecting his captive to become his darkest, most uncontrollable obsession in a game where mercy does not exist.',
-          seedReviews: [
-            { author: 'Rhea B.', rating: 8.8, text: 'Shivraj is peak morally grey dark romance. High-stakes tension from page one.' },
-            { author: 'Anjali C.', rating: 8.6, text: 'Unapologetically dark and gripping. Rainbow writes raw obsession like no one else.' }
-          ],
-          links: [
-            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
-          ]
-        },
-        {
-          id: 'awarapan',
-          title: 'Awarapan (18+)',
-          seriesLabel: 'Dark Romance 18+',
-          spineTitle: 'AWARAPAN  ·  18+',
-          category: 'Dark Romance 18+',
-          readsLabel: '17K Reads',
-          baseRating: 8.3,
-          coverTheme: 'awarapan',
-          ribbonColor: 0x5C1A2E,
-          synopsis: 'Not a gentle fairytale—a dark, obsessive, psychological tale of ruin, devotion, and two fractured souls drawn together by fire and silence.',
-          seedReviews: [
-            { author: 'Simran T.', rating: 8.4, text: 'Haunting and unpredictable. Must-read for fans of psychological dark romance.' },
-            { author: 'Zoya H.', rating: 8.2, text: 'The emotional intensity stays with you long after you finish the final chapter.' }
-          ],
-          links: [
-            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack ₹100', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'professors-obsession',
           title: "Professor's Obsession",
-          seriesLabel: 'Published Standalone',
+          seriesLabel: 'His Obsession · Published',
           spineTitle: "PROFESSOR'S OBSESSION  ·  RAINBOW",
-          category: 'Standalones & Royals',
-          readsLabel: '65K+ Readers',
-          baseRating: 9.5,
+          category: 'His Obsession',
+          readsLabel: 'Published · Kindle ₹49',
+          baseRating: 9.2,
           coverTheme: 'professors-obsession',
           ribbonColor: 0x6B122B,
           synopsis: '"He called it love. She knew it as pain." Quiet college student Mahi and wealthy, obsessive Arwan Digvijoy Saanjh collide in a bestselling romance wrapped in ambition, secrets, and scars.',
           seedReviews: [
-            { author: 'Tanya V.', rating: 9.6, text: 'Arwan and Mahi broke me and healed me. The blush-rose print edition looks gorgeous.' },
-            { author: 'Sana P.', rating: 9.4, text: 'Fast-paced, intense, and hauntingly written. Worth every rupee on Kindle and print.' }
+            { author: 'Tanya V.', rating: 9.3, text: 'Arwan and Mahi broke me and healed me. The blush-rose print edition looks gorgeous.' },
+            { author: 'Sana P.', rating: 9.1, text: 'Fast-paced, intense, and hauntingly written. Worth every rupee on Kindle and print.' }
           ],
           links: [
             { label: 'Order Signed Combo', url: 'https://forms.gle/MNiXJHcSYQefgXGM6', style: 'signed' },
             { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' },
-            { label: 'Kindle', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' }
+            { label: 'Kindle ₹49', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' }
           ]
         },
         {
-          id: 'yashree-game-of-war',
-          title: 'Yashree: Game of War',
-          seriesLabel: 'Royal Standalone',
-          spineTitle: 'YASHREE: GAME OF WAR',
-          category: 'Standalones & Royals',
-          readsLabel: '25K Reads',
-          baseRating: 8.8,
-          coverTheme: 'yashree',
-          ribbonColor: 0x9C7438,
-          synopsis: "A prince born for the crown and his mother's loyal bodyguard; two intertwined couples fighting for survival in a kingdom where forbidden love is the deadliest rebellion.",
+          id: 'owned-by-the-beast',
+          title: 'Owned By the Beast | 18+',
+          seriesLabel: 'His Obsession · 18+',
+          spineTitle: 'OWNED BY THE BEAST  ·  18+',
+          category: 'His Obsession',
+          readsLabel: 'Dark Obsessive · Scrollstack ₹39',
+          baseRating: 8.4,
+          coverTheme: 'owned-beast',
+          ribbonColor: 0x8A1524,
+          synopsis: 'Shivraj caged her for ruthless revenge, never expecting his captive to become his darkest, most uncontrollable obsession in a game where mercy does not exist.',
           seedReviews: [
-            { author: 'Priya N.', rating: 8.9, text: 'The royal intrigue and dual-couple dynamics make this impossible to put down.' },
-            { author: 'Devika J.', rating: 8.7, text: 'Strong leads and sharp political stakes. A standout Scrollstack release.' }
+            { author: 'Rhea B.', rating: 8.5, text: 'Shivraj is peak morally grey dark romance. High-stakes tension from page one.' },
+            { author: 'Anjali C.', rating: 8.3, text: 'Unapologetically dark and gripping. Rainbow writes raw obsession like no one else.' }
+          ],
+          links: [
+            { label: 'Scrollstack ₹39', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'awarapan',
+          title: 'Awarapan | 18+',
+          seriesLabel: 'His Obsession · 18+',
+          spineTitle: 'AWARAPAN  ·  18+',
+          category: 'His Obsession',
+          readsLabel: 'Psychological Obsessive Romance',
+          baseRating: 7.9,
+          coverTheme: 'awarapan',
+          ribbonColor: 0x5C1A2E,
+          synopsis: 'Not a gentle fairytale—a dark, obsessive, psychological tale of ruin, devotion, and two fractured souls drawn together by fire and silence.',
+          seedReviews: [
+            { author: 'Simran T.', rating: 8.0, text: 'Haunting and unpredictable. Must-read for fans of psychological dark romance.' },
+            { author: 'Zoya H.', rating: 7.8, text: 'The emotional intensity stays with you long after you finish the final chapter.' }
           ],
           links: [
             { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
-          id: 'little-world-short-stories',
-          title: 'Little World, Full of Short Stories',
-          seriesLabel: 'Anthology',
-          spineTitle: 'LITTLE WORLD  ·  ANTHOLOGY',
+          id: 'yashree-game-of-war',
+          title: 'Yashree: Game Of War',
+          seriesLabel: 'Royal Standalone',
+          spineTitle: 'YASHREE: GAME OF WAR',
           category: 'Standalones & Royals',
-          readsLabel: '786 Reads',
-          baseRating: 7.2,
-          coverTheme: 'little-world',
-          ribbonColor: 0xB89558,
-          synopsis: 'A curated anthology of emotional, bittersweet, and haunting short love stories—crafted for late-night reading when you crave Rainbow’s signature ache in bite-sized chapters.',
+          readsLabel: 'Royal Romance · Scrollstack ₹382',
+          baseRating: 8.7,
+          coverTheme: 'yashree',
+          ribbonColor: 0x9C7438,
+          synopsis: "A prince born for the crown and his mother's loyal bodyguard; two intertwined couples fighting for survival in a kingdom where forbidden love is the deadliest rebellion.",
           seedReviews: [
-            { author: 'Shruti K.', rating: 7.3, text: 'Lovely late-night reads packed with Rainbow’s signature emotional depth.' },
-            { author: 'Diya R.', rating: 7.1, text: 'Each short story carries a quiet ache. A nice introduction to her writing.' }
+            { author: 'Priya N.', rating: 8.8, text: 'The royal intrigue and dual-couple dynamics make this impossible to put down.' },
+            { author: 'Devika J.', rating: 8.6, text: 'Strong leads and sharp political stakes. A standout Scrollstack release.' }
           ],
           links: [
-            { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
+            { label: 'Scrollstack ₹382', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+          ]
+        },
+        {
+          id: 'aayanshi-in-the-name-of-love',
+          title: 'Aayanshi: In The Name of Love',
+          seriesLabel: 'Published · Featured Romance',
+          spineTitle: 'AAYANSHI: IN THE NAME OF LOVE',
+          category: 'Standalones & Royals',
+          readsLabel: 'Featured Romance',
+          baseRating: 8.6,
+          coverTheme: 'aayanshi',
+          ribbonColor: 0x8C233C,
+          synopsis: 'An emotional saga of devotion, sacrifice, and destiny—where love demands everything and leaves a mark that time cannot erase. Caught between unspoken promises and a fate neither of them chose, Aayanshi must discover whether loving with her whole heart is her greatest strength or her deepest ruin.',
+          seedReviews: [
+            { author: 'Ananya R.', rating: 8.7, text: 'Aayanshi’s emotional journey hit straight to the heart. Poetic, aching, and impossible to put down.' },
+            { author: 'Sakshi M.', rating: 8.5, text: 'Rainbow captures devotion and sacrifice so beautifully. Every chapter feels deeply personal.' }
+          ],
+          links: [
+            { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
@@ -1720,13 +1731,32 @@
           spineTitle: 'MY WOMAN: JUNOON-E-MOHABBAT',
           category: 'Standalones & Royals',
           readsLabel: '609 Reads',
-          baseRating: 6.8,
+          baseRating: 7.4,
           coverTheme: 'junoon',
           ribbonColor: 0x702040,
           synopsis: 'Fierce devotion and consuming passion collide in an early Wattpad romance where love defies every boundary and pride is tested by fire.',
           seedReviews: [
-            { author: 'Komal V.', rating: 6.9, text: 'Passionate and dramatic—shows early sparks of her signature dark romance style.' },
-            { author: 'Isha P.', rating: 6.7, text: 'Decent quick read for fans of possessive desi romance tropes.' }
+            { author: 'Komal V.', rating: 7.5, text: 'Passionate and dramatic—shows early sparks of her signature dark romance style.' },
+            { author: 'Isha P.', rating: 7.3, text: 'Decent quick read for fans of possessive desi romance tropes.' }
+          ],
+          links: [
+            { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
+          ]
+        },
+        {
+          id: 'little-world-short-stories',
+          title: 'Little World, Full of Short Stories',
+          seriesLabel: 'Anthology',
+          spineTitle: 'LITTLE WORLD  ·  ANTHOLOGY',
+          category: 'Standalones & Royals',
+          readsLabel: '786 Reads · Anthology',
+          baseRating: 7.5,
+          coverTheme: 'little-world',
+          ribbonColor: 0xB89558,
+          synopsis: 'A curated anthology of emotional, bittersweet, and haunting short love stories—crafted for late-night reading when you crave Rainbow’s signature ache in bite-sized chapters.',
+          seedReviews: [
+            { author: 'Shruti K.', rating: 7.6, text: 'Lovely late-night reads packed with Rainbow’s signature emotional depth.' },
+            { author: 'Diya R.', rating: 7.4, text: 'Each short story carries a quiet ache. A nice introduction to her writing.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
@@ -1929,6 +1959,51 @@
 
           ctx.fillStyle = 'rgba(245, 239, 230, 0.76)'; ctx.font = 'italic 400 22px "Cormorant Garamond", Georgia, serif';
           ctx.fillText('Power runs deeper than blood.', W / 2, 494);
+          ctx.fillStyle = '#E6C27A'; ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.fillText('R A I N B O W', W / 2, 688);
+        } else if (book.coverTheme === 'aayanshi') {
+          spineBg = '#2A0A14'; spineText = '#F0D5A0'; backBg = '#0D0508';
+          const bg = ctx.createRadialGradient(W * 0.5, H * 0.34, 30, W * 0.5, H * 0.52, H * 0.8);
+          bg.addColorStop(0, '#4A1224'); bg.addColorStop(0.52, '#1E0810'); bg.addColorStop(1, '#07050A');
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+          // Antique gold double-filigree border
+          drawOrnateBorder(ctx, W, H, '#D4AF6A', 24);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(230, 194, 122, 0.32)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(42, 42, W - 84, H - 84);
+          ctx.restore();
+
+          // Celestial crescent & subtle floral emblem
+          drawCrescent(ctx, W / 2, 188, 36, '#E6C27A');
+          drawFourPointStar(ctx, W / 2 + 48, 162, 9, '#F5EFE6');
+          drawFourPointStar(ctx, W / 2 - 46, 206, 6, '#E8B4BC');
+          drawCrimsonRose(ctx, W / 2, 238, 0.55);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#E6C27A'; ctx.font = '500 14px "Cinzel", Georgia, serif';
+          ctx.fillText('FEATURED ROMANCE  ·  PUBLISHED', W / 2, 92);
+
+          // Bold champagne-gold serif title "AAYANSHI"
+          const aGrad = ctx.createLinearGradient(0, 330, 0, 410);
+          aGrad.addColorStop(0, '#FFF8E8'); aGrad.addColorStop(0.55, '#E6C27A'); aGrad.addColorStop(1, '#B38B4D');
+          ctx.fillStyle = aGrad;
+          ctx.font = '700 54px "Cinzel", Georgia, serif';
+          ctx.fillText('AAYANSHI', W / 2, 392);
+
+          // Italic rose-gold subtitle "In The Name of Love"
+          ctx.fillStyle = '#E8B4BC';
+          ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText('In The Name of Love', W / 2, 448);
+
+          ctx.strokeStyle = 'rgba(230, 194, 122, 0.55)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(155, 486); ctx.lineTo(W - 155, 486); ctx.stroke();
+
+          ctx.fillStyle = 'rgba(245, 239, 230, 0.78)';
+          ctx.font = 'italic 400 21px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText('Devotion, sacrifice, and destiny.', W / 2, 534);
+
           ctx.fillStyle = '#E6C27A'; ctx.font = '600 22px "Cinzel", Georgia, serif';
           ctx.fillText('R A I N B O W', W / 2, 688);
         } else {
@@ -2247,12 +2322,16 @@
       function disposeModalBookViewer() {
         if (mAnimId) cancelAnimationFrame(mAnimId);
         mAnimId = null;
+        if (mScene) {
+          while (mScene.children.length > 0) {
+            mScene.remove(mScene.children[0]);
+          }
+        }
         mGeometries.forEach(g => g.dispose());
         mMaterials.forEach(m => m.dispose());
         mTextures.forEach(t => t.dispose());
         mGeometries = []; mMaterials = []; mTextures = [];
         mBookRoot = null; mFrontPivot = null; mRibbonMesh = null; mDustPoints = null;
-        if (mRenderer) { mRenderer.dispose(); mRenderer = null; }
       }
 
       function initModalBookViewer(book) {
@@ -2282,8 +2361,11 @@
           mCamZ = 6.35;
           mCamera.position.set(0, 0.05, mCamZ);
 
-          mRenderer = new THREE.WebGLRenderer({ canvas: modalCanvas, alpha: true, antialias: true });
-          mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
+          // Reuse a single WebGLRenderer instance to prevent iOS/iPad Safari context exhaustion
+          if (!mRenderer) {
+            mRenderer = new THREE.WebGLRenderer({ canvas: modalCanvas, alpha: true, antialias: true });
+            mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
+          }
           mRenderer.setSize(w, h);
 
           mScene.add(new THREE.AmbientLight(0xF2EDF7, 0.65));
@@ -2841,8 +2923,10 @@
         });
 
         // Apply Procedural Covers to Signed Storefront Previews
-        const sbCover = generateBookCover(BOOKS[0]);
-        const poCover = generateBookCover(BOOKS[7]);
+        const sbBook = BOOKS.find(b => b.id === 'sinful-bloodline') || BOOKS[0];
+        const poBook = BOOKS.find(b => b.id === 'professors-obsession') || BOOKS[5];
+        const sbCover = generateBookCover(sbBook);
+        const poCover = generateBookCover(poBook);
         document.getElementById('signed-cover-single').style.backgroundImage = `url('${sbCover.frontUrl}')`;
         document.getElementById('signed-cover-combo-1').style.backgroundImage = `url('${sbCover.frontUrl}')`;
         document.getElementById('signed-cover-combo-2').style.backgroundImage = `url('${poCover.frontUrl}')`;
