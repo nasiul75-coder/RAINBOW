@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>RAINBOW | Author — Official 3D Library &amp; Signed Editions</title>
+  <title>RAINBOW | Author — Official 3D Library &amp; Signed Editions Storefront</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Luxury Editorial Fonts -->
+  <!-- Luxury Editorial & Calligraphic Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Three.js UMD (Crash-Proof, No ES Modules) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --bg-obsidian: #08070A;
-      --bg-card: #110F16;
-      --gold: #E6C27A;
-      --gold-soft: #F3D9A4;
-      --ivory: #F5EFE6;
-      --burgundy: #7C1E32;
+      --bg-obsidian: #07060a;
+      --bg-card: #110f16;
+      --gold: #d4af37;
+      --gold-soft: #e8d5a8;
+      --crimson: #6b0f1a;
+      --blush: #d48c99;
+      --ivory: #f5f0e6;
       --bw: 118px;
       --bh: 176px;
       --bd: 22px;
@@ -49,7 +50,7 @@
       overflow-x: clip;
       background-color: var(--bg-obsidian);
       color: var(--ivory);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     body.lock-scroll {
@@ -59,6 +60,7 @@
 
     .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
     .font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
 
     /* Ambient Obsidian-Velvet Backdrop */
     .obsidian-backdrop {
@@ -67,10 +69,10 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(42, 24, 38, 0.38) 0%, rgba(11, 9, 15, 0.94) 62%, #08070A 100%),
-        radial-gradient(circle at 88% 12%, rgba(230, 194, 122, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 10% 88%, rgba(124, 30, 50, 0.12) 0%, transparent 45%),
-        linear-gradient(155deg, #08070A 0%, #0E0C14 52%, #08070A 100%);
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(107, 15, 26, 0.22) 0%, rgba(11, 9, 15, 0.94) 62%, #07060a 100%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 10% 88%, rgba(212, 140, 153, 0.08) 0%, transparent 45%),
+        linear-gradient(155deg, #07060a 0%, #0e0c14 52%, #07060a 100%);
     }
 
     #bg-webgl-canvas {
@@ -89,13 +91,13 @@
       height: 2px;
       width: 0%;
       z-index: 70;
-      background: linear-gradient(90deg, #7C1E32 0%, #E6C27A 55%, #F5EFE6 100%);
-      box-shadow: 0 0 10px rgba(230, 194, 122, 0.55);
+      background: linear-gradient(90deg, #6b0f1a 0%, #d4af37 55%, #f5f0e6 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
       transition: width 0.08s linear;
     }
 
     /* =========================================================
-       PURE-CSS 3D INTRO OVERLAY (ANIMATES IMMEDIATELY)
+       PURE-CSS 3D INTRO OVERLAY (ZERO-GLITCH IMMEDIATE REVEAL)
     ========================================================= */
     #intro-overlay {
       position: fixed;
@@ -108,7 +110,7 @@
       align-items: center;
       justify-content: center;
       padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
-      background: radial-gradient(circle at 50% 44%, rgba(22, 16, 26, 0.85) 0%, rgba(8, 7, 10, 0.98) 100%);
+      background: radial-gradient(circle at 50% 44%, rgba(24, 15, 24, 0.86) 0%, rgba(7, 6, 10, 0.98) 100%);
       perspective: 1200px;
       overflow: hidden;
       opacity: 1;
@@ -161,12 +163,12 @@
       line-height: 1.05;
       letter-spacing: 0.14em;
       padding: 0 0.02em;
-      color: #F5EFE6;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5EFE6 44%, #E6C27A 82%, #A67E3E 100%);
+      color: #f5f0e6;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f0e6 42%, #e8d5a8 76%, #d4af37 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(230, 194, 122, 0.25));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.28));
       opacity: 0;
       transform: translate3d(0, 26px, -160px) rotateX(40deg) rotateY(-22deg);
       animation: letterReveal3D 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -197,7 +199,7 @@
       left: -45%;
       width: 32%;
       height: 100%;
-      background: linear-gradient(105deg, transparent 0%, rgba(255, 248, 232, 0.48) 50%, transparent 100%);
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 248, 232, 0.52) 50%, transparent 100%);
       transform: skewX(-20deg);
       opacity: 0;
       animation: sheenSweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) 1.05s forwards;
@@ -235,19 +237,23 @@
       min-height: 46px;
       padding: 0.78rem 1.7rem;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #F1D79E 0%, #C99F58 100%);
-      color: #08070A;
+      background: linear-gradient(135deg, #e8d5a8 0%, #d4af37 100%);
+      color: #07060a;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      box-shadow: 0 10px 26px rgba(230, 194, 122, 0.24);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.26);
       transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-gold-filled:hover {
+    .btn-gold-filled:hover:not(:disabled) {
       transform: translateY(-2px);
       filter: brightness(1.06);
-      box-shadow: 0 14px 32px rgba(230, 194, 122, 0.36);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.38);
+    }
+    .btn-gold-filled:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
 
     .btn-gold-outline {
@@ -258,8 +264,8 @@
       min-height: 46px;
       padding: 0.78rem 1.7rem;
       border-radius: 9999px;
-      background: rgba(230, 194, 122, 0.08);
-      border: 1px solid rgba(230, 194, 122, 0.52);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.55);
       color: var(--ivory);
       font-size: 0.72rem;
       font-weight: 500;
@@ -269,8 +275,8 @@
     }
     .btn-gold-outline:hover {
       transform: translateY(-2px);
-      background: rgba(230, 194, 122, 0.18);
-      border-color: rgba(230, 194, 122, 0.92);
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(232, 213, 168, 0.92);
     }
 
     .insta-pill-btn {
@@ -280,17 +286,17 @@
       min-height: 38px;
       padding: 0.4rem 0.85rem;
       border-radius: 9999px;
-      background: linear-gradient(135deg, rgba(230, 194, 122, 0.16) 0%, rgba(124, 30, 50, 0.26) 100%);
-      border: 1px solid rgba(230, 194, 122, 0.55);
-      color: #F5EFE6;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(107, 15, 26, 0.32) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f5f0e6;
       font-size: 0.68rem;
       font-weight: 500;
       letter-spacing: 0.05em;
       transition: all 0.2s ease;
     }
     .insta-pill-btn:hover {
-      border-color: rgba(243, 217, 164, 0.95);
-      box-shadow: 0 0 18px rgba(230, 194, 122, 0.28);
+      border-color: rgba(232, 213, 168, 0.95);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
       transform: translateY(-1px);
     }
 
@@ -298,18 +304,18 @@
       width: 36px;
       height: 36px;
       border-radius: 9999px;
-      border: 1px solid rgba(230, 194, 122, 0.24);
+      border: 1px solid rgba(212, 175, 55, 0.24);
       background: rgba(16, 14, 22, 0.88);
-      color: rgba(245, 239, 230, 0.84);
+      color: rgba(245, 240, 230, 0.84);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s ease;
     }
     .platform-icon-btn:hover {
-      border-color: rgba(230, 194, 122, 0.82);
-      color: #F3D9A4;
-      background: rgba(230, 194, 122, 0.14);
+      border-color: rgba(212, 175, 55, 0.85);
+      color: #e8d5a8;
+      background: rgba(212, 175, 55, 0.14);
       transform: translateY(-1px);
     }
 
@@ -327,7 +333,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(230, 194, 122, 0.45) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.48) 50%, transparent 100%);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -342,18 +348,18 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       white-space: nowrap;
-      border: 1px solid rgba(230, 194, 122, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       background: rgba(15, 14, 22, 0.82);
-      color: rgba(245, 239, 230, 0.72);
+      color: rgba(245, 240, 230, 0.72);
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .cat-tab:hover { border-color: rgba(230, 194, 122, 0.55); color: #FFFFFF; }
+    .cat-tab:hover { border-color: rgba(212, 175, 55, 0.55); color: #ffffff; }
     .cat-tab.active {
-      background: linear-gradient(135deg, rgba(230, 194, 122, 0.24) 0%, rgba(124, 30, 50, 0.24) 100%);
-      border-color: rgba(230, 194, 122, 0.88);
-      color: #FFFFFF;
-      box-shadow: 0 4px 18px rgba(230, 194, 122, 0.16);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(107, 15, 26, 0.28) 100%);
+      border-color: rgba(212, 175, 55, 0.88);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.16);
     }
 
     /* =========================================================
@@ -367,7 +373,7 @@
       padding: 1.25rem 0.75rem 1.15rem;
       border-radius: 1.15rem;
       background: linear-gradient(165deg, rgba(20, 18, 27, 0.92) 0%, rgba(11, 10, 16, 0.96) 100%);
-      border: 1px solid rgba(230, 194, 122, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.16);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
     }
@@ -375,7 +381,7 @@
       .book-shelf-card { padding: 1.7rem 1.15rem 1.35rem; border-radius: 1.25rem; }
     }
     .book-shelf-card:hover {
-      border-color: rgba(230, 194, 122, 0.52);
+      border-color: rgba(212, 175, 55, 0.55);
       box-shadow: 0 22px 46px rgba(0, 0, 0, 0.7);
     }
 
@@ -415,7 +421,7 @@
       transform: translateZ(var(--bd-half));
       background-size: cover;
       background-position: center;
-      box-shadow: inset 3px 0 8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(230, 194, 122, 0.25);
+      box-shadow: inset 3px 0 8px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 55, 0.25);
     }
     .book-face-spine {
       width: var(--bd);
@@ -432,7 +438,7 @@
       height: calc(var(--bh) - 6px);
       top: 3px; left: 0;
       transform: rotateY(90deg) translateZ(calc(var(--bw) - var(--bd-half) + 1px));
-      background: repeating-linear-gradient(90deg, #F0E8DA 0px, #F0E8DA 1.5px, #D5CAB5 1.5px, #D5CAB5 3px);
+      background: repeating-linear-gradient(90deg, #f0e8da 0px, #f0e8da 1.5px, #d5cab5 1.5px, #d5cab5 3px);
       box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.32);
       border-radius: 0 2px 2px 0;
     }
@@ -452,68 +458,77 @@
       margin-top: -4px;
       margin-bottom: 0.85rem;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(230, 194, 122, 0.14) 55%, transparent 78%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(212, 175, 55, 0.14) 55%, transparent 78%);
     }
 
     /* =========================================================
-       SIGNED EDITIONS CONFIGURATOR
+       SIGNED EDITIONS 3-TAB CONFIGURATOR & CUSTOM ORDER FORM
     ========================================================= */
-    .edition-switcher {
+    .edition-switcher-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
-      padding: 0.35rem;
-      border-radius: 1rem;
-      background: rgba(6, 6, 10, 0.85);
-      border: 1px solid rgba(230, 194, 122, 0.24);
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding: 0.38rem;
+      border-radius: 1.1rem;
+      background: rgba(6, 6, 10, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    @media (min-width: 640px) {
+      .edition-switcher-3 { grid-template-columns: repeat(3, 1fr); }
     }
     .edition-tab-btn {
-      min-height: 48px;
-      padding: 0.6rem 0.8rem;
-      border-radius: 0.75rem;
-      font-size: 0.7rem;
+      min-height: 50px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.8rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(245, 239, 230, 0.65);
+      color: rgba(245, 240, 230, 0.66);
       border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
+    .edition-tab-btn:hover { color: #ffffff; }
     .edition-tab-btn.active {
-      background: linear-gradient(135deg, rgba(230, 194, 122, 0.25) 0%, rgba(124, 30, 50, 0.28) 100%);
-      border-color: rgba(230, 194, 122, 0.78);
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(107, 15, 26, 0.34) 100%);
+      border-color: rgba(212, 175, 55, 0.82);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .format-segment {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.35rem;
-      padding: 0.3rem;
-      border-radius: 0.9rem;
-      background: rgba(6, 6, 10, 0.78);
-      border: 1px solid rgba(230, 194, 122, 0.22);
+      gap: 0.4rem;
+      padding: 0.32rem;
+      border-radius: 0.95rem;
+      background: rgba(6, 6, 10, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.22);
     }
     .format-opt {
-      min-height: 44px;
+      min-height: 48px;
       padding: 0.5rem 0.65rem;
-      border-radius: 0.65rem;
+      border-radius: 0.7rem;
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      color: rgba(245, 239, 230, 0.68);
+      color: rgba(245, 240, 230, 0.68);
       border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.2s ease;
       text-align: center;
     }
     .format-opt.active {
-      background: linear-gradient(135deg, rgba(230, 194, 122, 0.24) 0%, rgba(124, 30, 50, 0.24) 100%);
-      border-color: rgba(230, 194, 122, 0.75);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(107, 15, 26, 0.28) 100%);
+      border-color: rgba(212, 175, 55, 0.78);
+      color: #ffffff;
     }
 
     .collector-book-3d {
@@ -521,12 +536,29 @@
       background-size: cover;
       background-position: center;
       box-shadow:
-        -9px 0 0 #1B0C12,
+        -9px 0 0 #1b0c12,
         -12px 14px 32px rgba(0, 0, 0, 0.82),
         inset 3px 0 8px rgba(0, 0, 0, 0.45),
-        inset 0 0 0 1px rgba(230, 194, 122, 0.38);
+        inset 0 0 0 1px rgba(212, 175, 55, 0.38);
       transform: perspective(750px) rotateY(-18deg) rotateX(4deg);
       transition: transform 0.38s ease;
+    }
+
+    .editorial-input {
+      width: 100%;
+      border-radius: 0.75rem;
+      background: rgba(6, 5, 10, 0.76);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      padding: 0.68rem 0.9rem;
+      font-size: 0.8rem;
+      color: #f5f0e6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .editorial-input::placeholder { color: rgba(245, 240, 230, 0.36); }
+    .editorial-input:focus {
+      outline: none;
+      border-color: rgba(212, 175, 55, 0.85);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
     }
 
     /* =========================================================
@@ -536,7 +568,7 @@
       position: fixed;
       inset: 0;
       z-index: 75;
-      background: rgba(8, 7, 10, 0.97);
+      background: rgba(7, 6, 10, 0.97);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: flex;
@@ -574,7 +606,7 @@
       overflow-y: auto;
       border-radius: 1.5rem;
       background: linear-gradient(155deg, rgba(19, 17, 26, 0.98) 0%, rgba(10, 9, 14, 0.99) 100%);
-      border: 1px solid rgba(230, 194, 122, 0.32);
+      border: 1px solid rgba(212, 175, 55, 0.34);
       box-shadow: 0 34px 76px rgba(0, 0, 0, 0.92);
       transform: translateY(14px) scale(0.98);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -588,8 +620,8 @@
       position: relative;
       cursor: grab;
       border-radius: 1.15rem;
-      background: radial-gradient(circle at 50% 50%, rgba(230, 194, 122, 0.12) 0%, rgba(10, 9, 15, 0.45) 72%);
-      border: 1px solid rgba(230, 194, 122, 0.16);
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.12) 0%, rgba(10, 9, 15, 0.45) 72%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -605,11 +637,6 @@
       border-radius: 1.15rem;
       touch-action: none;
     }
-    @media (min-width: 768px) {
-      #modal-webgl-wrap { width: 325px; height: 365px; }
-    }
-    #modal-webgl-wrap:active { cursor: grabbing; }
-    #modal-webgl-canvas { width: 100%; height: 100%; display: block; border-radius: 1.15rem; }
 
     /* Fancy 6-Tier Interactive Rating Slider */
     .rating-slider {
@@ -620,9 +647,9 @@
       border-radius: 9999px;
       outline: none;
       cursor: pointer;
-      --slider-color: #E6C27A;
-      --slider-glow: rgba(230, 194, 122, 0.4);
-      --slider-pct: 98%;
+      --slider-color: #d4af37;
+      --slider-glow: rgba(212, 175, 55, 0.4);
+      --slider-pct: 97%;
       background: linear-gradient(
         90deg,
         var(--slider-color) 0%,
@@ -638,8 +665,8 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--slider-color) 65%, #121016 100%);
-      border: 2px solid #FFFFFF;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--slider-color) 65%, #121016 100%);
+      border: 2px solid #ffffff;
       box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.04), 0 0 18px var(--slider-glow);
       cursor: grab;
       transition: transform 0.15s ease;
@@ -649,8 +676,8 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, var(--slider-color) 65%, #121016 100%);
-      border: 2px solid #FFFFFF;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--slider-color) 65%, #121016 100%);
+      border: 2px solid #ffffff;
       box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.04), 0 0 18px var(--slider-glow);
       cursor: grab;
     }
@@ -661,19 +688,26 @@
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       z-index: 100;
-      padding: 0.7rem 1.25rem;
+      padding: 0.72rem 1.3rem;
       border-radius: 9999px;
       background: rgba(18, 16, 24, 0.96);
-      border: 1px solid rgba(230, 194, 122, 0.62);
-      color: #F5EFE6;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: #f5f0e6;
       font-size: 0.74rem;
-      letter-spacing: 0.05em;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
     }
     #toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes spinIcon {
+      to { transform: rotate(360deg); }
+    }
+    .spin-svg { animation: spinIcon 0.9s linear infinite; }
   </style>
 </head>
 <body class="lock-scroll">
@@ -684,11 +718,11 @@
   <div id="toast-bar" role="status" aria-live="polite"></div>
 
   <!-- =========================================================
-       CINEMATIC 3D INTRO OVERLAY (CSS KEYFRAMES — ZERO STALL)
+       1. ZERO-GLITCH 3D CINEMATIC INTRO OVERLAY
   ========================================================= -->
   <section id="intro-overlay" aria-label="Cinematic 3D Intro">
     <button id="skip-intro-btn" type="button"
-      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 min-h-[44px] px-4 rounded-full text-[0.68rem] uppercase tracking-[0.2em] text-[#F5EFE6]/80 hover:text-white border border-[#E6C27A]/35 hover:border-[#E6C27A]/80 bg-[#0D0B12]/80 backdrop-blur-md inline-flex items-center gap-2 transition cursor-pointer">
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 min-h-[44px] px-4 rounded-full text-[0.68rem] uppercase tracking-[0.2em] text-[#f5f0e6]/80 hover:text-white border border-[#d4af37]/38 hover:border-[#d4af37]/85 bg-[#0d0b12]/80 backdrop-blur-md inline-flex items-center gap-2 transition cursor-pointer">
       <span>Skip Intro</span>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
@@ -699,50 +733,50 @@
     <svg class="absolute top-0 right-0 w-44 sm:w-64 h-64 opacity-85 pointer-events-none" viewBox="0 0 240 280" fill="none">
       <defs>
         <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#F5EFE6" stop-opacity="0.38" />
-          <stop offset="100%" stop-color="#E6C27A" stop-opacity="0" />
+          <stop offset="0%" stop-color="#f5f0e6" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
         </radialGradient>
       </defs>
       <circle cx="155" cy="78" r="55" fill="url(#mGlow)" />
-      <path d="M161 52 A24 24 0 1 0 179 86 A19 19 0 1 1 161 52 Z" fill="#F5EFE6" />
-      <line x1="163" y1="92" x2="163" y2="232" stroke="#E6C27A" stroke-opacity="0.48" stroke-width="1" />
-      <path d="M163 142 L165.5 149.5 L173 152 L165.5 154.5 L163 162 L160.5 154.5 L153 152 L160.5 149.5 Z" fill="#F5EFE6" />
-      <circle cx="163" cy="196" r="1.8" fill="#E6C27A" />
+      <path d="M161 52 A24 24 0 1 0 179 86 A19 19 0 1 1 161 52 Z" fill="#f5f0e6" />
+      <line x1="163" y1="92" x2="163" y2="232" stroke="#d4af37" stroke-opacity="0.48" stroke-width="1" />
+      <path d="M163 142 L165.5 149.5 L173 152 L165.5 154.5 L163 162 L160.5 154.5 L153 152 L160.5 149.5 Z" fill="#f5f0e6" />
+      <circle cx="163" cy="196" r="1.8" fill="#d4af37" />
     </svg>
 
     <!-- Top-Left & Bottom-Right Ivory Camellia Blossoms -->
     <svg class="intro-blossom-tl" viewBox="0 0 320 320" fill="none">
       <defs>
         <radialGradient id="pIvory" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="#FFFFFF" />
-          <stop offset="60%" stop-color="#EAE3D7" />
-          <stop offset="100%" stop-color="#8B8277" />
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="60%" stop-color="#eae3d7" />
+          <stop offset="100%" stop-color="#8b8277" />
         </radialGradient>
       </defs>
-      <path d="M-10 15 Q80 60 155 135 M60 45 Q130 35 210 90" stroke="#2C2824" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M-10 15 Q80 60 155 135 M60 45 Q130 35 210 90" stroke="#2c2824" stroke-width="2.5" stroke-linecap="round" />
       <g transform="translate(102, 88) rotate(-12)">
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(0)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(72)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(144)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(216)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="10" fill="#B89558" />
+        <circle cx="0" cy="0" r="10" fill="#b89558" />
       </g>
-      <circle cx="160" cy="128" r="5" fill="#F5EFE6" />
-      <circle cx="182" cy="112" r="4" fill="#E6C27A" opacity="0.7" />
+      <circle cx="160" cy="128" r="5" fill="#f5f0e6" />
+      <circle cx="182" cy="112" r="4" fill="#d4af37" opacity="0.7" />
     </svg>
 
     <svg class="intro-blossom-br" viewBox="0 0 320 320" fill="none">
-      <path d="M330 305 Q240 260 165 185 M260 275 Q190 285 110 230" stroke="#2C2824" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M330 305 Q240 260 165 185 M260 275 Q190 285 110 230" stroke="#2c2824" stroke-width="2.5" stroke-linecap="round" />
       <g transform="translate(218, 226) rotate(18)">
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(0)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(72)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(144)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(216)" />
         <ellipse cx="0" cy="-28" rx="18" ry="29" fill="url(#pIvory)" transform="rotate(288)" />
-        <circle cx="0" cy="0" r="10" fill="#B89558" />
+        <circle cx="0" cy="0" r="10" fill="#b89558" />
       </g>
-      <circle cx="160" cy="188" r="5" fill="#F5EFE6" />
+      <circle cx="160" cy="188" r="5" fill="#f5f0e6" />
     </svg>
 
     <!-- Center 3D Typography Reveal -->
@@ -761,18 +795,18 @@
       </div>
 
       <div class="intro-stagger st-1 flex items-center justify-center gap-3 w-56 sm:w-72 mt-3">
-        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#E6C27A]/80 to-transparent"></span>
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="#E6C27A" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/80 to-transparent"></span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
           <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
         </svg>
-        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#E6C27A]/80 to-transparent"></span>
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/80 to-transparent"></span>
       </div>
 
-      <p class="intro-stagger st-2 font-cinzel mt-3.5 text-[0.72rem] sm:text-xs tracking-[0.34em] text-[#E6C27A] uppercase">
-        AUTHOR &middot; REVIEWER &middot; EDITOR
+      <p class="intro-stagger st-2 font-cinzel mt-3.5 text-[0.72rem] sm:text-xs tracking-[0.34em] text-[#e8d5a8] uppercase">
+        AUTHOR
       </p>
 
-      <p class="intro-stagger st-3 font-cormorant italic mt-3 text-2xl sm:text-3xl text-[#F5EFE6]/92 tracking-wide">
+      <p class="intro-stagger st-3 font-cormorant italic mt-3 text-2xl sm:text-3xl text-[#f5f0e6]/92 tracking-wide">
         Indradhanush ki Kirnein
       </p>
 
@@ -790,18 +824,18 @@
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" aria-hidden="true">
     <button id="close-drawer-btn" type="button" aria-label="Close Menu"
-      class="absolute top-5 right-5 w-11 h-11 rounded-full border border-[#E6C27A]/35 text-[#F5EFE6] flex items-center justify-center">
+      class="absolute top-5 right-5 w-11 h-11 rounded-full border border-[#d4af37]/38 text-[#f5f0e6] flex items-center justify-center cursor-pointer">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
       </svg>
     </button>
     <div class="flex flex-col items-center gap-4 mb-2">
-      <a href="#library" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#F5EFE6] hover:text-[#E6C27A] transition">Library</a>
-      <a href="#signed-editions" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#E6C27A] hover:text-white transition">Signed Copies</a>
-      <a href="#reading-order" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#F5EFE6] hover:text-[#E6C27A] transition">Reading Order</a>
-      <a href="#about" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#F5EFE6] hover:text-[#E6C27A] transition">About</a>
+      <a href="#library" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5f0e6] hover:text-[#d4af37] transition">Library</a>
+      <a href="#signed-editions" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#e8d5a8] hover:text-white transition">Signed Copies</a>
+      <a href="#reading-order" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5f0e6] hover:text-[#d4af37] transition">Reading Order</a>
+      <a href="#about" class="drawer-link font-cinzel text-lg tracking-[0.2em] text-[#f5f0e6] hover:text-[#d4af37] transition">About</a>
     </div>
-    <div class="w-full max-w-xs px-6 pt-5 border-t border-[#E6C27A]/20 flex flex-col gap-2.5">
+    <div class="w-full max-w-xs px-6 pt-5 border-t border-[#d4af37]/20 flex flex-col gap-2.5">
       <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer" class="btn-gold-filled w-full">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor"/>
@@ -810,47 +844,47 @@
       </a>
       <div class="grid grid-cols-3 gap-2">
         <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
-          class="min-h-[44px] rounded-xl border border-[#E6C27A]/25 bg-[#12101A] text-[0.66rem] uppercase tracking-[0.12em] text-[#F5EFE6] flex items-center justify-center">Wattpad</a>
+          class="min-h-[44px] rounded-xl border border-[#d4af37]/25 bg-[#12101a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5f0e6] flex items-center justify-center">Wattpad</a>
         <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
-          class="min-h-[44px] rounded-xl border border-[#E6C27A]/25 bg-[#12101A] text-[0.66rem] uppercase tracking-[0.12em] text-[#F5EFE6] flex items-center justify-center">Stck</a>
+          class="min-h-[44px] rounded-xl border border-[#d4af37]/25 bg-[#12101a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5f0e6] flex items-center justify-center">Stck</a>
         <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
-          class="min-h-[44px] rounded-xl border border-[#E6C27A]/25 bg-[#12101A] text-[0.66rem] uppercase tracking-[0.12em] text-[#F5EFE6] flex items-center justify-center">Kindle</a>
+          class="min-h-[44px] rounded-xl border border-[#d4af37]/25 bg-[#12101a] text-[0.66rem] uppercase tracking-[0.12em] text-[#f5f0e6] flex items-center justify-center">Kindle</a>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MAIN PORTFOLIO & STOREFRONT
+       2. MAIN PORTFOLIO & STOREFRONT
   ========================================================= -->
   <div id="main-hub" class="relative z-10 min-h-screen">
-    <!-- Sticky Frosted Glass Navbar -->
-    <header class="sticky top-0 z-50 border-b border-[#E6C27A]/16 bg-[#08070A]/88 backdrop-blur-xl">
+    <!-- Sticky Frosted Glass Editorial Navbar -->
+    <header class="sticky top-0 z-50 border-b border-[#d4af37]/16 bg-[#07060a]/88 backdrop-blur-xl">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <a href="#top" class="flex flex-col leading-none shrink-0">
-          <span class="font-cinzel text-base sm:text-lg font-semibold tracking-[0.24em] text-[#F5EFE6] inline-flex items-center gap-2">
+          <span class="font-cinzel text-base sm:text-lg font-semibold tracking-[0.24em] text-[#f5f0e6] inline-flex items-center gap-2">
             <span>RAINBOW</span>
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="#E6C27A" aria-hidden="true">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="#d4af37" aria-hidden="true">
               <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
             </svg>
           </span>
-          <span class="text-[0.54rem] uppercase tracking-[0.34em] text-[#E6C27A]/85 mt-0.5">AUTHOR</span>
+          <span class="text-[0.54rem] uppercase tracking-[0.34em] text-[#d4af37]/90 mt-0.5">AUTHOR</span>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-7 text-[0.68rem] uppercase tracking-[0.2em] text-[#F5EFE6]/75">
-          <a href="#library" class="hover:text-[#E6C27A] transition">Library</a>
-          <a href="#signed-editions" class="hover:text-[#E6C27A] transition inline-flex items-center gap-1.5 text-[#F5EFE6]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#E6C27A]"></span>
+        <nav class="hidden lg:flex items-center gap-7 text-[0.68rem] uppercase tracking-[0.2em] text-[#f5f0e6]/75">
+          <a href="#library" class="hover:text-[#e8d5a8] transition">Library</a>
+          <a href="#signed-editions" class="hover:text-[#e8d5a8] transition inline-flex items-center gap-1.5 text-[#f5f0e6]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
             <span>Signed Copies</span>
           </a>
-          <a href="#reading-order" class="hover:text-[#E6C27A] transition">Reading Order</a>
-          <a href="#about" class="hover:text-[#E6C27A] transition">About</a>
+          <a href="#reading-order" class="hover:text-[#e8d5a8] transition">Reading Order</a>
+          <a href="#about" class="hover:text-[#e8d5a8] transition">About</a>
         </nav>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
           <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
             class="insta-pill-btn" title="Instagram @rainbow_3066" aria-label="Instagram @rainbow_3066">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="#E6C27A"/>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="#d4af37"/>
             </svg>
             <span class="hidden sm:inline">@rainbow_3066</span>
           </a>
@@ -884,7 +918,7 @@
           </button>
 
           <button id="open-drawer-btn" type="button" aria-label="Open Navigation Menu"
-            class="lg:hidden w-9 h-9 rounded-full border border-[#E6C27A]/25 bg-[#0E0C14]/85 text-[#F5EFE6] flex items-center justify-center">
+            class="lg:hidden w-9 h-9 rounded-full border border-[#d4af37]/25 bg-[#0e0c14]/85 text-[#f5f0e6] flex items-center justify-center cursor-pointer">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
               <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
             </svg>
@@ -894,19 +928,19 @@
     </header>
 
     <main id="top">
-      <!-- SECTION 1 — EDITORIAL HERO -->
+      <!-- HERO SECTION -->
       <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6">
         <div class="max-w-5xl mx-auto text-center">
-          <p class="text-[0.68rem] sm:text-xs uppercase tracking-[0.32em] text-[#E6C27A] mb-4">
+          <p class="text-[0.68rem] sm:text-xs uppercase tracking-[0.32em] text-[#d4af37] mb-4">
             Published Author &middot; Reviewer &middot; Editor
           </p>
-          <h1 class="font-cinzel text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[0.18em] text-[#F5EFE6] mb-3">
+          <h1 class="font-cinzel text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[0.18em] text-[#f5f0e6] mb-3">
             RAINBOW
           </h1>
-          <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-[#F5EFE6]/60 mb-7">@rainbow_3066</p>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-[#f5f0e6]/60 mb-7">@rainbow_3066</p>
 
-          <p class="font-cormorant italic text-xl sm:text-2xl md:text-[1.75rem] text-[#F5EFE6]/90 max-w-2xl mx-auto leading-relaxed mb-9">
-            “I write the love stories that leave scars. Where love meets darkness, my stories begin.”
+          <p class="font-cormorant italic text-xl sm:text-2xl md:text-[1.78rem] text-[#f5f0e6]/90 max-w-2xl mx-auto leading-relaxed mb-9">
+            &ldquo;I write the love stories that leave scars. Where love meets darkness, my stories begin.&rdquo;
           </p>
 
           <div class="flex flex-col items-center gap-5 mb-14">
@@ -915,7 +949,7 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/>
                 </svg>
-                <span>Reserve Signed Copies</span>
+                <span>Order Signed Copies</span>
               </a>
               <a href="#library" class="btn-gold-outline w-full sm:w-auto">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -925,26 +959,26 @@
               </a>
             </div>
 
-            <!-- Direct Official Platform Links Bar -->
+            <!-- Direct Official Platform Dock -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
-                class="min-h-[42px] px-4 rounded-full border border-[#E6C27A]/42 bg-[#14101A]/85 hover:border-[#E6C27A] text-xs text-[#F5EFE6] inline-flex items-center gap-2 transition">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#E6C27A"/></svg>
+                class="min-h-[42px] px-4 rounded-full border border-[#d4af37]/42 bg-[#14101a]/85 hover:border-[#d4af37] text-xs text-[#f5f0e6] inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#d4af37"/></svg>
                 <span>Instagram @rainbow_3066</span>
               </a>
               <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
-                class="min-h-[42px] px-4 rounded-full border border-[#E6C27A]/22 bg-[#0F0E16]/85 hover:border-[#E6C27A]/70 text-xs text-[#F5EFE6]/85 inline-flex items-center gap-2 transition">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.7"><path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/></svg>
+                class="min-h-[42px] px-4 rounded-full border border-[#d4af37]/22 bg-[#0f0e16]/85 hover:border-[#d4af37]/70 text-xs text-[#f5f0e6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.7"><path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/></svg>
                 <span>Wattpad</span>
               </a>
               <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
-                class="min-h-[42px] px-4 rounded-full border border-[#E6C27A]/22 bg-[#0F0E16]/85 hover:border-[#E6C27A]/70 text-xs text-[#F5EFE6]/85 inline-flex items-center gap-2 transition">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
+                class="min-h-[42px] px-4 rounded-full border border-[#d4af37]/22 bg-[#0f0e16]/85 hover:border-[#d4af37]/70 text-xs text-[#f5f0e6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
                 <span>Scrollstack</span>
               </a>
               <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
-                class="min-h-[42px] px-4 rounded-full border border-[#E6C27A]/22 bg-[#0F0E16]/85 hover:border-[#E6C27A]/70 text-xs text-[#F5EFE6]/85 inline-flex items-center gap-2 transition">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/></svg>
+                class="min-h-[42px] px-4 rounded-full border border-[#d4af37]/22 bg-[#0f0e16]/85 hover:border-[#d4af37]/70 text-xs text-[#f5f0e6]/85 inline-flex items-center gap-2 transition">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/></svg>
                 <span>Amazon Kindle</span>
               </a>
             </div>
@@ -952,36 +986,38 @@
 
           <!-- Editorial Stats Strip -->
           <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
-            <div class="rounded-2xl border border-[#E6C27A]/20 bg-[#0D0C12]/78 backdrop-blur-md p-4 sm:p-5">
-              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#E6C27A]">483K+</div>
-              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#F5EFE6]/62 mt-1.5">Top Reads</div>
+            <div class="rounded-2xl border border-[#d4af37]/22 bg-[#0d0c12]/80 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#e8d5a8]">12</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.16em] text-[#f5f0e6]/62 mt-1.5">Published Works</div>
             </div>
-            <div class="rounded-2xl border border-[#E6C27A]/20 bg-[#0D0C12]/78 backdrop-blur-md p-4 sm:p-5">
-              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#E6C27A]">12</div>
-              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#F5EFE6]/62 mt-1.5">Published Works</div>
+            <div class="rounded-2xl border border-[#d4af37]/22 bg-[#0d0c12]/80 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#e8d5a8]">645K+</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.16em] text-[#f5f0e6]/62 mt-1.5">Total Reads</div>
             </div>
-            <div class="rounded-2xl border border-[#E6C27A]/20 bg-[#0D0C12]/78 backdrop-blur-md p-4 sm:p-5">
-              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#E6C27A]">3</div>
-              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.18em] text-[#F5EFE6]/62 mt-1.5">Upcoming Kindle WIPs</div>
+            <div class="rounded-2xl border border-[#d4af37]/22 bg-[#0d0c12]/80 backdrop-blur-md p-4 sm:p-5">
+              <div class="font-cinzel text-xl sm:text-3xl font-semibold text-[#e8d5a8]">2</div>
+              <div class="text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.16em] text-[#f5f0e6]/62 mt-1.5">Print &amp; E-Books</div>
             </div>
           </div>
         </div>
       </section>
 
-      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
+      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 2 — THE 3D LIBRARY (12 BOOKS IN 4 CATEGORIES) -->
+      <!-- =========================================================
+           3. THE 3D LIBRARY (12 BOOKS IN 4 CATEGORIES)
+      ========================================================= -->
       <section id="library" class="py-20 sm:py-24 px-3 sm:px-6">
         <div class="max-w-7xl mx-auto">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 px-1">
             <div>
-              <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#E6C27A] mb-2">The 3D Library</p>
-              <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#F5EFE6]">
+              <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d4af37] mb-2">The 3D Library</p>
+              <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5f0e6]">
                 Curated Works &amp; Series
               </h2>
             </div>
-            <p class="text-xs text-[#F5EFE6]/62 inline-flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <p class="text-xs text-[#f5f0e6]/65 inline-flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
               </svg>
               <span>Tap any book for 360&deg; Live 3D Orbit, Ratings &amp; Reviews</span>
@@ -996,168 +1032,348 @@
             <button type="button" class="cat-tab" data-category="Standalones & Royals">Standalones &amp; Royals (3)</button>
           </div>
 
-          <!-- 2-col Mobile, 3-col iPad/Tablet, 4-col Desktop -->
           <div id="books-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
         </div>
       </section>
 
-      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
+      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 3 — SINGLE UNIFIED AUTHOR-SIGNED EDITIONS STOREFRONT -->
-      <section id="signed-editions" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-[#0E0C14]/65 via-[#140D16]/60 to-transparent">
-        <div class="max-w-5xl mx-auto">
+      <!-- =========================================================
+           4. AUTHOR-SIGNED EDITIONS & CUSTOM ORDER FORM (WEB3FORMS)
+      ========================================================= -->
+      <section id="signed-editions" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-[#0e0c14]/70 via-[#150c14]/65 to-transparent">
+        <div class="max-w-6xl mx-auto">
           <div class="text-center max-w-2xl mx-auto mb-10">
-            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#E6C27A] mb-3">
-              Collector Archive &middot; Limited Stock
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d4af37] mb-3">
+              Official Author Storefront &middot; Limited Stock
             </p>
-            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-[#F5EFE6] mb-3">
-              Author-Signed Editions
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-[#f5f0e6] mb-3">
+              Author-Signed Print Editions
             </h2>
-            <p class="text-sm sm:text-[0.95rem] text-[#F5EFE6]/72 leading-relaxed">
-              Configure your autographed print copy or collector's bundle below. Every order is personally hand-signed by Rainbow with free Pan-India shipping.
+            <p class="text-sm sm:text-[0.95rem] text-[#f5f0e6]/72 leading-relaxed">
+              Select your edition, customize your calligraphic signature dedication, and place your order directly below. Every copy is hand-signed by Rainbow with free Pan-India shipping.
             </p>
           </div>
 
-          <!-- SINGLE UNIFIED CONFIGURATOR CARD -->
-          <div class="rounded-3xl border border-[#E6C27A]/32 bg-gradient-to-br from-[#16121D]/96 via-[#100D16]/96 to-[#09080D]/98 p-5 sm:p-8 lg:p-10 shadow-2xl mb-10">
-            <div class="edition-switcher mb-8" role="tablist" aria-label="Signed Edition Options">
-              <button id="tab-single" type="button" role="tab" aria-selected="true" class="edition-tab-btn active">
-                Sinful Bloodline &mdash; Single Signed Copy
+          <!-- SINGLE UNIFIED LUXURY STOREFRONT CARD -->
+          <div class="rounded-3xl border border-[#d4af37]/34 bg-gradient-to-br from-[#16111c]/96 via-[#100d15]/96 to-[#08070c]/98 p-5 sm:p-8 lg:p-10 shadow-2xl mb-10">
+            <!-- 3-Tab Edition Switcher -->
+            <div class="edition-switcher-3 mb-8" role="tablist" aria-label="Signed Edition Catalog">
+              <button id="tab-po" type="button" role="tab" aria-selected="false" class="edition-tab-btn">
+                <span>Professor&apos;s Obsession</span>
+                <span class="text-[0.58rem] tracking-[0.14em] text-[#d48c99] font-normal">&#8377;300 &ndash; &#8377;450</span>
+              </button>
+              <button id="tab-sb" type="button" role="tab" aria-selected="true" class="edition-tab-btn active">
+                <span>Sinful Bloodline</span>
+                <span class="text-[0.58rem] tracking-[0.14em] text-[#e8d5a8] font-normal">&#8377;650 &ndash; &#8377;750</span>
               </button>
               <button id="tab-combo" type="button" role="tab" aria-selected="false" class="edition-tab-btn">
-                Collector's Signed Combo (10 Slots)
+                <span>Collector&apos;s Combo</span>
+                <span class="text-[0.58rem] tracking-[0.14em] text-[#d4af37] font-normal">&#8377;899 &ndash; &#8377;1,000</span>
               </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <!-- Left: Live 3D Book Showcase -->
-              <div class="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl border border-[#E6C27A]/16 bg-black/35 p-6 sm:p-8">
-                <div id="stage-single" class="relative flex items-center justify-center py-4">
-                  <div id="signed-cover-single" class="collector-book-3d" style="width: 158px; height: 236px;"></div>
-                  <span id="signed-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09080D] border border-[#E6C27A]/60 text-[0.6rem] uppercase tracking-[0.18em] text-[#F3D9A4] whitespace-nowrap">
-                    Hardcover
-                  </span>
-                </div>
-
-                <div id="stage-combo" class="hidden relative w-[220px] h-[244px] items-center justify-center py-2">
-                  <div id="signed-cover-combo-1" class="collector-book-3d absolute left-2 top-3" style="width: 128px; height: 192px; z-index: 1;"></div>
-                  <div id="signed-cover-combo-2" class="collector-book-3d absolute right-2 top-8" style="width: 128px; height: 192px; z-index: 2;"></div>
-                  <span id="combo-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09080D] border border-[#E6C27A]/60 text-[0.6rem] uppercase tracking-[0.18em] text-[#F3D9A4] whitespace-nowrap z-10">
-                    Hardcover Combo
-                  </span>
-                </div>
-
-                <div id="edition-specs-pills" class="flex flex-wrap items-center justify-center gap-2 mt-7"></div>
-              </div>
-
-              <!-- Right: Format, Quantity, Live Total, Dedication & Perks -->
-              <div class="lg:col-span-7 flex flex-col">
-                <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full border border-[#7C1E32]/75 bg-[#7C1E32]/22 text-[0.6rem] uppercase tracking-[0.18em] text-[#F2C8D0] mb-3">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
-                  <span id="edition-badge-text">Limited Stock &middot; Free Pan-India Shipping</span>
-                </div>
-
-                <h3 id="edition-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#F5EFE6] tracking-[0.06em]">
-                  SINFUL BLOODLINE
-                </h3>
-                <p id="edition-subtitle" class="font-cormorant italic text-lg sm:text-xl text-[#E6C27A] mt-0.5 mb-5">
-                  Author-Signed Collector's Edition &middot; ~780 Pages
-                </p>
-
-                <div class="mb-4">
-                  <label class="block text-[0.62rem] uppercase tracking-[0.22em] text-[#F5EFE6]/55 mb-2">Select Format</label>
-                  <div class="format-segment">
-                    <button id="fmt-paperback" type="button" class="format-opt">Paperback &mdash; &#8377;650</button>
-                    <button id="fmt-hardcover" type="button" class="format-opt active">Hardcover &mdash; &#8377;750</button>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <!-- LEFT COLUMN: 3D Preview + Quick Price Table + Live Calligraphic Card -->
+              <div class="lg:col-span-5 flex flex-col gap-5">
+                <!-- Live 3D Book Showcase -->
+                <div class="flex flex-col items-center justify-center rounded-2xl border border-[#d4af37]/18 bg-black/40 p-6">
+                  <div id="stage-single" class="relative flex items-center justify-center py-4">
+                    <div id="signed-cover-single" class="collector-book-3d" style="width: 152px; height: 228px;"></div>
+                    <span id="signed-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09080d] border border-[#d4af37]/65 text-[0.6rem] uppercase tracking-[0.18em] text-[#e8d5a8] whitespace-nowrap">
+                      Hardcover
+                    </span>
                   </div>
+
+                  <div id="stage-combo" class="hidden relative w-[220px] h-[242px] items-center justify-center py-2">
+                    <div id="signed-cover-combo-1" class="collector-book-3d absolute left-2 top-3" style="width: 126px; height: 188px; z-index: 1;"></div>
+                    <div id="signed-cover-combo-2" class="collector-book-3d absolute right-2 top-8" style="width: 126px; height: 188px; z-index: 2;"></div>
+                    <span id="combo-format-pill" class="absolute -bottom-1 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#09080d] border border-[#d4af37]/65 text-[0.6rem] uppercase tracking-[0.18em] text-[#e8d5a8] whitespace-nowrap z-10">
+                      Hardcover Combo
+                    </span>
+                  </div>
+
+                  <div id="edition-specs-pills" class="flex flex-wrap items-center justify-center gap-2 mt-6"></div>
                 </div>
 
-                <div class="rounded-2xl border border-[#E6C27A]/22 bg-black/45 p-4 mb-4 flex items-center justify-between gap-4">
-                  <div>
-                    <div class="text-[0.62rem] uppercase tracking-[0.18em] text-[#F5EFE6]/55 mb-1.5">Quantity (1&ndash;3)</div>
-                    <div class="inline-flex items-center gap-2.5">
-                      <button id="qty-dec" type="button" aria-label="Decrease quantity"
-                        class="w-9 h-9 rounded-full border border-[#E6C27A]/35 text-[#F5EFE6] hover:bg-[#E6C27A]/20 flex items-center justify-center text-base transition">&minus;</button>
-                      <span id="qty-val" class="font-cinzel text-base font-semibold w-6 text-center text-[#F5EFE6]">1</span>
-                      <button id="qty-inc" type="button" aria-label="Increase quantity"
-                        class="w-9 h-9 rounded-full border border-[#E6C27A]/35 text-[#F5EFE6] hover:bg-[#E6C27A]/20 flex items-center justify-center text-base transition">+</button>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <div id="live-total-price" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#E6C27A]">&#8377;750</div>
-                    <div class="text-[0.64rem] text-[#F5EFE6]/55">Free Shipping Included</div>
-                  </div>
-                </div>
-
-                <div class="rounded-2xl border border-[#E6C27A]/18 bg-[#0C0B12]/80 p-3.5 mb-5">
-                  <label for="dedication-input" class="block text-[0.6rem] uppercase tracking-[0.2em] text-[#E6C27A]/85 mb-1.5">
-                    Live Calligraphic Signature Dedication
-                  </label>
-                  <input id="dedication-input" type="text" maxlength="28" placeholder="Enter your name for dedication..."
-                    class="w-full rounded-xl bg-black/55 border border-[#E6C27A]/22 focus:border-[#E6C27A]/70 focus:outline-none px-3 py-2 text-xs text-[#F5EFE6] placeholder-[#F5EFE6]/35 mb-2" />
-                  <p id="dedication-preview" class="font-cormorant italic text-lg text-[#F3D9A4] text-center py-0.5">
-                    “For You, With love &mdash; Rainbow”
+                <!-- Live Calligraphic Signature Dedication Card -->
+                <div class="rounded-2xl border border-[#d4af37]/28 bg-gradient-to-br from-[#19131d]/90 to-[#0c0a10]/95 p-5 text-center relative overflow-hidden">
+                  <div class="absolute inset-2.5 rounded-xl border border-[#d4af37]/16 pointer-events-none"></div>
+                  <p class="text-[0.58rem] uppercase tracking-[0.26em] text-[#d4af37]/85 mb-2 relative z-10">
+                    Live Author Signature Preview
+                  </p>
+                  <p id="dedication-preview" class="font-script text-3xl sm:text-4xl text-[#e8d5a8] leading-snug py-1 relative z-10">
+                    For You, With love &mdash; Rainbow
+                  </p>
+                  <p class="text-[0.62rem] text-[#f5f0e6]/50 mt-1.5 relative z-10">
+                    Hand-inscribed on the interior title page
                   </p>
                 </div>
 
-                <ul id="edition-perks-list" class="space-y-2 mb-6 text-xs sm:text-[0.82rem] text-[#F5EFE6]/84"></ul>
+                <!-- Quick Price Catalog (All 6 Exact Editions) -->
+                <div class="rounded-2xl border border-[#d4af37]/18 bg-black/40 p-4 sm:p-5">
+                  <div class="flex items-center justify-between mb-3">
+                    <p class="text-[0.62rem] uppercase tracking-[0.22em] text-[#d4af37]">Official Price Catalog</p>
+                    <span class="text-[0.58rem] uppercase tracking-[0.14em] text-[#10b981]">Free Shipping</span>
+                  </div>
+                  <div class="space-y-2 text-xs">
+                    <button type="button" data-quick-select="po:paperback" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/8 hover:border-[#d4af37]/50 bg-white/[0.02] transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]/85">Professor&apos;s Obsession &middot; Paperback</span>
+                      <span class="font-cinzel font-semibold text-[#e8d5a8]">&#8377;300</span>
+                    </button>
+                    <button type="button" data-quick-select="po:hardcover" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/8 hover:border-[#d4af37]/50 bg-white/[0.02] transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]/85">Professor&apos;s Obsession &middot; Hardcover</span>
+                      <span class="font-cinzel font-semibold text-[#e8d5a8]">&#8377;450</span>
+                    </button>
+                    <button type="button" data-quick-select="sb:paperback" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/8 hover:border-[#d4af37]/50 bg-white/[0.02] transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]/85">Sinful Bloodline &middot; Paperback</span>
+                      <span class="font-cinzel font-semibold text-[#e8d5a8]">&#8377;650</span>
+                    </button>
+                    <button type="button" data-quick-select="sb:hardcover" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-white/8 hover:border-[#d4af37]/50 bg-white/[0.02] transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]/85">Sinful Bloodline &middot; Hardcover</span>
+                      <span class="font-cinzel font-semibold text-[#e8d5a8]">&#8377;750</span>
+                    </button>
+                    <button type="button" data-quick-select="combo:paperback" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[#d4af37]/25 hover:border-[#d4af37]/65 bg-[#6b0f1a]/15 transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]">Combo (Both Books) &middot; Paperback</span>
+                      <span class="font-cinzel font-semibold text-[#d4af37]">&#8377;899</span>
+                    </button>
+                    <button type="button" data-quick-select="combo:hardcover" class="quick-price-row w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[#d4af37]/30 hover:border-[#d4af37]/75 bg-[#6b0f1a]/22 transition text-left cursor-pointer">
+                      <span class="text-[#f5f0e6]">Combo (Both Books) &middot; Hardcover</span>
+                      <span class="font-cinzel font-semibold text-[#d4af37]">&#8377;1,000</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-                <a id="edition-cta-link" href="https://forms.gle/3eyNosT4DrpxdtD67" target="_blank" rel="noopener noreferrer" class="btn-gold-filled w-full">
-                  <span id="edition-cta-label">Reserve Sinful Bloodline (Official Form)</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
+              <!-- RIGHT COLUMN: CONFIGURATOR + INTEGRATED CUSTOM WEB3FORMS ORDER FORM -->
+              <div class="lg:col-span-7 flex flex-col">
+                <!-- Active Edition Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#6b0f1a]/80 bg-[#6b0f1a]/28 text-[0.6rem] uppercase tracking-[0.18em] text-[#f2c8d0]">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+                    <span id="edition-badge-text">Approx. 780 Pages &middot; Free Pan-India Shipping</span>
+                  </div>
+                  <span id="savings-pill" class="hidden px-2.5 py-1 rounded-full bg-[#10b981]/15 border border-[#10b981]/45 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[#34d399]">
+                    Save &#8377;200
+                  </span>
+                </div>
+
+                <h3 id="edition-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#f5f0e6] tracking-[0.06em]">
+                  SINFUL BLOODLINE
+                </h3>
+                <p id="edition-subtitle" class="font-cormorant italic text-lg sm:text-xl text-[#e8d5a8] mt-0.5 mb-4">
+                  Author-Signed Collector&apos;s Edition &middot; Approx. 780 Pages
+                </p>
+
+                <!-- Included Perks -->
+                <ul id="edition-perks-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5 text-xs text-[#f5f0e6]/82"></ul>
+
+                <!-- FORM CONTAINER (Toggles with Official Receipt on Success) -->
+                <div id="order-form-container">
+                  <!-- Format Toggle + Quantity & Live Total -->
+                  <div class="mb-4">
+                    <label class="block text-[0.62rem] uppercase tracking-[0.22em] text-[#f5f0e6]/55 mb-2">1. Choose Binding Format</label>
+                    <div class="format-segment">
+                      <button id="fmt-paperback" type="button" class="format-opt">Paperback &mdash; &#8377;650</button>
+                      <button id="fmt-hardcover" type="button" class="format-opt active">Hardcover &mdash; &#8377;750</button>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-[#d4af37]/24 bg-black/45 p-4 mb-5 flex items-center justify-between gap-4">
+                    <div>
+                      <div class="text-[0.62rem] uppercase tracking-[0.18em] text-[#f5f0e6]/55 mb-1.5">2. Quantity (1&ndash;5)</div>
+                      <div class="inline-flex items-center gap-2.5">
+                        <button id="qty-dec" type="button" aria-label="Decrease quantity"
+                          class="w-9 h-9 rounded-full border border-[#d4af37]/38 text-[#f5f0e6] hover:bg-[#d4af37]/20 flex items-center justify-center text-base transition cursor-pointer">&minus;</button>
+                        <span id="qty-val" class="font-cinzel text-base font-semibold w-6 text-center text-[#f5f0e6]">1</span>
+                        <button id="qty-inc" type="button" aria-label="Increase quantity"
+                          class="w-9 h-9 rounded-full border border-[#d4af37]/38 text-[#f5f0e6] hover:bg-[#d4af37]/20 flex items-center justify-center text-base transition cursor-pointer">+</button>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div id="live-total-price" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#d4af37]">&#8377;750</div>
+                      <div class="text-[0.62rem] uppercase tracking-[0.14em] text-[#34d399] font-medium">Free Shipping Included</div>
+                    </div>
+                  </div>
+
+                  <!-- CUSTOM WEB3FORMS ORDER FORM -->
+                  <form id="signed-order-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-3.5" novalidate>
+                    <!-- Required Web3Forms Hidden Fields -->
+                    <input type="hidden" name="access_key" value="206f3d55-3c6c-47fb-bdbd-88d5652acbbd" />
+                    <input type="hidden" name="from_name" value="Rainbow Official Storefront" />
+                    <input type="hidden" id="wf-subject" name="subject" value="New Signed Book Order — Sinful Bloodline (Hardcover)" />
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
+                    <!-- Formatted Order Summary Hidden Fields -->
+                    <input type="hidden" id="wf-order-ref" name="Order_Reference_ID" value="" />
+                    <input type="hidden" id="wf-edition" name="Selected_Edition" value="Sinful Bloodline" />
+                    <input type="hidden" id="wf-format" name="Format" value="Hardcover" />
+                    <input type="hidden" id="wf-quantity" name="Quantity" value="1" />
+                    <input type="hidden" id="wf-unit-price" name="Unit_Price_INR" value="750" />
+                    <input type="hidden" id="wf-total-amount" name="Total_Amount_INR" value="750" />
+
+                    <div class="pt-1 border-t border-[#d4af37]/16">
+                      <p class="text-[0.62rem] uppercase tracking-[0.22em] text-[#d4af37] mb-3">3. Reader &amp; Delivery Details</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="order-name" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">Full Name *</label>
+                        <input id="order-name" name="Reader_Full_Name" type="text" required placeholder="e.g. Aanya Sharma" class="editorial-input" />
+                      </div>
+                      <div>
+                        <label for="order-email" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">Email Address *</label>
+                        <input id="order-email" name="email" type="email" required placeholder="you@example.com" class="editorial-input" />
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="order-insta" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">Instagram Username *</label>
+                        <input id="order-insta" name="Instagram_Username" type="text" required placeholder="@your_handle (for payment DM)" class="editorial-input" />
+                      </div>
+                      <div>
+                        <label for="order-phone" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">WhatsApp / Contact Number *</label>
+                        <input id="order-phone" name="WhatsApp_Contact_Number" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" class="editorial-input" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="order-address" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">Full Delivery Address (Landmark, City, State &amp; Pincode) *</label>
+                      <textarea id="order-address" name="Delivery_Address" rows="2" required placeholder="House/Flat No., Street, Landmark, City, State - 6-digit Pincode" class="editorial-input resize-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label for="dedication-input" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#e8d5a8] mb-1">Name for Author&apos;s Signature *</label>
+                        <input id="dedication-input" name="Signature_Dedication_Name" type="text" maxlength="32" required placeholder="Name to inscribe inside book" class="editorial-input" />
+                      </div>
+                      <div>
+                        <label for="order-note" class="block text-[0.64rem] uppercase tracking-[0.14em] text-[#f5f0e6]/70 mb-1">Special Signing Message (Optional)</label>
+                        <input id="order-note" name="Special_Signing_Message" type="text" maxlength="120" placeholder="Any short note for Rainbow..." class="editorial-input" />
+                      </div>
+                    </div>
+
+                    <p id="order-error-msg" class="hidden text-xs text-[#f87171] bg-[#ef4444]/10 border border-[#ef4444]/35 rounded-xl px-3.5 py-2.5"></p>
+
+                    <button id="order-submit-btn" type="submit" class="btn-gold-filled w-full cursor-pointer mt-2">
+                      <svg id="submit-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <svg id="submit-spinner" class="hidden spin-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9" stroke-opacity="0.25"/><path d="M21 12a9 9 0 0 0-9-9"/>
+                      </svg>
+                      <span id="order-submit-label">Confirm &amp; Reserve Signed Order (&mdash; &#8377;750)</span>
+                    </button>
+                  </form>
+                </div>
+
+                <!-- OFFICIAL ORDER CONFIRMATION RECEIPT (SHOWN ON SUCCESS) -->
+                <div id="order-receipt-container" class="hidden rounded-2xl border border-[#10b981]/45 bg-gradient-to-b from-[#0f1a16]/95 to-[#0b0a10]/98 p-6 space-y-5">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-[#10b981]/20 border border-[#10b981]/60 flex items-center justify-center text-[#34d399] shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-[0.62rem] uppercase tracking-[0.22em] text-[#34d399]">Order Logged Successfully</p>
+                      <h4 class="font-cinzel text-xl font-semibold text-[#f5f0e6]">Official Order Confirmation</h4>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-[#d4af37]/25 bg-black/50 p-4 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[#f5f0e6]/60">Order Reference ID</span>
+                      <span id="rcpt-ref" class="font-cinzel font-semibold text-[#d4af37] tracking-wider">RNB-2026-0000</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-[#f5f0e6]/60">Edition &amp; Format</span>
+                      <span id="rcpt-edition" class="text-[#f5f0e6] font-medium text-right"></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-[#f5f0e6]/60">Quantity</span>
+                      <span id="rcpt-qty" class="text-[#f5f0e6]"></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-[#f5f0e6]/60">Signature Dedication</span>
+                      <span id="rcpt-dedication" class="font-cormorant italic text-base text-[#e8d5a8]"></span>
+                    </div>
+                    <div class="border-t border-white/10 pt-2 flex items-center justify-between">
+                      <span class="text-[#f5f0e6]/80 font-medium">Total Payable (Free Shipping)</span>
+                      <span id="rcpt-total" class="font-cinzel text-lg font-semibold text-[#d4af37]"></span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-[#d4af37]/30 bg-[#17111b]/80 p-4 text-xs text-[#f5f0e6]/85 leading-relaxed">
+                    <p class="font-cinzel text-[0.68rem] uppercase tracking-[0.18em] text-[#e8d5a8] mb-1.5">Final Step: Payment Verification</p>
+                    <p>
+                      Your order details have been emailed to Rainbow&apos;s official desk. Complete your UPI payment and send your <strong>payment screenshot + Order Reference ID</strong> to Instagram DM <strong>@rainbow_3066</strong> to lock your signed copy for dispatch.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer" class="btn-gold-filled flex-1">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+                      <span>Open Instagram DM @rainbow_3066</span>
+                    </a>
+                    <button id="place-another-btn" type="button" class="btn-gold-outline cursor-pointer">
+                      <span>Place Another Order</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- 4-Step Verification Protocol & 3-Point Assurance Bar -->
-          <div class="rounded-3xl border border-[#E6C27A]/22 bg-[#0C0B12]/90 p-5 sm:p-7">
+          <div class="rounded-3xl border border-[#d4af37]/22 bg-[#0c0b12]/90 p-5 sm:p-7">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
-              <p class="text-[0.68rem] uppercase tracking-[0.26em] text-[#E6C27A]">Order &amp; Verification Protocol</p>
-              <span class="text-[0.64rem] uppercase tracking-[0.18em] text-[#F5EFE6]/50">Direct Author Dispatch</span>
+              <p class="text-[0.68rem] uppercase tracking-[0.26em] text-[#d4af37]">Order &amp; Verification Protocol</p>
+              <span class="text-[0.64rem] uppercase tracking-[0.18em] text-[#f5f0e6]/50">Direct Author Dispatch</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
               <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
-                <div class="font-cinzel text-xs tracking-[0.22em] text-[#E6C27A] mb-1.5">01</div>
-                <h4 class="font-cinzel text-sm font-semibold text-[#F5EFE6] mb-1">Submit Google Form</h4>
-                <p class="text-xs text-[#F5EFE6]/65 leading-relaxed">Select edition, address, and your custom signature dedication name.</p>
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d4af37] mb-1.5">01</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5f0e6] mb-1">Submit Order</h4>
+                <p class="text-xs text-[#f5f0e6]/65 leading-relaxed">Choose your edition, quantity, delivery address, and signature dedication above.</p>
               </div>
               <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
-                <div class="font-cinzel text-xs tracking-[0.22em] text-[#E6C27A] mb-1.5">02</div>
-                <h4 class="font-cinzel text-sm font-semibold text-[#F5EFE6] mb-1">Complete UPI Payment</h4>
-                <p class="text-xs text-[#F5EFE6]/65 leading-relaxed">Pay the exact amount via the official UPI ID inside the Google Form.</p>
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d4af37] mb-1.5">02</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5f0e6] mb-1">Email Logged</h4>
+                <p class="text-xs text-[#f5f0e6]/65 leading-relaxed">Your itemized order and Reference ID are instantly delivered to the author&apos;s inbox.</p>
               </div>
-              <div class="rounded-2xl border border-[#E6C27A]/34 bg-[#16111B]/80 p-4 flex flex-col justify-between">
+              <div class="rounded-2xl border border-[#d4af37]/34 bg-[#16111b]/80 p-4 flex flex-col justify-between">
                 <div>
-                  <div class="font-cinzel text-xs tracking-[0.22em] text-[#E6C27A] mb-1.5">03</div>
-                  <h4 class="font-cinzel text-sm font-semibold text-[#F5EFE6] mb-1">DM @rainbow_3066</h4>
-                  <p class="text-xs text-[#F5EFE6]/65 leading-relaxed mb-3">Send your payment screenshot to @rainbow_3066 DM for confirmation.</p>
+                  <div class="font-cinzel text-xs tracking-[0.22em] text-[#d4af37] mb-1.5">03</div>
+                  <h4 class="font-cinzel text-sm font-semibold text-[#f5f0e6] mb-1">UPI &amp; DM Screenshot</h4>
+                  <p class="text-xs text-[#f5f0e6]/65 leading-relaxed mb-3">Send your payment screenshot &amp; Reference ID to @rainbow_3066 DM.</p>
                 </div>
                 <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-full border border-[#E6C27A]/50 bg-[#E6C27A]/14 hover:bg-[#E6C27A]/24 text-[0.65rem] uppercase tracking-[0.14em] text-[#F3D9A4] transition">
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-full border border-[#d4af37]/50 bg-[#d4af37]/14 hover:bg-[#d4af37]/24 text-[0.65rem] uppercase tracking-[0.14em] text-[#e8d5a8] transition">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
-                  <span>Open Instagram DM</span>
+                  <span>DM @rainbow_3066</span>
                 </a>
               </div>
               <div class="rounded-2xl border border-white/8 bg-black/40 p-4">
-                <div class="font-cinzel text-xs tracking-[0.22em] text-[#E6C27A] mb-1.5">04</div>
-                <h4 class="font-cinzel text-sm font-semibold text-[#F5EFE6] mb-1">Hand-Signed &amp; Dispatched</h4>
-                <p class="text-xs text-[#F5EFE6]/65 leading-relaxed">Rainbow signs your copy, packs your goodies, and ships Pan-India.</p>
+                <div class="font-cinzel text-xs tracking-[0.22em] text-[#d4af37] mb-1.5">04</div>
+                <h4 class="font-cinzel text-sm font-semibold text-[#f5f0e6] mb-1">Signed &amp; Dispatched</h4>
+                <p class="text-xs text-[#f5f0e6]/65 leading-relaxed">Rainbow personally signs your copy, packs your goodies, and ships Pan-India.</p>
               </div>
             </div>
 
-            <div class="border-t border-[#E6C27A]/15 pt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[0.66rem] uppercase tracking-[0.16em] text-[#F5EFE6]/68">
+            <div class="border-t border-[#d4af37]/16 pt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[0.66rem] uppercase tracking-[0.16em] text-[#f5f0e6]/68">
               <span class="inline-flex items-center gap-2">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                 <span>Authentic Hand Signature</span>
               </span>
               <span class="inline-flex items-center gap-2">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                 <span>Free Pan-India Shipping</span>
               </span>
               <span class="inline-flex items-center gap-2">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
                 <span>Direct Verified Author Store</span>
               </span>
             </div>
@@ -1165,54 +1381,56 @@
         </div>
       </section>
 
-      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
+      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 4 — SERIES READING ORDER -->
-      <section id="reading-order" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-[#0E0C14]/70 to-transparent">
+      <!-- =========================================================
+           5. SERIES READING ORDER TIMELINE
+      ========================================================= -->
+      <section id="reading-order" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-[#0e0c14]/70 to-transparent">
         <div class="max-w-6xl mx-auto">
           <div class="text-center max-w-2xl mx-auto mb-14">
-            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#E6C27A] mb-2">Reader's Chronology</p>
-            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#F5EFE6] mb-3">
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d4af37] mb-2">Reader&apos;s Chronology</p>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5f0e6] mb-3">
               Series Reading Order
             </h2>
-            <p class="text-sm text-[#F5EFE6]/65">
-              Navigate Rainbow's connected universes in sequence. Tap any title to open its 3D Inspector.
+            <p class="text-sm text-[#f5f0e6]/65">
+              Navigate Rainbow&apos;s connected universes in sequence. Tap any title to open its 3D Inspector.
             </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="rounded-3xl border border-[#E6C27A]/20 bg-[#100E16]/90 p-6 sm:p-8">
-              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#E6C27A] mb-1.5">Connected Dynasty &middot; 4 Books</p>
-              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#F5EFE6] mb-6">The Bloodline Series</h3>
-              <div class="space-y-4 border-l border-[#E6C27A]/32 pl-5">
+            <div class="rounded-3xl border border-[#d4af37]/20 bg-[#100e16]/90 p-6 sm:p-8">
+              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#d4af37] mb-1.5">Connected Dynasty &middot; 4 Books</p>
+              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#f5f0e6] mb-6">The Bloodline Series</h3>
+              <div class="space-y-4 border-l border-[#d4af37]/32 pl-5">
                 <button type="button" data-open-book="sinful-bloodline"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Part 01 &middot; 483K Reads</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 01 &middot; 483K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
                     <span>Sinful Bloodline</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 </button>
                 <button type="button" data-open-book="his-saanjh"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Part 02 &middot; 28.5K Reads</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 02 &middot; 28.6K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
                     <span>His Saanjh: Little Wife</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 </button>
                 <button type="button" data-open-book="vow-against-silence"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Part 03 &middot; 14.2K Reads</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 03 &middot; 18.4K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
                     <span>A Vow Against Silence</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 </button>
                 <button type="button" data-open-book="aayanshi-in-the-name-of-love"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Book 04 &middot; Featured Romance</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 04 &middot; 15.2K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
                     <span>Aayanshi: In The Name of Love</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
@@ -1220,23 +1438,23 @@
               </div>
             </div>
 
-            <div class="rounded-3xl border border-[#E6C27A]/20 bg-[#100E16]/90 p-6 sm:p-8">
-              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#E6C27A] mb-1.5">Passion &amp; Devotion &middot; 2 Books</p>
-              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#F5EFE6] mb-6">Whispers of Wafa Series</h3>
-              <div class="space-y-4 border-l border-[#E6C27A]/32 pl-5">
+            <div class="rounded-3xl border border-[#d4af37]/20 bg-[#100e16]/90 p-6 sm:p-8">
+              <p class="text-[0.66rem] uppercase tracking-[0.26em] text-[#d4af37] mb-1.5">Passion &amp; Devotion &middot; 2 Books</p>
+              <h3 class="font-cinzel text-xl sm:text-2xl font-semibold text-[#f5f0e6] mb-6">Whispers of Wafa Series</h3>
+              <div class="space-y-4 border-l border-[#d4af37]/32 pl-5">
                 <button type="button" data-open-book="bahus-of-rathore"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Book 01 &middot; 133K Reads</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
-                    <span>The Bahus of Rathore</span>
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 01 &middot; 133K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
+                    <span>The Bahus of Rathores</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 </button>
                 <button type="button" data-open-book="ek-kahani-jannat-ki"
-                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#E6C27A]/55 bg-black/35 p-4 transition cursor-pointer">
-                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#E6C27A] mb-1">Book 02 &middot; 1.1K Reads</div>
-                  <div class="font-cinzel text-base font-semibold text-[#F5EFE6] group-hover:text-[#F3D9A4] transition flex items-center justify-between">
-                    <span>Ek Kahani Jannat Ki</span>
+                  class="w-full text-left group rounded-2xl border border-white/8 hover:border-[#d4af37]/55 bg-black/35 p-4 transition cursor-pointer">
+                  <div class="text-[0.64rem] uppercase tracking-[0.2em] text-[#d4af37] mb-1">Book 02 &middot; 1.1K Reads</div>
+                  <div class="font-cinzel text-base font-semibold text-[#f5f0e6] group-hover:text-[#e8d5a8] transition flex items-center justify-between">
+                    <span>Ek Kahani JANNAT Ki</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </div>
                 </button>
@@ -1246,51 +1464,53 @@
         </div>
       </section>
 
-      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
+      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 5 — ABOUT THE AUTHOR & 3 UPCOMING KINDLE WIPS -->
+      <!-- =========================================================
+           6. ABOUT THE AUTHOR & 3 UPCOMING KINDLE WIPS
+      ========================================================= -->
       <section id="about" class="py-20 sm:py-24 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div class="lg:col-span-5 rounded-3xl border border-[#E6C27A]/28 bg-gradient-to-b from-[#16121D]/95 to-[#0B0A10]/98 p-8 sm:p-10 flex flex-col justify-between text-center relative overflow-hidden">
-            <div class="absolute inset-4 rounded-2xl border border-[#E6C27A]/16 pointer-events-none"></div>
+          <div class="lg:col-span-5 rounded-3xl border border-[#d4af37]/28 bg-gradient-to-b from-[#16121d]/95 to-[#0b0a10]/98 p-8 sm:p-10 flex flex-col justify-between text-center relative overflow-hidden">
+            <div class="absolute inset-4 rounded-2xl border border-[#d4af37]/16 pointer-events-none"></div>
             <div class="relative z-10">
-              <p class="text-[0.64rem] uppercase tracking-[0.3em] text-[#E6C27A] mb-4">Ex Libris</p>
-              <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-[#E6C27A]/48 bg-[#E6C27A]/10 flex items-center justify-center font-cinzel text-2xl font-semibold text-[#E6C27A]">R</div>
-              <h3 class="font-cinzel text-2xl font-semibold tracking-[0.2em] text-[#F5EFE6]">RAINBOW</h3>
-              <p class="text-xs tracking-[0.2em] text-[#F5EFE6]/55 mt-1">@rainbow_3066</p>
-              <p class="font-cormorant italic text-xl text-[#E6C27A] mt-4">Indradhanush ki Kirnein</p>
+              <p class="text-[0.64rem] uppercase tracking-[0.3em] text-[#d4af37] mb-4">Ex Libris</p>
+              <div class="w-16 h-16 mx-auto mb-5 rounded-full border border-[#d4af37]/48 bg-[#d4af37]/10 flex items-center justify-center font-cinzel text-2xl font-semibold text-[#d4af37]">R</div>
+              <h3 class="font-cinzel text-2xl font-semibold tracking-[0.2em] text-[#f5f0e6]">RAINBOW</h3>
+              <p class="text-xs tracking-[0.2em] text-[#f5f0e6]/55 mt-1">@rainbow_3066</p>
+              <p class="font-cormorant italic text-xl text-[#e8d5a8] mt-4">Indradhanush ki Kirnein</p>
             </div>
-            <div class="relative z-10 mt-8 pt-6 border-t border-[#E6C27A]/18 font-cormorant italic text-base sm:text-lg text-[#F5EFE6]/84 space-y-2 leading-relaxed">
-              <p>“I write the love stories that leave scars.”</p>
-              <p>“Where obsession becomes love, and love becomes a story.”</p>
-              <p>“Not every fairytale is soft&mdash;some are written in fire and silence.”</p>
+            <div class="relative z-10 mt-8 pt-6 border-t border-[#d4af37]/18 font-cormorant italic text-base sm:text-lg text-[#f5f0e6]/84 space-y-2 leading-relaxed">
+              <p>&ldquo;I write the love stories that leave scars.&rdquo;</p>
+              <p>&ldquo;Where obsession becomes love, and love becomes a story.&rdquo;</p>
+              <p>&ldquo;Not every fairytale is soft&mdash;some are written in fire and silence.&rdquo;</p>
             </div>
           </div>
 
           <div class="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div class="rounded-3xl border border-[#E6C27A]/18 bg-[#0F0E16]/90 p-7 sm:p-9">
-              <p class="text-[0.68rem] uppercase tracking-[0.28em] text-[#E6C27A] mb-2">About the Author</p>
-              <h2 class="font-cinzel text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#F5EFE6] mb-4">
+            <div class="rounded-3xl border border-[#d4af37]/18 bg-[#0f0e16]/90 p-7 sm:p-9">
+              <p class="text-[0.68rem] uppercase tracking-[0.28em] text-[#d4af37] mb-2">About the Author</p>
+              <h2 class="font-cinzel text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#f5f0e6] mb-4">
                 Crafting Dark Romance &amp; Royal Sagas
               </h2>
-              <p class="text-sm sm:text-[0.94rem] text-[#F5EFE6]/76 leading-relaxed mb-4">
-                Rainbow (<span class="text-[#E6C27A]">@rainbow_3066</span>) is a published Indian author, reviewer, and editor celebrated for her emotionally charged storytelling across Wattpad, Scrollstack, and Amazon Kindle.
+              <p class="text-sm sm:text-[0.94rem] text-[#f5f0e6]/76 leading-relaxed mb-4">
+                Rainbow (<span class="text-[#e8d5a8]">@rainbow_3066</span>) is a published Indian author, reviewer, and editor celebrated for her emotionally charged storytelling across Wattpad, Scrollstack, and Amazon Kindle.
               </p>
-              <p class="text-sm sm:text-[0.94rem] text-[#F5EFE6]/76 leading-relaxed">
-                Her signature universe blends royal Indian dynasties, intense dark obsession, emotional scars, and desi billionaire sagas&mdash;earning hundreds of thousands of reads and a devoted community of collectors for her limited-stock signed print editions.
+              <p class="text-sm sm:text-[0.94rem] text-[#f5f0e6]/76 leading-relaxed">
+                Her signature universe blends royal Indian dynasties, intense dark obsession, emotional scars, and desi billionaire sagas&mdash;earning over 645K+ reads and a devoted community of collectors for her limited-stock signed print editions.
               </p>
             </div>
 
-            <div class="rounded-3xl border border-[#E6C27A]/36 bg-gradient-to-r from-[#1A121C]/95 via-[#130F18]/95 to-[#0E0C13]/95 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="rounded-3xl border border-[#d4af37]/36 bg-gradient-to-r from-[#1a121c]/95 via-[#130f18]/95 to-[#0e0c13]/95 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
-                <div class="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-[#E6C27A] mb-2">
+                <div class="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-[#d4af37] mb-2">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-                  <span>In Progress (WIP)</span>
+                  <span>Works In Progress (WIP)</span>
                 </div>
-                <h3 class="font-cinzel text-lg sm:text-xl font-semibold text-[#F5EFE6]">
-                  3 Upcoming Kindle E-Books Launching Soon
+                <h3 class="font-cinzel text-lg sm:text-xl font-semibold text-[#f5f0e6]">
+                  Three Upcoming Kindle E-Books Launching Soon
                 </h3>
-                <p class="text-xs text-[#F5EFE6]/65 mt-1.5">
+                <p class="text-xs text-[#f5f0e6]/65 mt-1.5">
                   Follow @rainbow_3066 on Instagram for cover reveals, release dates, and early-bird pricing.
                 </p>
               </div>
@@ -1302,84 +1522,84 @@
         </div>
       </section>
 
-      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#E6C27A"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
+      <div class="px-4 py-2"><div class="ornamental-divider"><svg width="12" height="12" viewBox="0 0 24 24" fill="#d4af37"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg></div></div>
 
-      <!-- SECTION 6 — 5-PLATFORM OFFICIAL FOOTER -->
+      <!-- 5-PLATFORM OFFICIAL FOOTER -->
       <footer id="connect" class="pt-20 pb-14 px-4 sm:px-6 bg-gradient-to-t from-[#050407] to-transparent">
         <div class="max-w-7xl mx-auto">
           <div class="text-center max-w-2xl mx-auto mb-12">
-            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#E6C27A] mb-2">Official Channels</p>
-            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#F5EFE6] mb-3">
+            <p class="text-[0.68rem] uppercase tracking-[0.3em] text-[#d4af37] mb-2">Official Channels</p>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-[#f5f0e6] mb-3">
               Connect &amp; Read Everywhere
             </h2>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
             <a href="https://instagram.com/rainbow_3066" target="_blank" rel="noopener noreferrer"
-              class="group rounded-2xl border border-[#E6C27A]/18 hover:border-[#E6C27A]/62 bg-[#0E0D14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
+              class="group rounded-2xl border border-[#d4af37]/18 hover:border-[#d4af37]/62 bg-[#0e0d14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
               <div class="flex items-center justify-between">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#E6C27A"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="#d4af37"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </div>
               <div class="mt-4">
-                <div class="font-cinzel text-sm font-semibold text-[#F5EFE6]">Instagram</div>
-                <p class="text-[0.7rem] text-[#F5EFE6]/60 mt-1">Order verification &amp; live drops</p>
+                <div class="font-cinzel text-sm font-semibold text-[#f5f0e6]">Instagram</div>
+                <p class="text-[0.7rem] text-[#f5f0e6]/60 mt-1">Order verification &amp; live drops</p>
               </div>
             </a>
 
             <a href="https://www.wattpad.com/user/Rainbow_3066" target="_blank" rel="noopener noreferrer"
-              class="group rounded-2xl border border-[#E6C27A]/18 hover:border-[#E6C27A]/62 bg-[#0E0D14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
+              class="group rounded-2xl border border-[#d4af37]/18 hover:border-[#d4af37]/62 bg-[#0e0d14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
               <div class="flex items-center justify-between">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.65"><path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.65"><path d="M3 7l3.5 10L10 9l3.5 8L17 9l4 8"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </div>
               <div class="mt-4">
-                <div class="font-cinzel text-sm font-semibold text-[#F5EFE6]">Wattpad</div>
-                <p class="text-[0.7rem] text-[#F5EFE6]/60 mt-1">Free chapters &amp; reading lists</p>
+                <div class="font-cinzel text-sm font-semibold text-[#f5f0e6]">Wattpad</div>
+                <p class="text-[0.7rem] text-[#f5f0e6]/60 mt-1">Free chapters &amp; reading lists</p>
               </div>
             </a>
 
             <a href="https://rainbow-3066.stck.me" target="_blank" rel="noopener noreferrer"
-              class="group rounded-2xl border border-[#E6C27A]/18 hover:border-[#E6C27A]/62 bg-[#0E0D14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
+              class="group rounded-2xl border border-[#d4af37]/18 hover:border-[#d4af37]/62 bg-[#0e0d14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
               <div class="flex items-center justify-between">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </div>
               <div class="mt-4">
-                <div class="font-cinzel text-sm font-semibold text-[#F5EFE6]">Scrollstack</div>
-                <p class="text-[0.7rem] text-[#F5EFE6]/60 mt-1">Complete ebooks &amp; exclusives</p>
+                <div class="font-cinzel text-sm font-semibold text-[#f5f0e6]">Scrollstack</div>
+                <p class="text-[0.7rem] text-[#f5f0e6]/60 mt-1">Complete ebooks &amp; exclusives</p>
               </div>
             </a>
 
             <a href="https://amzn.in/d/0bva8qvK" target="_blank" rel="noopener noreferrer"
-              class="group rounded-2xl border border-[#E6C27A]/18 hover:border-[#E6C27A]/62 bg-[#0E0D14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
+              class="group rounded-2xl border border-[#d4af37]/18 hover:border-[#d4af37]/62 bg-[#0e0d14]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
               <div class="flex items-center justify-between">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z"/><path d="M8 14c2 1.8 6 1.8 8 0"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
               </div>
               <div class="mt-4">
-                <div class="font-cinzel text-sm font-semibold text-[#F5EFE6]">Amazon Kindle</div>
-                <p class="text-[0.7rem] text-[#F5EFE6]/60 mt-1">Digital editions &amp; limited offers</p>
+                <div class="font-cinzel text-sm font-semibold text-[#f5f0e6]">Amazon Kindle</div>
+                <p class="text-[0.7rem] text-[#f5f0e6]/60 mt-1">Digital editions &amp; limited offers</p>
               </div>
             </a>
 
             <a href="#signed-editions"
-              class="group rounded-2xl border border-[#E6C27A]/32 hover:border-[#E6C27A]/78 bg-[#16111B]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
+              class="group rounded-2xl border border-[#d4af37]/32 hover:border-[#d4af37]/78 bg-[#16111b]/90 p-5 flex flex-col justify-between min-h-[124px] transition">
               <div class="flex items-center justify-between">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.5" class="opacity-60 group-hover:opacity-100"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
               <div class="mt-4">
-                <div class="font-cinzel text-sm font-semibold text-[#F5EFE6]">Signed Forms</div>
-                <p class="text-[0.7rem] text-[#F5EFE6]/60 mt-1">Autographed paperbacks &amp; hardcovers</p>
+                <div class="font-cinzel text-sm font-semibold text-[#f5f0e6]">Signed Storefront</div>
+                <p class="text-[0.7rem] text-[#f5f0e6]/60 mt-1">Direct custom signed order form</p>
               </div>
             </a>
           </div>
 
-          <div class="border-t border-[#E6C27A]/16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5EFE6]/55">
+          <div class="border-t border-[#d4af37]/16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f5f0e6]/55">
             <p>&copy; 2026 Rainbow (@rainbow_3066) &middot; All Rights Reserved</p>
-            <p class="font-cormorant italic text-base text-[#E6C27A]/85">Indradhanush ki Kirnein</p>
-            <a href="#top" class="inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[0.66rem] text-[#F5EFE6]/75 hover:text-[#E6C27A] transition">
+            <p class="font-cormorant italic text-base text-[#e8d5a8]/85">Indradhanush ki Kirnein</p>
+            <a href="#top" class="inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[0.66rem] text-[#f5f0e6]/75 hover:text-[#d4af37] transition">
               <span>Back to Top</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
             </a>
@@ -1395,61 +1615,62 @@
   <div id="book-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-panel p-5 sm:p-7 relative">
       <button id="close-modal-btn" type="button" aria-label="Close 3D Inspector"
-        class="absolute top-4 right-4 w-11 h-11 rounded-full border border-[#E6C27A]/28 bg-black/65 hover:bg-[#E6C27A]/20 text-[#F5EFE6] flex items-center justify-center transition z-20 cursor-pointer">
+        class="absolute top-4 right-4 w-11 h-11 rounded-full border border-[#d4af37]/28 bg-black/65 hover:bg-[#d4af37]/20 text-[#f5f0e6] flex items-center justify-center transition z-20 cursor-pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <path d="M18 6L6 18"/><path d="M6 6l12 12"/>
         </svg>
       </button>
 
       <div class="flex flex-col md:flex-row items-center md:items-start gap-7 pt-2">
-        <!-- Left Pane: Three.js 3D Hardcover Viewer (Always-On Auto-Spin) -->
+        <!-- Left Pane: Three.js 3D Hardcover Viewer -->
         <div class="flex flex-col items-center w-full md:w-auto shrink-0">
           <div id="modal-webgl-wrap">
             <canvas id="modal-webgl-canvas"></canvas>
-            <div id="modal-css-fallback" class="hidden w-[160px] h-[240px] rounded-r-lg bg-cover bg-center shadow-2xl border border-[#E6C27A]/35"></div>
-            <div class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 border border-[#E6C27A]/35 text-[0.58rem] uppercase tracking-[0.16em] text-[#F3D9A4] whitespace-nowrap inline-flex items-center gap-1.5 backdrop-blur-md">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse"></span>
+            <div id="modal-css-fallback" class="hidden w-[160px] h-[240px] rounded-r-lg bg-cover bg-center shadow-2xl border border-[#d4af37]/35"></div>
+            <div class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/75 border border-[#d4af37]/35 text-[0.58rem] uppercase tracking-[0.16em] text-[#e8d5a8] whitespace-nowrap inline-flex items-center gap-1.5 backdrop-blur-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse"></span>
               <span>360&deg; Live Orbit &middot; Drag to Inspect</span>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2 mt-3 w-full max-w-[325px]">
             <button id="toggle-open-btn" type="button"
-              class="min-h-[38px] px-4 rounded-full border border-[#E6C27A]/52 bg-[#E6C27A]/14 text-[0.65rem] uppercase tracking-[0.14em] text-[#F3D9A4] hover:bg-[#E6C27A]/24 transition cursor-pointer">
-              Open Cover
+              class="min-h-[38px] px-4 rounded-full border border-[#d4af37]/52 bg-[#d4af37]/14 text-[0.65rem] uppercase tracking-[0.14em] text-[#e8d5a8] hover:bg-[#d4af37]/24 transition cursor-pointer inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span id="toggle-open-label">Open Cover</span>
             </button>
             <button id="zoom-out-btn" type="button" aria-label="Zoom Out"
-              class="w-9 h-9 rounded-full border border-[#E6C27A]/32 bg-white/5 text-[#F5EFE6] hover:border-[#E6C27A]/75 flex items-center justify-center text-sm transition cursor-pointer">&minus;</button>
+              class="w-9 h-9 rounded-full border border-[#d4af37]/32 bg-white/5 text-[#f5f0e6] hover:border-[#d4af37]/75 flex items-center justify-center text-sm transition cursor-pointer">&minus;</button>
             <button id="zoom-in-btn" type="button" aria-label="Zoom In"
-              class="w-9 h-9 rounded-full border border-[#E6C27A]/32 bg-white/5 text-[#F5EFE6] hover:border-[#E6C27A]/75 flex items-center justify-center text-sm transition cursor-pointer">+</button>
+              class="w-9 h-9 rounded-full border border-[#d4af37]/32 bg-white/5 text-[#f5f0e6] hover:border-[#d4af37]/75 flex items-center justify-center text-sm transition cursor-pointer">+</button>
           </div>
         </div>
 
         <!-- Right Pane: Details, Synopsis, Fancy Rating Slider & Reviews -->
         <div class="flex-1 text-left w-full">
           <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span id="modal-category" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.18em] bg-[#E6C27A]/15 border border-[#E6C27A]/40 text-[#E6C27A]"></span>
-            <span id="modal-series" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.14em] bg-white/5 border border-white/15 text-[#F5EFE6]/82"></span>
-            <span id="modal-reads-pill" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.14em] bg-white/5 border border-white/15 text-[#F3D9A4]"></span>
+            <span id="modal-category" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.18em] bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#e8d5a8]"></span>
+            <span id="modal-series" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.14em] bg-white/5 border border-white/15 text-[#f5f0e6]/82"></span>
+            <span id="modal-reads-pill" class="px-3 py-1 rounded-full text-[0.64rem] uppercase tracking-[0.14em] bg-white/5 border border-white/15 text-[#e8d5a8]"></span>
           </div>
 
-          <h3 id="modal-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#F5EFE6] tracking-[0.06em] mb-2"></h3>
+          <h3 id="modal-title" class="font-cinzel text-2xl sm:text-3xl font-semibold text-[#f5f0e6] tracking-[0.06em] mb-2"></h3>
 
-          <p id="modal-synopsis" class="text-sm sm:text-[0.94rem] text-[#F5EFE6]/84 leading-relaxed mb-5"></p>
+          <p id="modal-synopsis" class="text-sm sm:text-[0.94rem] text-[#f5f0e6]/84 leading-relaxed mb-5"></p>
 
-          <div class="border-t border-[#E6C27A]/16 pt-4 mb-6">
-            <p class="text-[0.64rem] uppercase tracking-[0.22em] text-[#F5EFE6]/55 mb-2.5">Read or Order Directly</p>
+          <div class="border-t border-[#d4af37]/16 pt-4 mb-6">
+            <p class="text-[0.64rem] uppercase tracking-[0.22em] text-[#f5f0e6]/55 mb-2.5">Read or Reserve Signed Copy</p>
             <div id="modal-links" class="flex flex-wrap gap-2"></div>
           </div>
 
           <!-- FANCY 6-TIER INTERACTIVE RATING SLIDER -->
-          <div id="rating-panel" class="rounded-2xl border border-[#E6C27A]/25 bg-black/45 p-4 sm:p-5 mb-5 transition-colors">
+          <div id="rating-panel" class="rounded-2xl border border-[#d4af37]/25 bg-black/45 p-4 sm:p-5 mb-5 transition-colors">
             <div class="flex items-center justify-between gap-3 mb-3">
               <div>
-                <p class="text-[0.62rem] uppercase tracking-[0.22em] text-[#F5EFE6]/55">Live Rating &amp; Your Score</p>
+                <p class="text-[0.62rem] uppercase tracking-[0.22em] text-[#f5f0e6]/55">Live Rating &amp; Your Score</p>
                 <div class="flex items-baseline gap-2 mt-0.5">
-                  <span id="slider-score-val" class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">9.8</span>
-                  <span class="text-xs text-[#F5EFE6]/50">/ 10</span>
+                  <span id="slider-score-val" class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider">9.7</span>
+                  <span class="text-xs text-[#f5f0e6]/50">/ 10</span>
                 </div>
               </div>
               <span id="slider-verdict-badge" class="px-3.5 py-1.5 rounded-full text-[0.68rem] font-semibold uppercase tracking-[0.18em] border transition-all">
@@ -1458,35 +1679,35 @@
             </div>
 
             <div class="py-2">
-              <input id="book-rating-slider" type="range" min="0" max="10" step="0.1" value="9.8" class="rating-slider" aria-label="Rate this book from 0.0 to 10.0" />
+              <input id="book-rating-slider" type="range" min="0" max="10" step="0.1" value="9.7" class="rating-slider" aria-label="Rate this book from 0.0 to 10.0" />
             </div>
 
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mt-3 pt-3 border-t border-white/8 text-[0.55rem] uppercase tracking-[0.08em]">
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#E6C27A"></span><span style="color:#E6C27A">9.5+ Perf</span></div>
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#34D399"></span><span style="color:#34D399">8.0+ V.Good</span></div>
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#60A5FA"></span><span style="color:#60A5FA">7.0+ Read</span></div>
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#FBBF24"></span><span style="color:#FBBF24">6.0+ Avg</span></div>
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#FB923C"></span><span style="color:#FB923C">5.0+ Low</span></div>
-              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#F87171"></span><span style="color:#F87171">&lt;5 Trash</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#D4AF37"></span><span style="color:#D4AF37">9.5+ Perf</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#10B981"></span><span style="color:#10B981">8.0+ V.Good</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#3B82F6"></span><span style="color:#3B82F6">7.0+ Read</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#F59E0B"></span><span style="color:#F59E0B">6.0+ Avg</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#F97316"></span><span style="color:#F97316">5.0+ Low</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background:#EF4444"></span><span style="color:#EF4444">&lt;5 Trash</span></div>
             </div>
           </div>
 
           <!-- READER REVIEWS & POST FORM -->
-          <div class="rounded-2xl border border-[#E6C27A]/18 bg-[#0C0B12]/85 p-4 sm:p-5">
+          <div class="rounded-2xl border border-[#d4af37]/18 bg-[#0c0b12]/85 p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 mb-3.5">
-              <h4 class="font-cinzel text-sm font-semibold tracking-[0.14em] text-[#F5EFE6] uppercase">Reader Reviews</h4>
-              <span id="modal-review-count" class="text-[0.64rem] uppercase tracking-[0.16em] text-[#E6C27A]">2 Reviews</span>
+              <h4 class="font-cinzel text-sm font-semibold tracking-[0.14em] text-[#f5f0e6] uppercase">Reader Reviews</h4>
+              <span id="modal-review-count" class="text-[0.64rem] uppercase tracking-[0.16em] text-[#d4af37]">2 Reviews</span>
             </div>
 
             <div id="modal-reviews-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1 mb-4"></div>
 
             <form id="review-form" class="border-t border-white/10 pt-3.5 space-y-2.5">
-              <p class="text-[0.62rem] uppercase tracking-[0.2em] text-[#E6C27A]/85">Rate with Slider &amp; Post a Review</p>
+              <p class="text-[0.62rem] uppercase tracking-[0.2em] text-[#e8d5a8]/85">Rate with Slider &amp; Post a Review</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input id="review-name-input" type="text" maxlength="32" placeholder="Your name (optional)"
-                  class="sm:col-span-1 rounded-xl bg-black/60 border border-[#E6C27A]/22 focus:border-[#E6C27A]/70 focus:outline-none px-3 py-2 text-xs text-[#F5EFE6] placeholder-[#F5EFE6]/35" />
+                  class="sm:col-span-1 rounded-xl bg-black/60 border border-[#d4af37]/22 focus:border-[#d4af37]/70 focus:outline-none px-3 py-2 text-xs text-[#f5f0e6] placeholder-[#f5f0e6]/35" />
                 <input id="review-text-input" type="text" maxlength="220" required placeholder="Share your thoughts on this story..."
-                  class="sm:col-span-2 rounded-xl bg-black/60 border border-[#E6C27A]/22 focus:border-[#E6C27A]/70 focus:outline-none px-3 py-2 text-xs text-[#F5EFE6] placeholder-[#F5EFE6]/35" />
+                  class="sm:col-span-2 rounded-xl bg-black/60 border border-[#d4af37]/22 focus:border-[#d4af37]/70 focus:outline-none px-3 py-2 text-xs text-[#f5f0e6] placeholder-[#f5f0e6]/35" />
               </div>
               <button type="submit" class="btn-gold-outline w-full sm:w-auto !min-h-[40px] !py-2 !px-5 !text-[0.66rem] cursor-pointer">
                 <span>Post Review</span>
@@ -1536,20 +1757,21 @@
         {
           id: 'sinful-bloodline',
           title: 'Sinful Bloodline',
-          seriesLabel: 'Bloodline Series Part 1',
-          spineTitle: 'SINFUL BLOODLINE  ·  PART I',
+          seriesLabel: 'Bloodline Series · Book 1',
+          spineTitle: 'SINFUL BLOODLINE  ·  BOOK I',
           category: 'Bloodline Series',
           readsLabel: '483K Reads · Completed',
           baseRating: 9.7,
           coverTheme: 'sinful-bloodline',
-          ribbonColor: 0x7C1E32,
+          ribbonColor: 0x6b0f1a,
+          signedTab: 'sb',
           synopsis: "Previously 'The Heirs of Rai Singhania'. Inside a Rajasthan dynasty built on wealth, blood oaths, and secrets, five feared brothers collide with forced marriages, ruthless revenge, and forbidden devotion.",
           seedReviews: [
             { author: 'Aanya M.', rating: 9.8, text: 'The Singhania brothers have my entire heart. Unmatched tension, royal politics, and emotional depth.' },
             { author: 'Ritika S.', rating: 9.6, text: 'Read all 780 pages in three nights. Easily one of the finest Indian dark-royal sagas ever written.' }
           ],
           links: [
-            { label: 'Order Signed Copy', url: 'https://forms.gle/3eyNosT4DrpxdtD67', style: 'signed' },
+            { label: 'Reserve Signed Copy', action: 'signed:sb', style: 'signed' },
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
             { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' },
             { label: 'Kindle', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' }
@@ -1558,13 +1780,13 @@
         {
           id: 'his-saanjh',
           title: 'His Saanjh: Little Wife',
-          seriesLabel: 'Bloodline Series Part 2',
-          spineTitle: 'HIS SAANJH: LITTLE WIFE  ·  PART II',
+          seriesLabel: 'Bloodline Series · Book 2',
+          spineTitle: 'HIS SAANJH: LITTLE WIFE  ·  BOOK II',
           category: 'Bloodline Series',
-          readsLabel: '28.5K Reads · Ongoing',
+          readsLabel: '28.6K Reads · Ongoing',
           baseRating: 8.8,
           coverTheme: 'his-saanjh',
-          ribbonColor: 0xB89558,
+          ribbonColor: 0xb89558,
           synopsis: 'Ruthless billionaire Aarksh Singh Solanki and gentle, resilient Saanjh are bound by a childhood promise inside the grand Solanki Haveli—where old loyalties awaken dangerous shadows.',
           seedReviews: [
             { author: 'Kavya D.', rating: 8.9, text: 'Aarksh is fiercely protective and Saanjh brings so much warmth to the Bloodline universe.' },
@@ -1578,20 +1800,21 @@
         {
           id: 'vow-against-silence',
           title: 'A Vow Against Silence',
-          seriesLabel: 'Bloodline Series Part 3',
-          spineTitle: 'A VOW AGAINST SILENCE  ·  PART III',
+          seriesLabel: 'Bloodline Series · Book 3',
+          spineTitle: 'A VOW AGAINST SILENCE  ·  BOOK III',
           category: 'Bloodline Series',
-          readsLabel: 'Ongoing · Scrollstack ₹136',
-          baseRating: 8.5,
+          readsLabel: '18.4K Reads · Ongoing',
+          baseRating: 8.6,
           coverTheme: 'vow-silence',
-          ribbonColor: 0x1E4D3B,
+          ribbonColor: 0x1e4d3b,
           synopsis: 'A shattered wedding night and a dangerous stranger who steps into the mandap as her replacement groom—turning a forced vow into a high-stakes game of survival and desire.',
           seedReviews: [
-            { author: 'Neha L.', rating: 8.6, text: 'That mandap twist hooked me from chapter one. Brilliant addition to the Singhania world.' },
-            { author: 'Aditi S.', rating: 8.4, text: 'Intense suspense and sharp emotional stakes around the replacement groom.' }
+            { author: 'Neha L.', rating: 8.7, text: 'That mandap twist hooked me from chapter one. Brilliant addition to the Singhania world.' },
+            { author: 'Aditi S.', rating: 8.5, text: 'Intense suspense and sharp emotional stakes around the replacement groom.' }
           ],
           links: [
-            { label: 'Scrollstack ₹136', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' },
+            { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
           ]
         },
         {
@@ -1600,10 +1823,10 @@
           seriesLabel: 'Bloodline Series · Book 4',
           spineTitle: 'AAYANSHI  ·  BOOK IV',
           category: 'Bloodline Series',
-          readsLabel: 'Featured Romance',
+          readsLabel: '15.2K Reads · Ongoing',
           baseRating: 8.6,
           coverTheme: 'aayanshi',
-          ribbonColor: 0x8C233C,
+          ribbonColor: 0x8c233c,
           synopsis: 'An emotional saga of devotion, sacrifice, and destiny—where love demands everything and leaves a mark that time cannot erase. Caught between unspoken promises and a fate neither of them chose, Aayanshi must discover whether loving with her whole heart is her greatest strength or her deepest ruin.',
           seedReviews: [
             { author: 'Ananya R.', rating: 8.7, text: 'Aayanshi’s emotional journey hit straight to the heart. Poetic, aching, and impossible to put down.' },
@@ -1616,14 +1839,14 @@
         },
         {
           id: 'bahus-of-rathore',
-          title: 'The Bahus Of Rathore',
-          seriesLabel: 'Whispers of Wafa Book 1',
-          spineTitle: 'THE BAHUS OF RATHORE  ·  BOOK I',
+          title: 'The Bahus of Rathores',
+          seriesLabel: 'Whispers of Wafa · Book 1',
+          spineTitle: 'THE BAHUS OF RATHORES  ·  BOOK I',
           category: 'Whispers of Wafa',
           readsLabel: '133K Reads · Ongoing',
           baseRating: 9.5,
           coverTheme: 'bahus-rathore',
-          ribbonColor: 0x7A1C2E,
+          ribbonColor: 0x7a1c2e,
           synopsis: 'Intense passion, heartbreak, and fierce rivalries unfold behind the gilded walls of the royal Rathore dynasty, where every bride guards a secret and every vow demands a price.',
           seedReviews: [
             { author: 'Meera K.', rating: 9.6, text: 'The aesthetics, haveli dialogues, and chemistry between the Rathore couples are pure perfection.' },
@@ -1631,79 +1854,80 @@
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
-            { label: 'Scrollstack ₹60', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'ek-kahani-jannat-ki',
           title: 'Ek Kahani JANNAT Ki',
-          seriesLabel: 'Whispers of Wafa Book 2',
+          seriesLabel: 'Whispers of Wafa · Book 2',
           spineTitle: 'EK KAHANI JANNAT KI  ·  BOOK II',
           category: 'Whispers of Wafa',
-          readsLabel: '1.1K Reads · Scrollstack ₹100',
-          baseRating: 8.2,
+          readsLabel: '1.1K Reads · Hold',
+          baseRating: 7.8,
           coverTheme: 'jannat',
-          ribbonColor: 0x16555C,
+          ribbonColor: 0x16555c,
           synopsis: "Pure-hearted orphan Mannat Al-Hadi crosses paths with merciless 'Coal King of India' Jeet Oberoi in a poetic tale of faith, obsession, and transformative Ishq.",
           seedReviews: [
-            { author: 'Farah A.', rating: 8.3, text: 'Mannat and Jeet have such a striking contrast. Poetic, soulful, and intense.' },
-            { author: 'Pooja M.', rating: 8.1, text: 'A hidden gem in Whispers of Wafa that deserves way more readers.' }
+            { author: 'Farah A.', rating: 7.9, text: 'Mannat and Jeet have such a striking contrast. Poetic, soulful, and intense.' },
+            { author: 'Pooja M.', rating: 7.7, text: 'A hidden gem in Whispers of Wafa that deserves way more readers.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' },
-            { label: 'Scrollstack ₹100', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'professors-obsession',
           title: "Professor's Obsession",
-          seriesLabel: 'His Obsession · Published',
+          seriesLabel: 'Standalone Print & E-Book',
           spineTitle: "PROFESSOR'S OBSESSION  ·  RAINBOW",
           category: 'His Obsession',
-          readsLabel: 'Published · Kindle ₹49',
+          readsLabel: '92K Reads · Completed',
           baseRating: 9.2,
           coverTheme: 'professors-obsession',
-          ribbonColor: 0x6B122B,
+          ribbonColor: 0x6b122b,
+          signedTab: 'po',
           synopsis: '"He called it love. She knew it as pain." Quiet college student Mahi and wealthy, obsessive Arwan Digvijoy Saanjh collide in a bestselling romance wrapped in ambition, secrets, and scars.',
           seedReviews: [
             { author: 'Tanya V.', rating: 9.3, text: 'Arwan and Mahi broke me and healed me. The blush-rose print edition looks gorgeous.' },
             { author: 'Sana P.', rating: 9.1, text: 'Fast-paced, intense, and hauntingly written. Worth every rupee on Kindle and print.' }
           ],
           links: [
-            { label: 'Order Signed Combo', url: 'https://forms.gle/MNiXJHcSYQefgXGM6', style: 'signed' },
+            { label: 'Reserve Signed Copy', action: 'signed:po', style: 'signed' },
             { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' },
-            { label: 'Kindle ₹49', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' }
+            { label: 'Kindle', url: 'https://amzn.in/d/0bva8qvK', style: 'kindle' }
           ]
         },
         {
           id: 'owned-by-the-beast',
           title: 'Owned By the Beast | 18+',
-          seriesLabel: 'His Obsession · 18+',
+          seriesLabel: 'Dark Romance · 18+',
           spineTitle: 'OWNED BY THE BEAST  ·  18+',
           category: 'His Obsession',
-          readsLabel: 'Dark Obsessive · Scrollstack ₹39',
+          readsLabel: '21K Reads · Ongoing',
           baseRating: 8.4,
           coverTheme: 'owned-beast',
-          ribbonColor: 0x8A1524,
+          ribbonColor: 0x8a1524,
           synopsis: 'Shivraj caged her for ruthless revenge, never expecting his captive to become his darkest, most uncontrollable obsession in a game where mercy does not exist.',
           seedReviews: [
             { author: 'Rhea B.', rating: 8.5, text: 'Shivraj is peak morally grey dark romance. High-stakes tension from page one.' },
             { author: 'Anjali C.', rating: 8.3, text: 'Unapologetically dark and gripping. Rainbow writes raw obsession like no one else.' }
           ],
           links: [
-            { label: 'Scrollstack ₹39', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'awarapan',
           title: 'Awarapan | 18+',
-          seriesLabel: 'His Obsession · 18+',
+          seriesLabel: 'Dark Romance · 18+',
           spineTitle: 'AWARAPAN  ·  18+',
           category: 'His Obsession',
-          readsLabel: 'Psychological Obsessive Romance',
+          readsLabel: '17K Reads · Ongoing',
           baseRating: 7.9,
           coverTheme: 'awarapan',
-          ribbonColor: 0x5C1A2E,
+          ribbonColor: 0x5c1a2e,
           synopsis: 'Not a gentle fairytale—a dark, obsessive, psychological tale of ruin, devotion, and two fractured souls drawn together by fire and silence.',
           seedReviews: [
             { author: 'Simran T.', rating: 8.0, text: 'Haunting and unpredictable. Must-read for fans of psychological dark romance.' },
@@ -1715,30 +1939,30 @@
         },
         {
           id: 'yashree-game-of-war',
-          title: 'Yashree: Game Of War',
-          seriesLabel: 'Royal Standalone',
+          title: 'Yashree: Game of War',
+          seriesLabel: 'Royal Romance · Ongoing',
           spineTitle: 'YASHREE: GAME OF WAR',
           category: 'Standalones & Royals',
-          readsLabel: 'Royal Romance · Scrollstack ₹382',
+          readsLabel: '25K Reads · Ongoing',
           baseRating: 8.5,
           coverTheme: 'yashree',
-          ribbonColor: 0x9C7438,
+          ribbonColor: 0x9c7438,
           synopsis: "A prince born for the crown and his mother's loyal bodyguard; two intertwined couples fighting for survival in a kingdom where forbidden love is the deadliest rebellion.",
           seedReviews: [
             { author: 'Priya N.', rating: 8.6, text: 'The royal intrigue and dual-couple dynamics make this impossible to put down.' },
             { author: 'Devika J.', rating: 8.4, text: 'Strong leads and sharp political stakes. A standout Scrollstack release.' }
           ],
           links: [
-            { label: 'Scrollstack ₹382', url: 'https://rainbow-3066.stck.me', style: 'gold' }
+            { label: 'Scrollstack', url: 'https://rainbow-3066.stck.me', style: 'gold' }
           ]
         },
         {
           id: 'my-woman-junoon',
           title: 'My Woman: Junoon-E-Mohabbat',
-          seriesLabel: 'Standalone',
+          seriesLabel: 'Standalone · Hold',
           spineTitle: 'MY WOMAN: JUNOON-E-MOHABBAT',
           category: 'Standalones & Royals',
-          readsLabel: '609 Reads',
+          readsLabel: '609 Reads · Hold',
           baseRating: 7.4,
           coverTheme: 'junoon',
           ribbonColor: 0x702040,
@@ -1754,17 +1978,17 @@
         {
           id: 'little-world-short-stories',
           title: 'Little World, Full of Short Stories',
-          seriesLabel: 'Anthology',
+          seriesLabel: 'Anthology · Hold',
           spineTitle: 'LITTLE WORLD  ·  ANTHOLOGY',
           category: 'Standalones & Royals',
-          readsLabel: '786 Reads · Anthology',
-          baseRating: 7.6,
+          readsLabel: '786 Reads · Hold',
+          baseRating: 7.2,
           coverTheme: 'little-world',
-          ribbonColor: 0xB89558,
+          ribbonColor: 0xb89558,
           synopsis: 'A curated anthology of emotional, bittersweet, and haunting short love stories—crafted for late-night reading when you crave Rainbow’s signature ache in bite-sized chapters.',
           seedReviews: [
-            { author: 'Shruti K.', rating: 7.7, text: 'Lovely late-night reads packed with Rainbow’s signature emotional depth.' },
-            { author: 'Diya R.', rating: 7.5, text: 'Each short story carries a quiet ache. A nice introduction to her writing.' }
+            { author: 'Shruti K.', rating: 7.3, text: 'Lovely late-night reads packed with Rainbow’s signature emotional depth.' },
+            { author: 'Diya R.', rating: 7.1, text: 'Each short story carries a quiet ache. A nice introduction to her writing.' }
           ],
           links: [
             { label: 'Wattpad', url: 'https://www.wattpad.com/user/Rainbow_3066', style: 'wattpad' }
@@ -1775,7 +1999,7 @@
       /* =========================================================
          4. REVIEWS & LIVE RATING HELPERS
       ========================================================= */
-      const REVIEWS_KEY = 'rainbow_reader_reviews_v2';
+      const REVIEWS_KEY = 'rainbow_reader_reviews_v3';
 
       function loadUserReviews() {
         try {
@@ -1811,7 +2035,7 @@
         bar.textContent = msg;
         bar.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => bar.classList.remove('show'), 3000);
+        toastTimer = setTimeout(() => bar.classList.remove('show'), 3200);
       }
 
       /* =========================================================
@@ -1876,7 +2100,7 @@
         ctx.translate(cx, cy); ctx.scale(scale, scale);
         for (let r = 42; r > 6; r -= 7) {
           ctx.beginPath();
-          ctx.fillStyle = r % 14 === 0 ? '#5C0C20' : '#851633';
+          ctx.fillStyle = r % 14 === 0 ? '#5c0c20' : '#851633';
           for (let a = 0; a < 5; a++) {
             const ang = (a * Math.PI * 2) / 5 + r * 0.15;
             ctx.ellipse(Math.cos(ang) * r * 0.35, Math.sin(ang) * r * 0.35, r * 0.52, r * 0.36, ang, 0, Math.PI * 2);
@@ -1917,114 +2141,108 @@
         fc.width = W; fc.height = H;
         const ctx = fc.getContext('2d');
 
-        let spineBg = '#120D14', spineText = '#E6C27A', backBg = '#0C0B10';
+        let spineBg = '#120d14', spineText = '#d4af37', backBg = '#0c0b10';
 
         if (book.coverTheme === 'professors-obsession') {
-          spineBg = '#731E36'; spineText = '#F9E6EC'; backBg = '#3B101D';
+          spineBg = '#731e36'; spineText = '#f9e6ec'; backBg = '#3b101d';
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, H * 0.72);
-          bg.addColorStop(0, '#F7DEE6'); bg.addColorStop(0.58, '#E5B8C5'); bg.addColorStop(1, '#8C314B');
+          bg.addColorStop(0, '#f7dee6'); bg.addColorStop(0.58, '#e5b8c5'); bg.addColorStop(1, '#8c314b');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
           drawCrimsonRose(ctx, 88, 675, 1.55);
           drawCrimsonRose(ctx, 165, 725, 1.1);
           drawOrnateBorder(ctx, W, H, 'rgba(107, 18, 43, 0.55)', 26);
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#5C0E24'; ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#5c0e24'; ctx.font = '600 22px "Cinzel", Georgia, serif';
           ctx.fillText('R A I N B O W', W / 2, 92);
-          drawCrownCrest(ctx, W / 2, 134, 0.55, '#6B122B');
+          drawCrownCrest(ctx, W / 2, 134, 0.55, '#6b122b');
 
-          ctx.fillStyle = '#6B122B'; ctx.font = 'italic 600 66px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = '#6b122b'; ctx.font = 'italic 600 66px "Cormorant Garamond", Georgia, serif';
           ctx.fillText("Professor's", W / 2, 324);
-          ctx.fillStyle = '#4A091B'; ctx.font = '700 54px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#4a091b'; ctx.font = '700 54px "Cinzel", Georgia, serif';
           ctx.fillText('OBSESSION', W / 2, 398);
 
           ctx.strokeStyle = 'rgba(107, 18, 43, 0.6)'; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(150, 436); ctx.lineTo(W - 150, 436); ctx.stroke();
 
-          ctx.fillStyle = '#5C1428'; ctx.font = 'italic 500 24px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = '#5c1428'; ctx.font = 'italic 500 24px "Cormorant Garamond", Georgia, serif';
           wrapCanvasText(ctx, 'He called it love. She knew it as pain.', W / 2, 502, 360, 32, 3);
           ctx.fillStyle = 'rgba(74, 9, 27, 0.85)'; ctx.font = '600 15px "Cinzel", Georgia, serif';
           ctx.fillText('PUBLISHED EDITION', W / 2, 692);
         } else if (book.coverTheme === 'sinful-bloodline') {
-          spineBg = '#1C060C'; spineText = '#E6C27A'; backBg = '#0B0507';
+          spineBg = '#1c060c'; spineText = '#d4af37'; backBg = '#0b0507';
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 30, W * 0.5, H * 0.5, H * 0.78);
-          bg.addColorStop(0, '#360A16'); bg.addColorStop(0.55, '#120A0E'); bg.addColorStop(1, '#060508');
+          bg.addColorStop(0, '#360a16'); bg.addColorStop(0.55, '#120a0e'); bg.addColorStop(1, '#060508');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-          drawOrnateBorder(ctx, W, H, '#E6C27A', 26);
+          drawOrnateBorder(ctx, W, H, '#d4af37', 26);
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#E6C27A'; ctx.font = '500 16px "Cinzel", Georgia, serif';
-          ctx.fillText('BLOODLINE SERIES  ·  PART I', W / 2, 92);
-          drawCrownCrest(ctx, W / 2, 225, 1.15, '#E6C27A');
+          ctx.fillStyle = '#d4af37'; ctx.font = '500 16px "Cinzel", Georgia, serif';
+          ctx.fillText('BLOODLINE SERIES  ·  BOOK I', W / 2, 92);
+          drawCrownCrest(ctx, W / 2, 225, 1.15, '#d4af37');
 
           const tGrad = ctx.createLinearGradient(0, 320, 0, 440);
-          tGrad.addColorStop(0, '#FFF7E6'); tGrad.addColorStop(0.5, '#E6C27A'); tGrad.addColorStop(1, '#A8844C');
+          tGrad.addColorStop(0, '#fff7e6'); tGrad.addColorStop(0.5, '#e8d5a8'); tGrad.addColorStop(1, '#a8844c');
           ctx.fillStyle = tGrad;
           ctx.font = '700 54px "Cinzel", Georgia, serif';
           ctx.fillText('SINFUL', W / 2, 370);
           ctx.font = '600 46px "Cinzel", Georgia, serif';
           ctx.fillText('BLOODLINE', W / 2, 432);
 
-          ctx.fillStyle = 'rgba(245, 239, 230, 0.76)'; ctx.font = 'italic 400 22px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = 'rgba(245, 240, 230, 0.76)'; ctx.font = 'italic 400 22px "Cormorant Garamond", Georgia, serif';
           ctx.fillText('Power runs deeper than blood.', W / 2, 494);
-          ctx.fillStyle = '#E6C27A'; ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#d4af37'; ctx.font = '600 22px "Cinzel", Georgia, serif';
           ctx.fillText('R A I N B O W', W / 2, 688);
         } else if (book.coverTheme === 'aayanshi') {
-          spineBg = '#2A0A14'; spineText = '#F0D5A0'; backBg = '#0D0508';
+          spineBg = '#2a0a14'; spineText = '#e8d5a8'; backBg = '#0d0508';
           const bg = ctx.createRadialGradient(W * 0.5, H * 0.34, 30, W * 0.5, H * 0.52, H * 0.8);
-          bg.addColorStop(0, '#4A1224'); bg.addColorStop(0.52, '#1E0810'); bg.addColorStop(1, '#07050A');
+          bg.addColorStop(0, '#4a1224'); bg.addColorStop(0.52, '#1e0810'); bg.addColorStop(1, '#07050a');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-          // Antique gold double-filigree border
-          drawOrnateBorder(ctx, W, H, '#D4AF6A', 24);
+          drawOrnateBorder(ctx, W, H, '#d4af37', 24);
           ctx.save();
-          ctx.strokeStyle = 'rgba(230, 194, 122, 0.32)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)'; ctx.lineWidth = 1;
           ctx.strokeRect(42, 42, W - 84, H - 84);
           ctx.restore();
 
-          // Celestial crescent & subtle floral emblem
-          drawCrescent(ctx, W / 2, 188, 36, '#E6C27A');
-          drawFourPointStar(ctx, W / 2 + 48, 162, 9, '#F5EFE6');
-          drawFourPointStar(ctx, W / 2 - 46, 206, 6, '#E8B4BC');
+          drawCrescent(ctx, W / 2, 188, 36, '#d4af37');
+          drawFourPointStar(ctx, W / 2 + 48, 162, 9, '#f5f0e6');
+          drawFourPointStar(ctx, W / 2 - 46, 206, 6, '#d48c99');
           drawCrimsonRose(ctx, W / 2, 238, 0.55);
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#E6C27A'; ctx.font = '500 14px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#d4af37'; ctx.font = '500 14px "Cinzel", Georgia, serif';
           ctx.fillText('BLOODLINE SERIES  ·  BOOK IV', W / 2, 92);
 
-          // Bold champagne-gold serif title "AAYANSHI"
           const aGrad = ctx.createLinearGradient(0, 330, 0, 410);
-          aGrad.addColorStop(0, '#FFF8E8'); aGrad.addColorStop(0.55, '#E6C27A'); aGrad.addColorStop(1, '#B38B4D');
+          aGrad.addColorStop(0, '#fff8e8'); aGrad.addColorStop(0.55, '#e8d5a8'); aGrad.addColorStop(1, '#b38b4d');
           ctx.fillStyle = aGrad;
           ctx.font = '700 54px "Cinzel", Georgia, serif';
           ctx.fillText('AAYANSHI', W / 2, 392);
 
-          // Italic rose-gold subtitle "In The Name of Love"
-          ctx.fillStyle = '#E8B4BC';
+          ctx.fillStyle = '#d48c99';
           ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif';
           ctx.fillText('In The Name of Love', W / 2, 448);
 
-          ctx.strokeStyle = 'rgba(230, 194, 122, 0.55)'; ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)'; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(155, 486); ctx.lineTo(W - 155, 486); ctx.stroke();
 
-          ctx.fillStyle = 'rgba(245, 239, 230, 0.78)';
+          ctx.fillStyle = 'rgba(245, 240, 230, 0.78)';
           ctx.font = 'italic 400 21px "Cormorant Garamond", Georgia, serif';
           ctx.fillText('Devotion, sacrifice, and destiny.', W / 2, 534);
 
-          ctx.fillStyle = '#E6C27A'; ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#d4af37'; ctx.font = '600 22px "Cinzel", Georgia, serif';
           ctx.fillText('R A I N B O W', W / 2, 688);
         } else {
           const palettes = {
-            'his-saanjh':    { c1: '#101D38', c2: '#080F1F', c3: '#04060D', acc: '#E8C98A', motif: 'arch' },
-            'vow-silence':   { c1: '#0F2B22', c2: '#081712', c3: '#040A08', acc: '#E2C588', motif: 'mandala' },
-            'bahus-rathore': { c1: '#3B0F1B', c2: '#1A070D', c3: '#080406', acc: '#E8C98A', motif: 'arch' },
-            'jannat':        { c1: '#0D2C30', c2: '#07191C', c3: '#04090B', acc: '#E8D5B5', motif: 'moon' },
-            'owned-beast':   { c1: '#261014', c2: '#12090B', c3: '#060507', acc: '#C9384B', motif: 'noir' },
-            'awarapan':      { c1: '#1C1E26', c2: '#0E1016', c3: '#050608', acc: '#E6C27A', motif: 'shards' },
-            'yashree':       { c1: '#2B1E10', c2: '#140E08', c3: '#070605', acc: '#E6C27A', motif: 'crown' },
-            'junoon':        { c1: '#380E1D', c2: '#1A070E', c3: '#080406', acc: '#F0CAD4', motif: 'stars' },
-            'little-world':  { c1: '#2B2016', c2: '#15100B', c3: '#080605', acc: '#E8D5B5', motif: 'stars' }
+            'his-saanjh':    { c1: '#101d38', c2: '#080f1f', c3: '#04060d', acc: '#e8d5a8', motif: 'arch' },
+            'vow-silence':   { c1: '#0f2b22', c2: '#081712', c3: '#040a08', acc: '#e2c588', motif: 'mandala' },
+            'bahus-rathore': { c1: '#3b0f1b', c2: '#1a070d', c3: '#080406', acc: '#e8d5a8', motif: 'arch' },
+            'jannat':        { c1: '#0d2c30', c2: '#07191c', c3: '#04090b', acc: '#e8d5b5', motif: 'moon' },
+            'owned-beast':   { c1: '#261014', c2: '#12090b', c3: '#060507', acc: '#c9384b', motif: 'noir' },
+            'awarapan':      { c1: '#1c1e26', c2: '#0e1016', c3: '#050608', acc: '#d4af37', motif: 'shards' },
+            'yashree':       { c1: '#2b1e10', c2: '#140e08', c3: '#070605', acc: '#d4af37', motif: 'crown' },
+            'junoon':        { c1: '#380e1d', c2: '#1a070e', c3: '#080406', acc: '#f0cad4', motif: 'stars' },
+            'little-world':  { c1: '#2b2016', c2: '#15100b', c3: '#080605', acc: '#e8d5b5', motif: 'stars' }
           };
           const p = palettes[book.coverTheme] || palettes['little-world'];
           spineBg = p.c2; spineText = p.acc; backBg = p.c3;
@@ -2042,7 +2260,7 @@
             ctx.lineTo(W - 116, 610); ctx.stroke();
           } else if (p.motif === 'moon') {
             drawCrescent(ctx, W / 2, 205, 42, p.acc);
-            drawFourPointStar(ctx, W / 2 + 54, 175, 10, '#F5EFE6');
+            drawFourPointStar(ctx, W / 2 + 54, 175, 10, '#f5f0e6');
           } else if (p.motif === 'crown') {
             drawCrownCrest(ctx, W / 2, 205, 1.0, p.acc);
           } else if (p.motif === 'mandala') {
@@ -2062,7 +2280,7 @@
             ctx.beginPath(); ctx.moveTo(332, 150); ctx.lineTo(180, 280); ctx.stroke();
           } else {
             drawFourPointStar(ctx, W / 2, 195, 16, p.acc);
-            drawFourPointStar(ctx, W / 2 - 70, 230, 7, '#F5EFE6');
+            drawFourPointStar(ctx, W / 2 - 70, 230, 7, '#f5f0e6');
             drawFourPointStar(ctx, W / 2 + 75, 220, 8, p.acc);
           }
           ctx.restore();
@@ -2071,7 +2289,7 @@
           ctx.fillStyle = p.acc; ctx.font = '500 15px "Cinzel", Georgia, serif';
           ctx.fillText(book.seriesLabel.toUpperCase(), W / 2, 88);
 
-          ctx.fillStyle = '#F5EFE6'; ctx.font = '600 40px "Cinzel", Georgia, serif';
+          ctx.fillStyle = '#f5f0e6'; ctx.font = '600 40px "Cinzel", Georgia, serif';
           wrapCanvasText(ctx, book.title.toUpperCase(), W / 2, 390, 370, 52, 3);
 
           ctx.strokeStyle = p.acc; ctx.globalAlpha = 0.65; ctx.lineWidth = 1.2;
@@ -2087,7 +2305,7 @@
         sc.width = 96; sc.height = 768;
         const sctx = sc.getContext('2d');
         sctx.fillStyle = spineBg; sctx.fillRect(0, 0, 96, 768);
-        sctx.strokeStyle = 'rgba(230, 194, 122, 0.35)'; sctx.lineWidth = 2;
+        sctx.strokeStyle = 'rgba(212, 175, 55, 0.35)'; sctx.lineWidth = 2;
         sctx.strokeRect(4, 20, 88, 728);
         sctx.save();
         sctx.translate(48, 384); sctx.rotate(-Math.PI / 2);
@@ -2101,20 +2319,20 @@
         bc.width = W; bc.height = H;
         const bctx = bc.getContext('2d');
         bctx.fillStyle = backBg; bctx.fillRect(0, 0, W, H);
-        drawOrnateBorder(bctx, W, H, 'rgba(230, 194, 122, 0.42)', 28);
+        drawOrnateBorder(bctx, W, H, 'rgba(212, 175, 55, 0.42)', 28);
 
         bctx.textAlign = 'center';
-        bctx.fillStyle = '#E6C27A'; bctx.font = '600 18px "Cinzel", Georgia, serif';
+        bctx.fillStyle = '#d4af37'; bctx.font = '600 18px "Cinzel", Georgia, serif';
         bctx.fillText(book.title.toUpperCase(), W / 2, 115);
 
-        bctx.fillStyle = 'rgba(245, 239, 230, 0.84)'; bctx.font = 'italic 400 24px "Cormorant Garamond", Georgia, serif';
+        bctx.fillStyle = 'rgba(245, 240, 230, 0.84)'; bctx.font = 'italic 400 24px "Cormorant Garamond", Georgia, serif';
         wrapCanvasText(bctx, book.synopsis, W / 2, 330, 360, 34, 8);
 
-        bctx.fillStyle = '#E6C27A'; bctx.font = '500 15px "Cinzel", Georgia, serif';
+        bctx.fillStyle = '#d4af37'; bctx.font = '500 15px "Cinzel", Georgia, serif';
         bctx.fillText('@RAINBOW_3066  ·  OFFICIAL EDITION', W / 2, 575);
 
-        bctx.fillStyle = '#F5EFE6'; bctx.fillRect(W / 2 - 76, 615, 152, 66);
-        bctx.fillStyle = '#09080D';
+        bctx.fillStyle = '#f5f0e6'; bctx.fillRect(W / 2 - 76, 615, 152, 66);
+        bctx.fillStyle = '#09080d';
         for (let bx = 0; bx < 34; bx++) {
           bctx.fillRect(W / 2 - 64 + bx * 3.8, 623, (bx % 3 === 0) ? 3 : 1.5, 40);
         }
@@ -2125,20 +2343,20 @@
         const ic = document.createElement('canvas');
         ic.width = W; ic.height = H;
         const ictx = ic.getContext('2d');
-        ictx.fillStyle = '#F4ECE0'; ictx.fillRect(0, 0, W, H);
+        ictx.fillStyle = '#f4ece0'; ictx.fillRect(0, 0, W, H);
         drawOrnateBorder(ictx, W, H, 'rgba(138, 108, 62, 0.45)', 36);
         ictx.textAlign = 'center';
-        ictx.fillStyle = '#7C5D30'; ictx.font = '500 14px "Cinzel", Georgia, serif';
+        ictx.fillStyle = '#7c5d30'; ictx.font = '500 14px "Cinzel", Georgia, serif';
         ictx.fillText('OFFICIAL COLLECTOR EDITION', W / 2, 120);
-        ictx.fillStyle = '#1B1410'; ictx.font = '600 34px "Cinzel", Georgia, serif';
+        ictx.fillStyle = '#1b1410'; ictx.font = '600 34px "Cinzel", Georgia, serif';
         wrapCanvasText(ictx, book.title.toUpperCase(), W / 2, 270, 360, 44, 3);
-        ictx.fillStyle = '#5C4524'; ictx.font = 'italic 500 24px "Cormorant Garamond", Georgia, serif';
+        ictx.fillStyle = '#5c4524'; ictx.font = 'italic 500 24px "Cormorant Garamond", Georgia, serif';
         ictx.fillText('by Rainbow (@rainbow_3066)', W / 2, 380);
         ictx.strokeStyle = 'rgba(138, 108, 62, 0.5)'; ictx.lineWidth = 1.2;
         ictx.beginPath(); ictx.moveTo(160, 440); ictx.lineTo(W - 160, 440); ictx.stroke();
-        ictx.fillStyle = '#6B122B'; ictx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+        ictx.fillStyle = '#6b0f1a'; ictx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
         ictx.fillText('With love, Rainbow', W / 2, 540);
-        ictx.fillStyle = '#7C5D30'; ictx.font = '500 13px "Cinzel", Georgia, serif';
+        ictx.fillStyle = '#7c5d30'; ictx.font = '500 13px "Cinzel", Georgia, serif';
         ictx.fillText('INDRADHANUSH KI KIRNEIN', W / 2, 665);
 
         const result = {
@@ -2166,8 +2384,8 @@
         const ctx = c.getContext('2d');
         const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
         g.addColorStop(0, 'rgba(255,248,232,1)');
-        g.addColorStop(0.4, 'rgba(230,194,122,0.55)');
-        g.addColorStop(1, 'rgba(230,194,122,0)');
+        g.addColorStop(0.4, 'rgba(212,175,55,0.55)');
+        g.addColorStop(1, 'rgba(212,175,55,0)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
         return new THREE.CanvasTexture(c);
       }
@@ -2185,8 +2403,8 @@
           bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
           bgRenderer.setSize(window.innerWidth, window.innerHeight);
 
-          bgScene.add(new THREE.AmbientLight(0xD9D4E3, 0.78));
-          const dirLight = new THREE.DirectionalLight(0xFFF5E4, 1.15);
+          bgScene.add(new THREE.AmbientLight(0xd9d4e3, 0.78));
+          const dirLight = new THREE.DirectionalLight(0xfff5e4, 1.15);
           dirLight.position.set(6, 9, 8);
           bgScene.add(dirLight);
 
@@ -2197,7 +2415,7 @@
           shape.bezierCurveTo(-0.42, 0.16, -0.34, -0.3, 0, -0.45);
           const petalGeo = new THREE.ShapeGeometry(shape, 6);
           const petalMat = new THREE.MeshStandardMaterial({
-            color: 0xF5EFE6, roughness: 0.48, metalness: 0.05,
+            color: 0xf5f0e6, roughness: 0.48, metalness: 0.05,
             transparent: true, opacity: 0.48, side: THREE.DoubleSide
           });
 
@@ -2238,7 +2456,7 @@
 
           renderBgFrame();
         } catch (err) {
-          /* Graceful fallback: obsidian CSS backdrop remains active */
+          /* Graceful fallback */
         }
       }
 
@@ -2298,9 +2516,9 @@
         const c = document.createElement('canvas');
         c.width = 256; c.height = 384;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#18121D'; ctx.fillRect(0, 0, 256, 384);
+        ctx.fillStyle = '#18121d'; ctx.fillRect(0, 0, 256, 384);
         for (let i = 0; i < 18; i++) {
-          ctx.strokeStyle = i % 3 === 0 ? 'rgba(230,194,122,0.4)' : 'rgba(124,30,50,0.36)';
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(212,175,55,0.4)' : 'rgba(107,15,26,0.38)';
           ctx.lineWidth = 2 + (i % 3);
           ctx.beginPath();
           for (let y = 0; y <= 384; y += 16) {
@@ -2317,7 +2535,7 @@
         c.width = 256; c.height = 256;
         const ctx = c.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, horizontal ? 0 : 256, horizontal ? 256 : 0);
-        g.addColorStop(0, '#EFE7D6'); g.addColorStop(0.5, '#F6EFE2'); g.addColorStop(1, '#DFD2BC');
+        g.addColorStop(0, '#efe7d6'); g.addColorStop(0.5, '#f6efe2'); g.addColorStop(1, '#dfd2bc');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
         ctx.fillStyle = 'rgba(138, 118, 88, 0.3)';
         for (let i = 0; i < 256; i += 3) {
@@ -2348,7 +2566,7 @@
         const modalWrap = document.getElementById('modal-webgl-wrap');
         const modalCanvas = document.getElementById('modal-webgl-canvas');
         const fallbackEl = document.getElementById('modal-css-fallback');
-        const toggleOpenBtn = document.getElementById('toggle-open-btn');
+        const toggleOpenLabel = document.getElementById('toggle-open-label');
 
         if (typeof THREE === 'undefined') {
           modalCanvas.classList.add('hidden');
@@ -2369,21 +2587,21 @@
           mCamZ = 6.35;
           mCamera.position.set(0, 0.05, mCamZ);
 
-          // Reuse a single WebGLRenderer instance to prevent iOS/iPad Safari context exhaustion
+          // Single reusable WebGLRenderer to prevent iOS/iPad Safari context exhaustion
           if (!mRenderer) {
             mRenderer = new THREE.WebGLRenderer({ canvas: modalCanvas, alpha: true, antialias: true });
             mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2));
           }
           mRenderer.setSize(w, h);
 
-          mScene.add(new THREE.AmbientLight(0xF2EDF7, 0.65));
-          const keyLight = new THREE.DirectionalLight(0xFFF5E4, 1.3);
+          mScene.add(new THREE.AmbientLight(0xf2edf7, 0.65));
+          const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.3);
           keyLight.position.set(4.5, 5.5, 6.5);
           mScene.add(keyLight);
-          const rimLight = new THREE.DirectionalLight(0x9AB8E8, 0.7);
+          const rimLight = new THREE.DirectionalLight(0x9ab8e8, 0.7);
           rimLight.position.set(-5, 3, -4);
           mScene.add(rimLight);
-          const goldBounce = new THREE.PointLight(0xE6C27A, 0.9, 12);
+          const goldBounce = new THREE.PointLight(0xd4af37, 0.9, 12);
           goldBounce.position.set(2.5, -2.5, 3.5);
           mScene.add(goldBounce);
 
@@ -2405,7 +2623,7 @@
           const trackMat = m => { mMaterials.push(m); return m; };
 
           const W = 2.02, H = 3.04, D = 0.38, boardT = 0.048;
-          const goldMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xE6C27A, metalness: 0.85, roughness: 0.22 }));
+          const goldMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.22 }));
           const darkBoardMat = trackMat(new THREE.MeshStandardMaterial({ color: cover.spineBg, roughness: 0.52, metalness: 0.12, bumpMap: bumpTex, bumpScale: 0.012 }));
           const innerPageMat = trackMat(new THREE.MeshStandardMaterial({ map: innerTex, roughness: 0.82, metalness: 0.02 }));
           const marbledMat = trackMat(new THREE.MeshStandardMaterial({ map: marbledTex, roughness: 0.65, metalness: 0.12 }));
@@ -2420,7 +2638,17 @@
           pageMesh.position.set(0.02, 0, 0);
           mBookRoot.add(pageMesh);
 
-          // 2. Back Hardcover Board + 2 Outer Metallic Gold Corner Protectors
+          // 2. Woven Headbands & Tailbands
+          const bandGeo = trackGeo(new THREE.CylinderGeometry(0.055, 0.055, D - boardT * 2.1, 10));
+          const bandMat = trackMat(new THREE.MeshStandardMaterial({ color: book.ribbonColor || 0x6b0f1a, roughness: 0.6 }));
+          [H / 2 - 0.075, -H / 2 + 0.075].forEach(yPos => {
+            const band = new THREE.Mesh(bandGeo, bandMat);
+            band.rotation.x = Math.PI / 2;
+            band.position.set(-W / 2 + 0.04, yPos, 0);
+            mBookRoot.add(band);
+          });
+
+          // 3. Back Hardcover Board + 2 Outer Metallic Gold Corner Protectors
           const backMat = trackMat(new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.44, metalness: 0.1, bumpMap: bumpTex, bumpScale: 0.01 }));
           const backBoard = new THREE.Mesh(
             trackGeo(new THREE.BoxGeometry(W, H, boardT)),
@@ -2436,7 +2664,7 @@
             mBookRoot.add(cMesh);
           });
 
-          // 3. Curved Rounded Spine
+          // 4. Curved Rounded Spine
           const spineRadius = D / 2;
           const spineMesh = new THREE.Mesh(
             trackGeo(new THREE.CylinderGeometry(spineRadius, spineRadius, H, 22, 1, true, Math.PI, Math.PI)),
@@ -2445,7 +2673,7 @@
           spineMesh.position.set(-W / 2, 0, 0);
           mBookRoot.add(spineMesh);
 
-          // 4. Five Raised Metallic Gold Spine Hubs
+          // 5. Five Raised Metallic Gold Spine Hubs
           const hubGeo = trackGeo(new THREE.TorusGeometry(spineRadius + 0.008, 0.016, 8, 20, Math.PI));
           [-1.16, -0.58, 0, 0.58, 1.16].forEach(yPos => {
             const hub = new THREE.Mesh(hubGeo, goldMat);
@@ -2455,7 +2683,7 @@
             mBookRoot.add(hub);
           });
 
-          // 5. Swaying Crimson Satin Ribbon Bookmark with Gold Charm
+          // 6. Swaying Satin Ribbon Bookmark with Gold Charm
           const ribbonGroup = new THREE.Group();
           const rShape = new THREE.Shape();
           rShape.moveTo(-0.048, 0); rShape.lineTo(0.048, 0);
@@ -2463,7 +2691,7 @@
           rShape.closePath();
           ribbonGroup.add(new THREE.Mesh(
             trackGeo(new THREE.ShapeGeometry(rShape)),
-            trackMat(new THREE.MeshStandardMaterial({ color: book.ribbonColor || 0x7C1E32, roughness: 0.3, metalness: 0.25, side: THREE.DoubleSide }))
+            trackMat(new THREE.MeshStandardMaterial({ color: book.ribbonColor || 0x6b0f1a, roughness: 0.3, metalness: 0.25, side: THREE.DoubleSide }))
           ));
           const charmMesh = new THREE.Mesh(trackGeo(new THREE.OctahedronGeometry(0.048, 0)), goldMat);
           charmMesh.position.set(0, -0.54, 0);
@@ -2472,7 +2700,7 @@
           mRibbonMesh = ribbonGroup;
           mBookRoot.add(mRibbonMesh);
 
-          // 6. Front Hardcover Board inside Hinge Pivot (Marbled Endpaper + 2 Outer Gold Corners)
+          // 7. Front Hardcover Board inside Hinge Pivot (Marbled Endpaper + 2 Outer Gold Corners)
           mFrontPivot = new THREE.Group();
           mFrontPivot.position.set(-W / 2, 0, D / 2 - boardT / 2);
           mBookRoot.add(mFrontPivot);
@@ -2491,7 +2719,7 @@
             mFrontPivot.add(cMesh);
           });
 
-          // 7. Subtle Floating Gold Dust Motes
+          // 8. Floating Gold Dust Motes
           const moteCount = isTouchDevice ? 24 : 44;
           const motePos = new Float32Array(moteCount * 3);
           for (let i = 0; i < moteCount; i++) {
@@ -2511,7 +2739,7 @@
 
           mRotY = -0.38; mRotX = 0.08; mVelY = 0; mVelX = 0;
           mCoverOpen = false; mCurrentOpenAngle = 0;
-          toggleOpenBtn.textContent = 'Open Cover';
+          toggleOpenLabel.textContent = 'Open Cover';
 
           renderModalFrame();
         } catch (err) {
@@ -2526,7 +2754,6 @@
         if (!mBookRoot || !mRenderer) return;
         const t = mClock.getElapsedTime();
 
-        // ALWAYS-ON 360° AUTO-SPIN
         if (!mDragging) {
           mRotY += 0.0085 + mVelY;
           mRotX += mVelX;
@@ -2538,7 +2765,6 @@
         mBookRoot.rotation.x = mRotX;
         mBookRoot.position.y = Math.sin(t * 1.55) * 0.055;
 
-        // Open Cover Hinge (~65 degrees)
         const targetOpen = mCoverOpen ? -1.14 : 0;
         mCurrentOpenAngle += (targetOpen - mCurrentOpenAngle) * 0.1;
         if (mFrontPivot) mFrontPivot.rotation.y = mCurrentOpenAngle;
@@ -2557,7 +2783,7 @@
       }
 
       /* =========================================================
-         8. DOMCONTENTLOADED — BIND ALL UI & START IMMEDIATELY
+         8. DOMCONTENTLOADED — BIND ALL UI, STOREFRONT & WEB3FORMS
       ========================================================= */
       document.addEventListener('DOMContentLoaded', function () {
         const introOverlay = document.getElementById('intro-overlay');
@@ -2577,16 +2803,13 @@
         function dismissIntro() {
           introOverlay.classList.add('fading-out');
           document.body.classList.remove('lock-scroll');
-          setTimeout(() => {
-            introOverlay.classList.add('is-gone');
-          }, 600);
+          setTimeout(() => { introOverlay.classList.add('is-gone'); }, 600);
         }
 
         function replayIntro() {
           window.scrollTo({ top: 0, behavior: 'instant' });
           introOverlay.classList.remove('is-gone', 'fading-out');
           document.body.classList.add('lock-scroll');
-          // Retrigger CSS animations cleanly
           const stage = document.getElementById('intro-title-stage');
           if (stage) {
             const clone = stage.cloneNode(true);
@@ -2651,12 +2874,12 @@
                 <span>&middot;</span>
                 <span>${tier.label}</span>
               </span>
-              <h3 class="font-cinzel text-[0.82rem] sm:text-[0.95rem] font-semibold text-[#F5EFE6] text-center leading-snug mb-1">${book.title}</h3>
-              <p class="text-[0.62rem] sm:text-[0.68rem] text-[#F5EFE6]/55 text-center mb-1">${book.seriesLabel}</p>
-              <p class="text-[0.6rem] sm:text-[0.66rem] text-[#E6C27A]/88 text-center mb-2.5">${book.readsLabel}</p>
-              <span class="mt-auto text-[0.6rem] sm:text-[0.66rem] uppercase tracking-[0.16em] text-[#F5EFE6]/85 inline-flex items-center gap-1.5">
+              <h3 class="font-cinzel text-[0.82rem] sm:text-[0.95rem] font-semibold text-[#f5f0e6] text-center leading-snug mb-1">${book.title}</h3>
+              <p class="text-[0.62rem] sm:text-[0.68rem] text-[#f5f0e6]/55 text-center mb-1">${book.seriesLabel}</p>
+              <p class="text-[0.6rem] sm:text-[0.66rem] text-[#e8d5a8]/88 text-center mb-2.5">${book.readsLabel}</p>
+              <span class="mt-auto text-[0.6rem] sm:text-[0.66rem] uppercase tracking-[0.16em] text-[#f5f0e6]/85 inline-flex items-center gap-1.5">
                 <span>Inspect 3D</span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E6C27A" stroke-width="1.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
             `;
 
@@ -2720,13 +2943,13 @@
             return `
               <div class="rounded-xl border border-white/8 bg-black/45 p-3">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="text-xs font-medium text-[#F5EFE6]">${escapeHtml(r.author || 'Reader')}</span>
+                  <span class="text-xs font-medium text-[#f5f0e6]">${escapeHtml(r.author || 'Reader')}</span>
                   <span class="px-2 py-0.5 rounded-full text-[0.58rem] font-semibold uppercase tracking-[0.12em]"
                     style="color:${tier.color}; background:${tier.bg}; border:1px solid ${tier.color}66;">
                     ${Number(r.rating).toFixed(1)} &middot; ${tier.label}
                   </span>
                 </div>
-                <p class="text-xs text-[#F5EFE6]/76 leading-relaxed">${escapeHtml(r.text)}</p>
+                <p class="text-xs text-[#f5f0e6]/76 leading-relaxed">${escapeHtml(r.text)}</p>
               </div>
             `;
           }).join('');
@@ -2756,10 +2979,10 @@
         });
 
         function getLinkBtnClass(style) {
-          if (style === 'signed') return 'min-h-[42px] px-4 py-2 rounded-full bg-gradient-to-r from-[#F1D79E] to-[#C99F58] text-[#08070A] text-xs font-semibold inline-flex items-center gap-2 transition hover:brightness-105';
-          if (style === 'wattpad') return 'min-h-[42px] px-4 py-2 rounded-full bg-[#FF500A]/16 hover:bg-[#FF500A]/28 border border-[#FF500A]/55 text-xs font-medium text-[#FFE0D1] inline-flex items-center gap-2 transition';
+          if (style === 'signed') return 'min-h-[42px] px-4 py-2 rounded-full bg-gradient-to-r from-[#e8d5a8] to-[#d4af37] text-[#07060a] text-xs font-semibold inline-flex items-center gap-2 transition hover:brightness-105 cursor-pointer';
+          if (style === 'wattpad') return 'min-h-[42px] px-4 py-2 rounded-full bg-[#ff500a]/16 hover:bg-[#ff500a]/28 border border-[#ff500a]/55 text-xs font-medium text-[#ffe0d1] inline-flex items-center gap-2 transition';
           if (style === 'kindle') return 'min-h-[42px] px-4 py-2 rounded-full bg-amber-500/16 hover:bg-amber-500/28 border border-amber-300/50 text-xs font-medium text-amber-100 inline-flex items-center gap-2 transition';
-          return 'min-h-[42px] px-4 py-2 rounded-full bg-[#E6C27A]/14 hover:bg-[#E6C27A]/26 border border-[#E6C27A]/55 text-xs font-medium text-[#F5EFE6] inline-flex items-center gap-2 transition';
+          return 'min-h-[42px] px-4 py-2 rounded-full bg-[#d4af37]/14 hover:bg-[#d4af37]/26 border border-[#d4af37]/55 text-xs font-medium text-[#f5f0e6] inline-flex items-center gap-2 transition';
         }
 
         function openBookModal(book) {
@@ -2773,11 +2996,34 @@
           document.getElementById('modal-synopsis').textContent = book.synopsis;
 
           const arrowSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`;
-          document.getElementById('modal-links').innerHTML = book.links.map(l => `
-            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${getLinkBtnClass(l.style)}">
-              <span>${l.label}</span>${arrowSvg}
-            </a>
-          `).join('');
+          const linksEl = document.getElementById('modal-links');
+          linksEl.innerHTML = '';
+
+          book.links.forEach(l => {
+            if (l.action && l.action.startsWith('signed:')) {
+              const targetTab = l.action.split(':')[1];
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = getLinkBtnClass(l.style);
+              btn.innerHTML = `<span>${l.label}</span>${arrowSvg}`;
+              btn.addEventListener('click', () => {
+                closeBookModal();
+                activeEditionKey = targetTab;
+                renderSignedConfigurator();
+                const section = document.getElementById('signed-editions');
+                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+              linksEl.appendChild(btn);
+            } else {
+              const a = document.createElement('a');
+              a.href = l.url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = getLinkBtnClass(l.style);
+              a.innerHTML = `<span>${l.label}</span>${arrowSvg}`;
+              linksEl.appendChild(a);
+            }
+          });
 
           updateSliderUI(getBookLiveRating(book));
           renderModalReviews(book);
@@ -2825,64 +3071,102 @@
 
         document.getElementById('toggle-open-btn').addEventListener('click', function () {
           mCoverOpen = !mCoverOpen;
-          this.textContent = mCoverOpen ? 'Close Cover' : 'Open Cover';
+          document.getElementById('toggle-open-label').textContent = mCoverOpen ? 'Close Cover' : 'Open Cover';
         });
         document.getElementById('zoom-in-btn').addEventListener('click', () => { mCamZ = Math.max(4.6, mCamZ - 0.55); });
         document.getElementById('zoom-out-btn').addEventListener('click', () => { mCamZ = Math.min(8.2, mCamZ + 0.55); });
 
-        // Single Unified Signed Editions Configurator
+        /* =========================================================
+           9. SIGNED EDITIONS 3-TAB CONFIGURATOR & WEB3FORMS SUBMIT
+        ========================================================= */
+        const sbBook = BOOKS.find(b => b.id === 'sinful-bloodline') || BOOKS[0];
+        const poBook = BOOKS.find(b => b.id === 'professors-obsession') || BOOKS[6];
+        const sbCover = generateBookCover(sbBook);
+        const poCover = generateBookCover(poBook);
+
+        document.getElementById('signed-cover-combo-1').style.backgroundImage = `url('${sbCover.frontUrl}')`;
+        document.getElementById('signed-cover-combo-2').style.backgroundImage = `url('${poCover.frontUrl}')`;
+
         const SIGNED_EDITIONS = {
-          single: {
-            badge: 'Limited Stock · Free Pan-India Shipping',
+          po: {
+            name: "Professor's Obsession",
+            badge: 'Published Standalone · Free Pan-India Shipping',
+            title: "PROFESSOR'S OBSESSION",
+            subtitle: "Author-Signed Print Edition · Blush-Rose Collector Cover",
+            paperbackPrice: 300,
+            hardcoverPrice: 450,
+            paperbackSavings: 0,
+            hardcoverSavings: 0,
+            coverUrl: poCover.frontUrl,
+            specs: ['Standalone Print', 'Hand-Signed', 'Free Shipping'],
+            perks: [
+              "Author's Authentic Hand Signature & Custom Dedication",
+              'Bestselling Blush-Rose Collector Cover Edition',
+              'Reserve 1 to 5 Signed Copies',
+              'Free Tracked Pan-India Shipping Included'
+            ]
+          },
+          sb: {
+            name: 'Sinful Bloodline',
+            badge: 'Approx. 780 Pages · Free Pan-India Shipping',
             title: 'SINFUL BLOODLINE',
-            subtitle: "Author-Signed Collector's Edition · ~780 Pages",
+            subtitle: "Author-Signed Collector's Edition · Approx. 780 Pages",
             paperbackPrice: 650,
             hardcoverPrice: 750,
-            ctaLabel: 'Reserve Sinful Bloodline (Official Form)',
-            ctaUrl: 'https://forms.gle/3eyNosT4DrpxdtD67',
-            specs: ['Bloodline Series · Part 1', '~780 Pages', 'Hand-Signed'],
+            paperbackSavings: 0,
+            hardcoverSavings: 0,
+            coverUrl: sbCover.frontUrl,
+            specs: ['Bloodline Series · Book 1', '~780 Pages', 'Hand-Signed'],
             perks: [
-              "Author's Authentic Hand Signature & Custom Name Dedication",
+              "Author's Authentic Hand Signature & Custom Dedication",
               'Approx. 780-Page Premium Collector Print Edition',
-              'Reserve 1 to 3 Copies While Limited Stock Lasts',
+              'Reserve 1 to 5 Copies While Stock Lasts',
               'Free Tracked Pan-India Shipping Included'
             ]
           },
           combo: {
-            badge: 'Exclusive Bundle · Limited 10 Slots Only',
+            name: "Combo: Professor's Obsession + Sinful Bloodline",
+            badge: 'Exclusive Collector Bundle · Limited Stock',
             title: "COLLECTOR'S SIGNED COMBO",
-            subtitle: "Sinful Bloodline + Professor's Obsession",
+            subtitle: "Professor's Obsession + Sinful Bloodline",
             paperbackPrice: 899,
             hardcoverPrice: 1000,
-            ctaLabel: "Reserve Collector's Combo (Official Form)",
-            ctaUrl: 'https://forms.gle/MNiXJHcSYQefgXGM6',
+            paperbackSavings: 51,
+            hardcoverSavings: 200,
+            coverUrl: sbCover.frontUrl,
             specs: ['2 Signed Books', 'Handwritten Letter', 'Custom Bookmarks', 'Freebies'],
             perks: [
               "Author's Signature on Both Books",
               'Personal Handwritten Letter from Rainbow',
-              'Custom Designer Bookmarks Included',
-              'Exclusive Freebies & Free Pan-India Shipping'
+              'Custom Designer Bookmarks & Exclusive Freebies',
+              'Limited-Stock Collector Packaging + Free Shipping'
             ]
           }
         };
 
-        let activeEditionKey = 'single', activeFormat = 'hardcover', activeQty = 1;
+        let activeEditionKey = 'sb', activeFormat = 'hardcover', activeQty = 1;
 
         function renderSignedConfigurator() {
           const cfg = SIGNED_EDITIONS[activeEditionKey];
-          const isSingle = activeEditionKey === 'single';
+          const isCombo = activeEditionKey === 'combo';
 
-          document.getElementById('tab-single').classList.toggle('active', isSingle);
-          document.getElementById('tab-single').setAttribute('aria-selected', String(isSingle));
-          document.getElementById('tab-combo').classList.toggle('active', !isSingle);
-          document.getElementById('tab-combo').setAttribute('aria-selected', String(!isSingle));
+          document.getElementById('tab-po').classList.toggle('active', activeEditionKey === 'po');
+          document.getElementById('tab-po').setAttribute('aria-selected', String(activeEditionKey === 'po'));
+          document.getElementById('tab-sb').classList.toggle('active', activeEditionKey === 'sb');
+          document.getElementById('tab-sb').setAttribute('aria-selected', String(activeEditionKey === 'sb'));
+          document.getElementById('tab-combo').classList.toggle('active', isCombo);
+          document.getElementById('tab-combo').setAttribute('aria-selected', String(isCombo));
 
           const stageSingle = document.getElementById('stage-single');
           const stageCombo = document.getElementById('stage-combo');
-          stageSingle.classList.toggle('hidden', !isSingle);
-          stageSingle.classList.toggle('flex', isSingle);
-          stageCombo.classList.toggle('hidden', isSingle);
-          stageCombo.classList.toggle('flex', !isSingle);
+          stageSingle.classList.toggle('hidden', isCombo);
+          stageSingle.classList.toggle('flex', !isCombo);
+          stageCombo.classList.toggle('hidden', !isCombo);
+          stageCombo.classList.toggle('flex', isCombo);
+
+          if (!isCombo) {
+            document.getElementById('signed-cover-single').style.backgroundImage = `url('${cfg.coverUrl}')`;
+          }
 
           document.getElementById('edition-badge-text').textContent = cfg.badge;
           document.getElementById('edition-title').textContent = cfg.title;
@@ -2900,44 +3184,165 @@
           document.getElementById('combo-format-pill').textContent = `${formatLabel} Combo`;
 
           const unitPrice = activeFormat === 'paperback' ? cfg.paperbackPrice : cfg.hardcoverPrice;
+          const totalPrice = unitPrice * activeQty;
+          const savings = (activeFormat === 'paperback' ? cfg.paperbackSavings : cfg.hardcoverSavings) * activeQty;
+
+          const savingsPill = document.getElementById('savings-pill');
+          if (savings > 0) {
+            savingsPill.textContent = `Save ₹${savings.toLocaleString('en-IN')}`;
+            savingsPill.classList.remove('hidden');
+          } else {
+            savingsPill.classList.add('hidden');
+          }
+
           document.getElementById('qty-val').textContent = String(activeQty);
-          document.getElementById('live-total-price').textContent = '₹' + (unitPrice * activeQty).toLocaleString('en-IN');
+          document.getElementById('live-total-price').textContent = '₹' + totalPrice.toLocaleString('en-IN');
+          document.getElementById('order-submit-label').textContent = `Confirm & Reserve Signed Order — ₹${totalPrice.toLocaleString('en-IN')}`;
+
+          // Update Hidden Web3Forms Fields
+          document.getElementById('wf-edition').value = cfg.name;
+          document.getElementById('wf-format').value = formatLabel;
+          document.getElementById('wf-quantity').value = String(activeQty);
+          document.getElementById('wf-unit-price').value = `₹${unitPrice}`;
+          document.getElementById('wf-total-amount').value = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+          // Highlight Active Row in Quick Price Table
+          document.querySelectorAll('.quick-price-row').forEach(row => {
+            const isMatch = row.dataset.quickSelect === `${activeEditionKey}:${activeFormat}`;
+            row.style.borderColor = isMatch ? 'rgba(212, 175, 55, 0.85)' : '';
+            row.style.backgroundColor = isMatch ? 'rgba(212, 175, 55, 0.12)' : '';
+          });
 
           document.getElementById('edition-specs-pills').innerHTML = cfg.specs.map(s =>
-            `<span class="px-2.5 py-1 rounded-full border border-[#E6C27A]/26 bg-[#0C0B12] text-[0.62rem] uppercase tracking-[0.14em] text-[#F5EFE6]/78">${s}</span>`
+            `<span class="px-2.5 py-1 rounded-full border border-[#d4af37]/26 bg-[#0c0b12] text-[0.62rem] uppercase tracking-[0.14em] text-[#f5f0e6]/78">${s}</span>`
           ).join('');
 
-          const checkSvg = `<svg class="shrink-0 mt-0.5 text-[#E6C27A]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`;
+          const checkSvg = `<svg class="shrink-0 mt-0.5 text-[#d4af37]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>`;
           document.getElementById('edition-perks-list').innerHTML = cfg.perks.map(p =>
-            `<li class="flex items-start gap-2.5">${checkSvg}<span>${p}</span></li>`
+            `<li class="flex items-start gap-2">${checkSvg}<span>${p}</span></li>`
           ).join('');
-
-          document.getElementById('edition-cta-label').textContent = cfg.ctaLabel;
-          document.getElementById('edition-cta-link').href = cfg.ctaUrl;
         }
 
-        document.getElementById('tab-single').addEventListener('click', () => { activeEditionKey = 'single'; renderSignedConfigurator(); });
+        document.getElementById('tab-po').addEventListener('click', () => { activeEditionKey = 'po'; renderSignedConfigurator(); });
+        document.getElementById('tab-sb').addEventListener('click', () => { activeEditionKey = 'sb'; renderSignedConfigurator(); });
         document.getElementById('tab-combo').addEventListener('click', () => { activeEditionKey = 'combo'; renderSignedConfigurator(); });
         document.getElementById('fmt-paperback').addEventListener('click', () => { activeFormat = 'paperback'; renderSignedConfigurator(); });
         document.getElementById('fmt-hardcover').addEventListener('click', () => { activeFormat = 'hardcover'; renderSignedConfigurator(); });
         document.getElementById('qty-dec').addEventListener('click', () => { if (activeQty > 1) { activeQty--; renderSignedConfigurator(); } });
-        document.getElementById('qty-inc').addEventListener('click', () => { if (activeQty < 3) { activeQty++; renderSignedConfigurator(); } });
+        document.getElementById('qty-inc').addEventListener('click', () => { if (activeQty < 5) { activeQty++; renderSignedConfigurator(); } });
 
+        document.querySelectorAll('.quick-price-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [ed, fmt] = btn.dataset.quickSelect.split(':');
+            activeEditionKey = ed;
+            activeFormat = fmt;
+            renderSignedConfigurator();
+          });
+        });
+
+        // Live Calligraphic Signature Preview
         const dedInput = document.getElementById('dedication-input');
         const dedPreview = document.getElementById('dedication-preview');
         dedInput.addEventListener('input', () => {
           const name = dedInput.value.trim() || 'You';
-          dedPreview.textContent = `“For ${name}, With love — Rainbow”`;
+          dedPreview.textContent = `For ${name}, With love — Rainbow`;
         });
 
-        // Apply Procedural Covers to Signed Storefront Previews
-        const sbBook = BOOKS.find(b => b.id === 'sinful-bloodline') || BOOKS[0];
-        const poBook = BOOKS.find(b => b.id === 'professors-obsession') || BOOKS[5];
-        const sbCover = generateBookCover(sbBook);
-        const poCover = generateBookCover(poBook);
-        document.getElementById('signed-cover-single').style.backgroundImage = `url('${sbCover.frontUrl}')`;
-        document.getElementById('signed-cover-combo-1').style.backgroundImage = `url('${sbCover.frontUrl}')`;
-        document.getElementById('signed-cover-combo-2').style.backgroundImage = `url('${poCover.frontUrl}')`;
+        // Web3Forms AJAX Submission
+        const orderForm = document.getElementById('signed-order-form');
+        const orderErrorMsg = document.getElementById('order-error-msg');
+        const submitBtn = document.getElementById('order-submit-btn');
+        const submitLockIcon = document.getElementById('submit-lock-icon');
+        const submitSpinner = document.getElementById('submit-spinner');
+        const submitLabel = document.getElementById('order-submit-label');
+        const formContainer = document.getElementById('order-form-container');
+        const receiptContainer = document.getElementById('order-receipt-container');
+
+        orderForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          orderErrorMsg.classList.add('hidden');
+
+          const nameVal = document.getElementById('order-name').value.trim();
+          const emailVal = document.getElementById('order-email').value.trim();
+          const instaVal = document.getElementById('order-insta').value.trim();
+          const phoneVal = document.getElementById('order-phone').value.trim();
+          const addressVal = document.getElementById('order-address').value.trim();
+          const dedVal = dedInput.value.trim();
+
+          const digitsOnly = phoneVal.replace(/\D/g, '');
+          if (!nameVal || !emailVal || !instaVal || !addressVal || !dedVal) {
+            orderErrorMsg.textContent = 'Please fill in all required fields marked with (*).';
+            orderErrorMsg.classList.remove('hidden');
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            orderErrorMsg.textContent = 'Please enter a valid email address.';
+            orderErrorMsg.classList.remove('hidden');
+            return;
+          }
+          if (digitsOnly.length < 10) {
+            orderErrorMsg.textContent = 'Please enter a valid 10-digit WhatsApp / contact number.';
+            orderErrorMsg.classList.remove('hidden');
+            return;
+          }
+
+          // Generate Order Reference ID & Dynamic Subject
+          const refId = 'RNB-2026-' + Math.floor(1000 + Math.random() * 9000);
+          const cfg = SIGNED_EDITIONS[activeEditionKey];
+          const formatLabel = activeFormat === 'paperback' ? 'Paperback' : 'Hardcover';
+          const unitPrice = activeFormat === 'paperback' ? cfg.paperbackPrice : cfg.hardcoverPrice;
+          const totalPrice = unitPrice * activeQty;
+
+          document.getElementById('wf-order-ref').value = refId;
+          document.getElementById('wf-subject').value = `New Signed Book Order — ${cfg.name} (${formatLabel}) — ${nameVal}`;
+
+          // Loading State
+          submitBtn.disabled = true;
+          submitLockIcon.classList.add('hidden');
+          submitSpinner.classList.remove('hidden');
+          submitLabel.textContent = 'Submitting Your Order...';
+
+          try {
+            const formData = new FormData(orderForm);
+            const res = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              body: formData,
+              headers: { 'Accept': 'application/json' }
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+              document.getElementById('rcpt-ref').textContent = refId;
+              document.getElementById('rcpt-edition').textContent = `${cfg.name} (${formatLabel})`;
+              document.getElementById('rcpt-qty').textContent = `${activeQty} ${activeQty === 1 ? 'Copy' : 'Copies'}`;
+              document.getElementById('rcpt-dedication').textContent = `“For ${dedVal}, With love — Rainbow”`;
+              document.getElementById('rcpt-total').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+              formContainer.classList.add('hidden');
+              receiptContainer.classList.remove('hidden');
+              showToast(`Order ${refId} logged! Please DM payment screenshot to @rainbow_3066.`);
+            } else {
+              throw new Error(data.message || 'Submission failed. Please try again.');
+            }
+          } catch (err) {
+            orderErrorMsg.textContent = err.message || 'Network error while submitting. Please check your connection and try again.';
+            orderErrorMsg.classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitLockIcon.classList.remove('hidden');
+            submitSpinner.classList.add('hidden');
+            renderSignedConfigurator();
+          }
+        });
+
+        document.getElementById('place-another-btn').addEventListener('click', () => {
+          orderForm.reset();
+          dedPreview.textContent = 'For You, With love — Rainbow';
+          activeQty = 1;
+          receiptContainer.classList.add('hidden');
+          formContainer.classList.remove('hidden');
+          renderSignedConfigurator();
+        });
 
         // Initial Render & Ambient Three.js
         renderBooks('all');
