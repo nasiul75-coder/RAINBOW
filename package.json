@@ -1,0 +1,21 @@
+{
+  "name": "rainbow",
+  "version": "1.0.0",
+  "description": "RAINBOW - Author Official 3D Library & Signed Editions Boutique",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Open index.html in your browser'",
+    "build": "echo 'No build step required for static site'"
+  },
+  "keywords": [
+    "rainbow",
+    "3d",
+    "library",
+    "boutique"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
